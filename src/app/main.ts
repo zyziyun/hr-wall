@@ -11,6 +11,8 @@ import { app, athletes, params, session } from './state';
 import { exportFileName } from '../core/summary';
 import { openHistory, shareSummary, summaryImage } from './summaryView';
 import { applyRanking, layoutGrid } from './tiles';
+import { LOCALES, LOCALE_LABEL, type Locale } from '../core/i18n';
+import { applyDom, href, initAppLocale, locale, m, setLocale, t } from './i18n';
 
 /* Wiring only. Each feature lives in its own module. */
 
@@ -27,16 +29,48 @@ async function toggleFullscreen() {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
   } catch {
-    toast('Fullscreen was blocked. Press F11, or Ctrl+Cmd+F on a Mac.');
+    toast(m.app.toast.fullscreenBlocked);
   }
 }
 
 function toggleRanking() {
   app.ranked = !app.ranked;
-  $('menu-rank').textContent = app.ranked ? 'Order lanes as paired' : 'Rank lanes by effort';
+  renderLocaleText();
   document.body.classList.toggle('ranked', app.ranked);
   applyRanking();
-  toast(app.ranked ? 'Lanes are ranked by minutes in Z3 and up.' : 'Lanes are back in pairing order.');
+  toast(app.ranked ? m.app.toast.ranked : m.app.toast.unranked);
+}
+
+/** Text that depends on state as well as language. Runs after every language change. */
+function renderLocaleText() {
+  applyDom();
+  $('menu-rank').textContent = app.ranked ? m.app.menu.unrank : m.app.menu.rank;
+  ($('brand-name') as HTMLAnchorElement).href = href('/');
+  document.querySelectorAll<HTMLButtonElement>('#menu-langs button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.lang === locale)));
+  updateButtons();
+  applyBrand();
+}
+
+function buildLanguageMenu() {
+  $('menu-langs').replaceChildren(...LOCALES.map((l) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitemradio');
+    b.dataset.lang = l;
+    b.lang = l === 'zh' ? 'zh-Hans' : l;
+    b.textContent = LOCALE_LABEL[l].short;
+    b.title = LOCALE_LABEL[l].name;
+    b.setAttribute('aria-label', LOCALE_LABEL[l].name);
+    return b;
+  }));
+}
+
+async function chooseLanguage(l: Locale) {
+  await setLocale(l, true);
+  renderLocaleText();
+  for (const a of athletes) a.el.labelKey = ''; // re-announce lanes in the new language
+  loop();
+  void renderCheck($('check-inline'), { liveCount: 0, rememberSupported: false }, true);
 }
 
 let idleTimer: ReturnType<typeof setTimeout> | null = null;
@@ -59,8 +93,8 @@ const MENU: Record<string, () => unknown> = {
 
 function init() {
   initAnalytics();
-  applyBrand();
-  updateButtons();
+  buildLanguageMenu();
+  renderLocaleText();
   layoutGrid();
 
   $('btn-add').onclick = pairStrap;
@@ -81,9 +115,10 @@ function init() {
     if (e.key === 'Escape') { toggleMenu(false); $('btn-menu').focus(); }
   });
   $('menu').addEventListener('click', (e) => {
-    const act = (e.target as HTMLElement).closest('button')?.dataset.act;
+    const b = (e.target as HTMLElement).closest('button');
     toggleMenu(false);
-    if (act) void MENU[act]?.();
+    if (b?.dataset.lang) void chooseLanguage(b.dataset.lang as Locale);
+    else if (b?.dataset.act) void MENU[b.dataset.act]?.();
   });
 
   const athleteDlg = dlg('dlg-athlete');
@@ -91,10 +126,10 @@ function init() {
   $('athlete-remove').onclick = () => {
     const a = editingAthlete();
     if (!a) return;
-    if (session.state !== 'idle' && !confirm(`Remove ${a.profile.name} from the wall? Their numbers so far stay in this session's summary.`)) return;
+    if (session.state !== 'idle' && !confirm(t(m.app.athlete.confirmRemove, { name: a.profile.name }))) return;
     athleteDlg.close('cancel');
     removeAthlete(a);
-    toast(`${a.profile.name} removed.`);
+    toast(t(m.app.athlete.removed, { name: a.profile.name }));
   };
 
   $('form-pro').addEventListener('submit', activatePro);
@@ -144,4 +179,4 @@ function init() {
   (window as unknown as { __hrw: unknown }).__hrw = { athletes, session, isDemo: () => app.demoMode };
 }
 
-init();
+void initAppLocale().then(init);

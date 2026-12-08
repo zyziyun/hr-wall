@@ -1,7 +1,8 @@
 import type { LinkStatus } from './ble';
 import { effortMinutes } from '../core/hr/session';
-import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor, ZONE_NAMES } from '../core/hr/zones';
+import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor } from '../core/hr/zones';
 import { $, h } from './dom';
+import { m, t } from './i18n';
 import { app, athletes, STALE_MS, type Athlete, type TileEls } from './state';
 
 /**
@@ -9,13 +10,10 @@ import { app, athletes, STALE_MS, type Athlete, type TileEls } from './state';
  * The DOM is built once per athlete and only text and attributes change after that.
  */
 
-const STATUS_TEXT: Record<LinkStatus, string> = {
-  connecting: 'Connecting',
-  live: 'Live',
-  reconnecting: 'Reconnecting',
-  lost: 'Lost, still trying',
-  closed: 'Removed',
-};
+const statusText = (s: LinkStatus) => m.app.tile.status[s];
+
+/** "Z3 Aerobic", or just the name for resting. */
+export const zoneLabel = (z: number) => (z > 0 ? `Z${z} ${m.zones[z]}` : z === 0 ? m.zones[0] : '');
 
 export function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -44,13 +42,13 @@ export function buildTile(onEdit: () => void): TileEls {
 
   const root = h('div', { class: 'tile' },
     h('div', { class: 'who' }, avatar, h('div', { class: 'who-text' }, name, h('span', { class: 'badges' }, status, battery))),
-    h('div', { class: 'bpm' }, bpm, h('span', { class: 'unit' }, 'bpm')),
+    h('div', { class: 'bpm' }, bpm, h('span', { class: 'unit', 'data-i18n': 'app.tile.bpm' }, m.app.tile.bpm)),
     h('div', { class: 'zonecol' },
       h('div', { class: 'zone-head' }, zone, pct),
       h('div', { class: 'track', 'aria-hidden': 'true' }, ...segs, h('i', { class: 'track-marker' })),
     ),
     h('div', { class: 'stats' },
-      h('div', { class: 'effort-row' }, effort, h('span', { class: 'effort-unit' }, 'min Z3+')),
+      h('div', { class: 'effort-row' }, effort, h('span', { class: 'effort-unit', 'data-i18n': 'app.tile.effortUnit' }, m.app.tile.effortUnit)),
       kcal,
       h('div', { class: 'zmins', 'aria-hidden': 'true' }, ...zmins),
     ),
@@ -60,10 +58,10 @@ export function buildTile(onEdit: () => void): TileEls {
   return { root, avatar, name, status, battery, bpm, pct, zone, effort, kcal, zmins, alert, editLabel, labelKey: '' };
 }
 
-export function renderTile(a: Athlete, t: number) {
+export function renderTile(a: Athlete, nowMs: number) {
   const el = a.el;
   const maxHr = maxHrFor(a.profile);
-  const stale = !a.last || t - a.last.t > STALE_MS;
+  const stale = !a.last || nowMs - a.last.t > STALE_MS;
   const showBpm = a.status === 'live' && !stale && !!a.last;
   const bpm = showBpm ? a.last!.bpm : null;
   const z = bpm !== null ? zoneFor(bpm, maxHr) : -1;
@@ -81,26 +79,26 @@ export function renderTile(a: Athlete, t: number) {
   // Long names step down a size and wrap instead of being cut off.
   el.name.dataset.long = a.profile.name.length > 12 ? (a.profile.name.length > 18 ? '2' : '1') : '0';
   el.status.textContent = a.status === 'live' && stale
-    ? (a.last ? 'No signal' : 'Waiting for data')
-    : demo && a.status === 'live' ? 'Simulated' : STATUS_TEXT[a.status];
+    ? (a.last ? m.app.tile.noSignal : m.app.tile.waiting)
+    : demo && a.status === 'live' ? m.app.tile.simulated : statusText(a.status);
   el.status.dataset.s = a.status === 'live' && stale ? 'stale' : demo && a.status === 'live' ? 'demo' : a.status;
-  el.battery.textContent = a.battery !== null && a.battery <= 20 ? `Battery ${a.battery}%` : '';
+  el.battery.textContent = a.battery !== null && a.battery <= 20 ? t(m.app.tile.battery, { n: a.battery }) : '';
   el.bpm.textContent = bpm !== null ? String(bpm) : '--';
   el.pct.textContent = pct !== null ? `${pct}%` : '';
-  el.zone.textContent = z > 0 ? `Z${z} ${ZONE_NAMES[z]}` : z === 0 ? ZONE_NAMES[0] : '';
+  el.zone.textContent = zoneLabel(z);
 
   const s = a.acc.stats;
   el.effort.textContent = effortMinutes(s).toFixed(1);
-  el.zmins.forEach((m, i) => { m.textContent = `Z${i + 1} ${(s.zoneSeconds[i + 1] / 60).toFixed(1)}`; });
+  el.zmins.forEach((chip, i) => { chip.textContent = `Z${i + 1} ${(s.zoneSeconds[i + 1] / 60).toFixed(1)}`; });
   const rough = !calorieInputsComplete(a.profile);
-  el.kcal.textContent = `${rough ? '~' : ''}${Math.round(s.kcal)} kcal`;
-  el.kcal.title = rough ? 'Rough estimate. Add age, weight and sex for a better one.' : 'Estimated from heart rate with the Keytel 2005 equation';
+  el.kcal.textContent = t(m.app.tile.kcal, { n: `${rough ? '~' : ''}${Math.round(s.kcal)}` });
+  el.kcal.title = rough ? m.app.tile.kcalRough : m.app.tile.kcalKeytel;
 
   let alert = '';
-  if (a.status === 'live' && a.last && a.last.contact === false) alert = 'Check strap contact: wet the pads';
-  else if (a.status === 'live' && a.last && stale) alert = 'No heart rate for a few seconds. Check the strap is on and wet.';
-  else if (a.status === 'reconnecting') alert = 'Strap dropped. Reconnecting on its own.';
-  else if (a.status === 'lost') alert = 'Out of range or strap off. Still trying. Click to retry or remove.';
+  if (a.status === 'live' && a.last && a.last.contact === false) alert = m.app.tile.alertContact;
+  else if (a.status === 'live' && a.last && stale) alert = m.app.tile.alertStale;
+  else if (a.status === 'reconnecting') alert = m.app.tile.alertReconnecting;
+  else if (a.status === 'lost') alert = m.app.tile.alertLost;
   el.alert.textContent = alert;
   el.alert.hidden = !alert;
 
@@ -108,7 +106,12 @@ export function renderTile(a: Athlete, t: number) {
   const key = `${a.profile.name}|${z}|${bpm === null ? '' : Math.round(bpm / 5)}|${el.status.textContent}|${alert}`;
   if (key !== el.labelKey) {
     el.labelKey = key;
-    el.editLabel.textContent = `Edit ${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `About ${Math.round(bpm! / 5) * 5} bpm, ${el.zone.textContent}` : el.status.textContent}.${alert ? ' ' + alert + '.' : ''}`;
+    const tile = m.app.tile;
+    el.editLabel.textContent = [
+      t(demo ? tile.editLabelDemo : tile.editLabel, { name: a.profile.name }),
+      z >= 0 ? t(tile.about, { bpm: Math.round(bpm! / 5) * 5, zone: el.zone.textContent }) : el.status.textContent,
+      alert,
+    ].filter(Boolean).join(' ');
   }
 }
 

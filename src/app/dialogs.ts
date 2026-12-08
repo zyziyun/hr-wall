@@ -2,6 +2,7 @@ import { now } from '../core/clock';
 import type { Sex } from '../core/hr/zones';
 import { renderCheck } from './check';
 import { $ } from './dom';
+import { m, t } from './i18n';
 import { sound } from './sessionCtl';
 import { athletes, type Athlete } from './state';
 import * as store from './store';
@@ -30,10 +31,10 @@ export function openAthlete(a: Athlete, isNew = false) {
   field(f, 'maxHr').value = p.maxHrOverride?.toString() ?? '';
   field(f, 'weight').value = p.weightKg?.toString() ?? '';
   field(f, 'sex').value = p.sex;
-  $('athlete-strap').textContent = a.source.kind === 'demo'
-    ? 'Simulated athlete (demo mode)'
-    : `${isNew ? 'New strap: ' : 'Strap: '}${a.strapName}${a.status === 'lost' ? '. Not connected, retrying.' : ''}`;
-  $('athlete-remove').textContent = a.status === 'lost' ? 'Remove' : 'Remove from wall';
+  const d = m.app.athlete;
+  const strap = t(isNew ? d.newStrap : d.strap, { strap: a.strapName });
+  $('athlete-strap').textContent = a.source.kind === 'demo' ? d.demoStrap : a.status === 'lost' ? t(d.notConnected, { text: strap }) : strap;
+  $('athlete-remove').textContent = a.status === 'lost' ? d.removeShort : d.remove;
   dlg('dlg-athlete').showModal();
   if (a.status === 'lost' && a.source.kind === 'ble') a.source.strap.retryNow();
 }

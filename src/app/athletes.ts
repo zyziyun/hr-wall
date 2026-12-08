@@ -4,6 +4,7 @@ import { Accumulator } from '../core/hr/session';
 import { maxHrFor, type Profile } from '../core/hr/zones';
 import { openAthlete } from './dialogs';
 import { $ } from './dom';
+import { m, t } from './i18n';
 import { updateButtons } from './sessionCtl';
 import { app, athletes, session, type Athlete, type Source } from './state';
 import { summarizeAthlete } from '../core/summary';
@@ -15,8 +16,8 @@ export function defaultName(strapName: string) {
   if (strapName && strapName.length <= 24 && !BRAND_NAMES.test(strapName)) return strapName;
   const used = new Set(athletes.map((a) => a.profile.name));
   let i = athletes.length + 1;
-  while (used.has(`Athlete ${i}`)) i++;
-  return `Athlete ${i}`;
+  while (used.has(t(m.app.athlete.defaultName, { n: i }))) i++;
+  return t(m.app.athlete.defaultName, { n: i });
 }
 
 export function addAthlete(id: string, strapName: string, profile: Profile, source: Source): Athlete {

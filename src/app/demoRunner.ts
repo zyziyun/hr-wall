@@ -5,6 +5,7 @@ import { DEMO_ROSTER, inDropout, mulberry32, stepDemo } from '../core/hr/demo';
 import { parseHeartRateMeasurement } from '../core/hr/parse';
 import { addAthlete, ingest, removeAthlete, setStatus } from './athletes';
 import { $, toast } from './dom';
+import { m, t } from './i18n';
 import { openPro } from './pro';
 import { resetSession } from './sessionCtl';
 import { app, athletes, limit, params } from './state';
@@ -16,7 +17,7 @@ const rand = mulberry32(Number(params.get('seed') ?? 42));
 
 export function startDemo() {
   if (athletes.some((a) => a.source.kind === 'ble')) {
-    toast('Remove real straps before starting the demo, so the two never mix.');
+    toast(m.app.toast.noMix);
     return;
   }
   app.demoMode = true;
@@ -30,17 +31,17 @@ export function startDemo() {
   timer = setInterval(tick, 1000 / (sp > 0 ? Math.min(120, sp) : 1));
   tick();
   track('demo_start');
-  toast('Demo running. Press Start to begin a simulated class.');
+  toast(m.app.toast.demoRunning);
 }
 
 export function addDemoAthlete() {
   if (athletes.length >= limit()) {
-    openPro(`The free version shows up to ${CONFIG.FREE_ATHLETE_LIMIT} athletes. This is the same in demo mode.`);
+    openPro(t(m.app.pro.freeCapDemo, { n: CONFIG.FREE_ATHLETE_LIMIT }));
     return;
   }
   const d = DEMO_ROSTER.find((r) => !athletes.some((a) => a.id === r.id));
-  if (!d) return toast('All simulated athletes are already on the wall.');
-  const a = addAthlete(d.id, 'Simulated strap', { ...d.profile }, { kind: 'demo', demo: d, state: { hr: d.restHr + 8, energyKj: 0 } });
+  if (!d) return toast(m.app.toast.allDemo);
+  const a = addAthlete(d.id, m.app.toast.simulatedStrap, { ...d.profile }, { kind: 'demo', demo: d, state: { hr: d.restHr + 8, energyKj: 0 } });
   a.status = 'live';
 }
 

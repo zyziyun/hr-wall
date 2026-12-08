@@ -3,7 +3,8 @@ import { now } from '../core/clock';
 import { intervalPhase } from '../core/hr/intervals';
 import { formatDuration } from '../core/hr/session';
 import { maxHrFor } from '../core/hr/zones';
-import { $, toast } from './dom';
+import { $, hideToast, toast } from './dom';
+import { m, t } from './i18n';
 import { app, athletes, elapsedMs, session } from './state';
 import * as store from './store';
 import { summarizeAthlete } from '../core/summary';
@@ -23,6 +24,7 @@ export function startPause() {
     athletes.forEach((a) => a.acc.reset());
     app.departed = [];
     lastPhaseKey = '';
+    hideToast(); // the 'press Start' hint would otherwise sit over the first lane
     track('session_start', { athletes: athletes.length, demo: app.demoMode ? 1 : 0 });
   } else if (session.state === 'running') {
     session.elapsedBefore = elapsedMs();
@@ -75,11 +77,11 @@ export function resetSession() {
 export function updateButtons() {
   const start = $<HTMLButtonElement>('btn-start');
   start.disabled = athletes.length === 0 && session.state === 'idle';
-  start.textContent = session.state === 'idle' ? 'Start' : session.state === 'running' ? 'Pause' : 'Resume';
+  start.textContent = session.state === 'idle' ? m.app.start : session.state === 'running' ? m.app.pause : m.app.resume;
   start.setAttribute('aria-pressed', String(session.state === 'running'));
   $<HTMLButtonElement>('btn-end').disabled = session.state === 'idle';
   const add = $('btn-add');
-  const label = app.demoMode ? 'Add athlete' : 'Add strap';
+  const label = app.demoMode ? m.app.addAthlete : m.app.addStrap;
   add.setAttribute('aria-label', label);
   add.querySelector('.lbl-long')!.textContent = label;
   document.body.dataset.session = session.state;
@@ -109,7 +111,7 @@ export async function syncWakeLock() {
     } catch {
       if (!warned) {
         warned = true;
-        toast('This laptop may dim the screen during class. Turn off sleep in power settings to be safe.', 7000);
+        toast(m.app.toast.wakeLock, 7000);
       }
     } finally {
       pending = false;
@@ -148,12 +150,12 @@ export function renderClock() {
   document.body.dataset.phase = '';
   if (session.state === 'idle') {
     main.textContent = '0:00';
-    sub.textContent = athletes.length ? 'Ready. Press Start.' : 'Not started';
+    sub.textContent = athletes.length ? m.app.clock.ready : m.app.clock.notStarted;
     return;
   }
   if (!plan.enabled) {
     main.textContent = formatDuration(e);
-    sub.textContent = session.state === 'paused' ? 'Paused' : 'Class running';
+    sub.textContent = session.state === 'paused' ? m.app.clock.paused : m.app.clock.running;
     return;
   }
   const p = intervalPhase(plan, e);
@@ -163,11 +165,12 @@ export function renderClock() {
   lastPhaseKey = key;
   if (p.phase === 'done') {
     main.textContent = formatDuration(e);
-    sub.textContent = 'Intervals done';
+    sub.textContent = m.app.clock.intervalsDone;
   } else {
     main.textContent = formatDuration(Math.ceil(p.remainingSec));
-    const label = p.phase === 'warmup' ? 'Warm up' : `${p.phase === 'work' ? 'Work' : 'Rest'} · round ${p.round} of ${p.rounds}`;
-    sub.textContent = `${label} · ${formatDuration(e)} total${session.state === 'paused' ? ' · paused' : ''}`;
+    const c = m.app.clock;
+    const label = p.phase === 'warmup' ? c.warmup : t(c.round, { phase: p.phase === 'work' ? c.work : c.rest, round: p.round, rounds: p.rounds });
+    sub.textContent = t(c.total, { label, time: formatDuration(e) }) + (session.state === 'paused' ? c.pausedSuffix : '');
   }
 }
 
