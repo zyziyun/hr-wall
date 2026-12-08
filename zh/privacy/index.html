@@ -27,18 +27,7 @@
   <meta name="twitter:title" content="隐私" />
   <meta name="twitter:description" content="HR Wall 把心率数据留在你的笔记本上。没有账号，不上传。这里说明存了什么、存在哪、怎么删。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -67,7 +56,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     </ul>
     <p>这些都存在浏览器里本站的本地存储中。在 Chrome 或 Edge 里清除网站数据就会删掉。导出的 CSV 和图片是你下载的文件，由你自己保管。</p>
     <h2>蓝牙</h2>
-    <p>网站在连接任何心率带之前，Chrome 都会先弹出自己的选择框。HR Wall 只申请心率服务，以及在支持时读取电量。它看不到其他蓝牙设备。</p>
+    <p>网站要连接心率带，Chrome 都会先弹出自己的选择框让你确认。HR Wall 只申请心率服务，以及在支持时读取电量。它看不到其他蓝牙设备。</p>
     <h2>统计分析</h2>
     <p>如果开启了统计，本站使用 Plausible，它不用 cookie，也不收集个人数据。它只统计页面浏览量和少数几个事件，比如“开始演示”或“结束课程”，附带学员人数和分钟数。从不包含名字或心率。</p>
     <h2>托管</h2>

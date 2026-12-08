@@ -27,18 +27,7 @@
   <meta name="twitter:title" content="Novedades" />
   <meta name="twitter:description" content="Qué ha cambiado en HR Wall y cuándo." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>

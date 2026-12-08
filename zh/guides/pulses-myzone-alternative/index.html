@@ -28,18 +28,7 @@
   <meta name="twitter:description" content="面向小型场馆和私教的团体心率显示工具对比：各自需要什么、花多少钱，以及什么情况下不该选 HR Wall。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HR Wall、Pulses、Myzone 和 Polar Club 对比","description":"面向小型场馆和私教的团体心率显示工具对比：各自需要什么、花多少钱，以及什么情况下不该选 HR Wall。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/pulses-myzone-alternative/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -58,15 +47,15 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <h1>HR Wall、Pulses、Myzone 和 Polar Club 对比</h1>
     <p class="updated">更新于 2026年12月8日</p>
 
-<p>这里的每个工具都能把一群人的心率投到屏幕上。区别在于需要什么硬件、能带多少人、谁来付钱。下面的价格是 2026 年 12 月从各家官网或应用商店页面看到的，之后可能会变。</p>
+<p>这里的每个工具都能把一群人的心率投到屏幕上。区别在于需要什么硬件、能带多少人、谁来付钱。下面的价格是 2026 年 12 月在各家自己的页面上查到的，之后可能会变：<a href="https://www.getpulsesapp.com/pricing">Pulses 价格页</a>、<a href="https://apps.apple.com/us/app/pulses-group-heart-rate/id6504866987">Pulses 的 App Store 页面</a>、<a href="https://www.polar.com/en/club">Polar Club</a> 和 <a href="https://www.myzone.org/">Myzone</a>。</p>
 
 <table class="compare">
   <thead><tr><th scope="col"></th><th scope="col">HR Wall</th><th scope="col">Pulses</th><th scope="col">Myzone</th><th scope="col">Polar Club</th></tr></thead>
   <tbody>
-    <tr><th scope="row">运行环境</th><td>笔记本上的 Chrome 或 Edge</td><td>iPhone 或 iPad app</td><td>Myzone app 和场馆主机</td><td>支持设备上的 Polar app</td></tr>
+    <tr><th scope="row">运行环境</th><td>笔记本上的 Chrome 或 Edge</td><td>iPhone 或 iPad app</td><td>Myzone app 和场馆主机</td><td>Polar Club iPad app，投屏到大屏</td></tr>
     <tr><th scope="row">心率带</th><td>任何标准蓝牙心率带</td><td>蓝牙心率带</td><td>Myzone 心率带</td><td>Polar 传感器</td></tr>
-    <tr><th scope="row">人数</th><td>每台笔记本约 4 到 7 人</td><td>最多 20 人</td><td>整个场馆</td><td>一个班</td></tr>
-    <tr><th scope="row">起步价格</th><td>4 人免费，Pro $39 一年</td><td>$129.99 一年</td><td>心率带加场馆费用，按场馆报价</td><td>基础版免费，有付费档</td></tr>
+    <tr><th scope="row">人数</th><td>每台笔记本约 4 到 7 人</td><td>最多 20 人</td><td>整个场馆</td><td>最多 90 人</td></tr>
+    <tr><th scope="row">起步价格</th><td>4 人免费，Pro $39 一年</td><td>美国 $149.99 一年</td><td>心率带加场馆费用，按场馆报价</td><td>30 天试用后订阅，注册时显示价格</td></tr>
     <tr><th scope="row">会员 app</th><td>无</td><td>无</td><td>有</td><td>有</td></tr>
     <tr><th scope="row">数据是否离开场馆</th><td>否，只留在笔记本上</td><td>见厂商说明</td><td>是，云端账号</td><td>是，云端账号</td></tr>
   </tbody>
@@ -81,10 +70,10 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 
 <h2>选别的更合适的情况</h2>
 <ul>
-  <li><strong>每天都有 10 人以上的课。</strong>一台笔记本的蓝牙带不动这么多心率带。iPad 上的 Pulses 最多能带 20 人，场馆级系统用的是为大空间设计的 ANT+ 接收器。</li>
+  <li><strong>每天都有 10 人以上的课。</strong>一台笔记本的蓝牙连不了这么多心率带。iPad 上的 Pulses 最多能带 20 人，场馆级系统用的是为大空间设计的 ANT+ 接收器。</li>
   <li><strong>你只有 Apple 设备。</strong>Web Bluetooth 在 iPhone 和 iPad 上用不了。Pulses 就是为这种情况做的。</li>
-  <li><strong>你希望会员在两次上课之间也能记录训练。</strong>Myzone 和 Polar Club 给每个会员一个 app 和历史记录。HR Wall 有意不做这些。</li>
-  <li><strong>学校需要跨多节课、按学生出报告。</strong>Polar 的教育产品就是为此设计的。</li>
+  <li><strong>你希望会员不上课的时候也能记录训练。</strong>Myzone 和 Polar Club 给每个会员一个 app 和历史记录。HR Wall 有意不做这些。</li>
+  <li><strong>学校要按学生出多节课的报告。</strong>Polar 有专门的教育产品。</li>
 </ul>
 
 <h2>HR Wall 能做、其他几家做不到的</h2>

@@ -28,25 +28,14 @@
   <meta name="twitter:description" content="Où placer le portable, HDMI ou cast, réglages d'image de la TV, garder l'écran allumé, et la taille des chiffres vus du fond de la salle." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Afficher la fréquence cardiaque en direct sur la TV de la salle","description":"Où placer le portable, HDMI ou cast, réglages d'image de la TV, garder l'écran allumé, et la taille des chiffres vus du fond de la salle.","inLanguage":"fr","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/fr/guides/tv-setup/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="top">
     <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="/fr/guides/">Guides</a>
       <a href="/fr/changelog/">Nouveautés</a>
       <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
@@ -69,13 +58,13 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 
 <h2>3. Réglez l'image de la TV une fois pour toutes</h2>
 <ul>
-  <li>Mettez l'entrée de la TV en mode <strong>PC</strong> ou <strong>Jeu</strong>. Les modes cinéma zooment souvent un peu l'image, ce qui coupe l'horloge et les bords de chaque ligne.</li>
+  <li>Mettez l'entrée de la TV en mode <strong>PC</strong> ou <strong>Jeu</strong>. Les modes cinéma recadrent souvent légèrement l'image, ce qui coupe l'horloge et les bords de chaque ligne.</li>
   <li>Désactivez le lissage de mouvement. Il rend les chiffres flous quand ils changent.</li>
   <li>Côté portable, utilisez la résolution native de la TV, en général 1920 par 1080 ou 3840 par 2160.</li>
 </ul>
 
 <h2>4. Gardez l'écran allumé</h2>
-<p>Pendant un cours, HR Wall demande au navigateur de garder l'écran allumé. Certains portables baissent quand même la luminosité sur batterie ou quand un réglage d'alimentation se déclenche. Branchez le chargeur et réglez l'écran pour qu'il ne se mette jamais en veille sur secteur. Si le maintien de l'écran échoue, HR Wall vous le signale une fois par un message.</p>
+<p>Pendant le cours, HR Wall demande au navigateur de garder l'écran allumé. Certains portables baissent quand même la luminosité sur batterie ou quand un réglage d'alimentation se déclenche. Branchez le chargeur et réglez l'écran pour qu'il ne se mette jamais en veille sur secteur. Si le navigateur refuse, HR Wall vous prévient une fois par un message.</p>
 
 <h2>5. Vérifiez depuis le fond de la salle</h2>
 <p>Voici les tailles de texte utilisées par l'écran en 1920 par 1080, en plein écran, mesurées dans Chrome :</p>
@@ -88,7 +77,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <tr><th scope="row">Minutes en Z3 et plus</th><td>73 px</td><td>53 px</td></tr>
   </tbody>
 </table>
-<p>Une TV 16:9 de 55 pouces mesure environ 1 218 mm de large, donc chaque pixel d'une image de 1920 de large fait environ 0,63 mm. Une fréquence cardiaque de 151 px fait à peu près 95 mm de haut, du haut du caractère le plus grand au bas du plus bas. C'est le chiffre que les gens regardent en pleine série. Les prénoms et les zones sont plus petits : placez-vous là où s'entraîne l'athlète le plus éloigné et vérifiez que vous arrivez à les lire. Sinon, prenez une TV plus grande ou mettez moins d'athlètes par écran.</p>
+<p>Une TV 16:9 de 55 pouces mesure environ 1 218 mm de large, donc chaque pixel d'une image de 1920 de large fait environ 0,63 mm. La fréquence cardiaque est affichée avec une taille de police de 151 px. Dans les polices système, les chiffres font environ 70 % de la taille de police, soit environ 105 px, ou à peu près 67 mm de haut. C'est le chiffre que les gens regardent en pleine série. Les prénoms et les zones sont plus petits : placez-vous là où s'entraîne l'athlète le plus éloigné et vérifiez que vous arrivez à les lire. Sinon, prenez une TV plus grande ou mettez moins d'athlètes par écran.</p>
 
 <h2>Avant le premier cours</h2>
 <ol>

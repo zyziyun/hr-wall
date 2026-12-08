@@ -28,18 +28,7 @@
   <meta name="twitter:description" content="Las fórmulas exactas detrás del % de la máxima, las zonas, los minutos en cada zona y las calorías, con sus fuentes y los límites de cada una." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo calcula HR Wall las zonas, los minutos y las calorías","description":"Las fórmulas exactas detrás del % de la máxima, las zonas, los minutos en cada zona y las calorías, con sus fuentes y los límites de cada una.","inLanguage":"es","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/es/guides/how-the-numbers-work/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -64,13 +53,13 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <p>La banda envía una medición Bluetooth Heart Rate Measurement, la característica 0x2A37, aproximadamente una vez por segundo. HR Wall lee de ella la frecuencia cardiaca de 8 o 16 bits, los bits de contacto con la piel, el campo de energía y los intervalos RR. Las lecturas por debajo de 25 o por encima de 250 bpm se descartan como ruido. Si no llega ninguna lectura en 5 segundos, el carril muestra Sin señal en lugar de un número congelado.</p>
 
 <h2>FC máxima</h2>
-<p>Manda la máxima de una prueba escrita en el carril. Si no la hay, HR Wall usa Tanaka et al. 2001: <code>max = 208 - 0.7 x age</code>, redondeado. Sin edad, asume 190 bpm, y conviene que indiques la edad.</p>
+<p>Si en el carril hay una máxima de prueba, se usa esa. Si no, HR Wall usa Tanaka et al. 2001: <code>max = 208 - 0.7 x age</code>, redondeado. Sin edad, asume 190 bpm, así que conviene indicarla.</p>
 
 <h2>% de la máxima y zona</h2>
 <p><code>% of max = floor(heart rate / max x 100)</code>. Redondea hacia abajo para que el porcentaje nunca contradiga la zona: 89.6% se muestra como 89 y se queda en la zona 4. Las zonas empiezan en 50, 60, 70, 80 y 90%.</p>
 
 <h2>Minutos en cada zona</h2>
-<p>El tiempo solo cuenta mientras corre el reloj de la clase. El tiempo entre dos lecturas se asigna a la zona de la primera. Un hueco de más de 5 segundos no se cuenta, así que una banda que se desconecta un minuto no le suma un minuto a nadie. Pausar el reloj o que una banda se reconecte empieza una cadena nueva. <strong>Minutos en Z3 o más</strong> es la suma de las zonas 3, 4 y 5.</p>
+<p>El tiempo solo cuenta mientras corre el reloj de la clase. El tiempo entre dos lecturas se asigna a la zona de la primera. Un hueco de más de 5 segundos no se cuenta, así que una banda que se desconecta un minuto no le suma un minuto a nadie. Al pausar el reloj o cuando una banda se reconecta, el conteo empieza un tramo nuevo. <strong>Minutos en Z3 o más</strong> es la suma de las zonas 3, 4 y 5.</p>
 
 <h2>Calorías</h2>
 <p>Las calorías usan las ecuaciones basadas en frecuencia cardiaca de Keytel et al., 2005, publicadas en el Journal of Sports Sciences. Por minuto:</p>
@@ -85,7 +74,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <p>La frecuencia cardiaca media del resumen es la media ponderada por tiempo sobre los segundos contados. El pico es la lectura aceptada más alta mientras corría el reloj.</p>
 
 <h2>Modo demo</h2>
-<p>Los atletas de la demo son simulados. La demo genera paquetes 0x2A37 reales y los pasa por el mismo analizador que una banda real, así que prueba el mismo código. Todo lo que sale del modo demo va marcado como DEMO, también el CSV y la imagen.</p>
+<p>Los atletas de la demo son simulados. La demo genera paquetes 0x2A37 reales y los pasa por el mismo analizador que una banda real, así que pone a prueba el mismo código. Todo lo que sale del modo demo va marcado como DEMO, también el CSV y la imagen.</p>
 <p>El código está abierto en <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. Los cálculos están en <code>src/hr/zones.ts</code> y <code>src/hr/session.ts</code>, con pruebas unitarias para cada regla.</p>
 
     <aside class="next" aria-label="Más guías">

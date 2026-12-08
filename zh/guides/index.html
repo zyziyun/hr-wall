@@ -27,18 +27,7 @@
   <meta name="twitter:title" content="心率墙使用指南" />
   <meta name="twitter:description" content="电视怎么摆、HIIT 怎么设区间、心率带连不上怎么办、几款团体心率工具对比，以及 HR Wall 每个数字的具体算法。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -54,11 +43,11 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
   </header>
   <main id="main" class="prose">
     <h1>使用指南</h1>
-    <p class="lede">写给把心率投到屏幕上的教练，简短实用。</p>
+    <p class="lede">写给把心率投到屏幕上带课的教练，每篇都不长。</p>
     <ul class="guide-list">
       <li><a href="/zh/guides/tv-setup/"><strong>把实时心率墙投到场馆电视上</strong><span>笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。</span></a></li>
       <li><a href="/zh/guides/heart-rate-zones-for-hiit/"><strong>HIIT 和团课的心率区间</strong><span>HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。</span></a></li>
-      <li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/"><strong>在 Chrome 里连不上蓝牙心率带怎么办</strong><span>列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。</span></a></li>
+      <li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/"><strong>在 Chrome 里连不上蓝牙心率带怎么办</strong><span>列表里找不到心率带、连上又掉、刷新后全没了。按症状列出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。</span></a></li>
       <li><a href="/zh/guides/pulses-myzone-alternative/"><strong>HR Wall、Pulses、Myzone 和 Polar Club 对比</strong><span>面向小型场馆和私教的团体心率显示工具对比：各自需要什么、花多少钱，以及什么情况下不该选 HR Wall。</span></a></li>
       <li><a href="/zh/guides/how-the-numbers-work/"><strong>HR Wall 怎么计算区间、分钟数和卡路里</strong><span>最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。</span></a></li>
     </ul>

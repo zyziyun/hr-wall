@@ -12,7 +12,7 @@ import { content as enContent } from '../src/core/content/en.ts';
 import { content as zhContent } from '../src/core/content/zh.ts';
 import { content as frContent } from '../src/core/content/fr.ts';
 import { content as esContent } from '../src/core/content/es.ts';
-import { LANG_TAG, LOCALES, SITE, ampFix, esc, fmt, links, localePath, longDate, page } from './site/layout.mjs';
+import { LANG_SCRIPT, LANG_TAG, LOCALES, SITE, ampFix, esc, fmt, links, localePath, longDate, page } from './site/layout.mjs';
 import { landingBody, landingJsonLd } from './site/landing.mjs';
 
 const MESSAGES = { en, zh, fr, es };
@@ -168,6 +168,9 @@ write('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.join('\n')}
 </urlset>
 `);
+
+// The language redirect, as a file so no inline script is needed.
+write('public/lang.js', LANG_SCRIPT + '\n');
 
 // Health check for uptime monitors: a static file, so it answers even if the app bundle is broken.
 let commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || 'unknown';

@@ -28,18 +28,7 @@
   <meta name="twitter:description" content="Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome","description":"Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge.","inLanguage":"es","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -71,8 +60,8 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <h2>Conecta y luego se desconecta una y otra vez</h2>
 <ul>
   <li><strong>Distancia y cuerpos.</strong> Acerca el portátil a donde se entrena, a la altura del pecho. Consulta <a href="/es/guides/tv-setup/">la guía de configuración de la TV</a>.</li>
-  <li><strong>Contacto seco.</strong> Si el carril dice Revisa el contacto de la banda, la banda está puesta pero no puede leer el latido. Humedece los electrodos y ajusta la cinta.</li>
-  <li><strong>El portátil está en su límite.</strong> Cada chip Bluetooth admite un número limitado de conexiones. Los casos publicados lo sitúan entre unas 4 y 7, y en Windows las bandas de más pueden dejar de actualizarse sin mostrar ningún error. Si la que falla es la última banda que añadiste, probablemente has encontrado el techo de tu portátil. HR Wall te avisa cuando una banda nueva no consigue conectar y ya hay 4 o más en el muro.</li>
+  <li><strong>Contacto seco.</strong> Si el carril dice Revisa el contacto de la banda, la banda está puesta pero no puede leer el latido. Humedece los electrodos y aprieta un poco la banda.</li>
+  <li><strong>El portátil está en su límite.</strong> Cada chip Bluetooth admite un número limitado de conexiones. Los casos publicados lo sitúan entre unas 4 y 7: <a href="https://learn.microsoft.com/en-us/answers/questions/452987/how-many-ble-bonding-connection-are-supported-by-w">Microsoft Q&amp;A</a> para Windows, un <a href="https://github.com/orgs/espruino/discussions/1966">hilo de Espruino</a> y la <a href="https://github.com/WebBluetoothCG/web-bluetooth/issues/342">incidencia abierta en la especificación de Web Bluetooth</a>. En Windows, las bandas de más pueden dejar de actualizarse sin mostrar ningún error. Si la que falla es la última banda que añadiste, probablemente has encontrado el techo de tu portátil. HR Wall te avisa cuando una banda nueva no consigue conectar y ya hay 4 o más en el muro.</li>
 </ul>
 <p>Cuando una banda se desconecta, HR Wall sigue reintentando solo, con esperas cada vez más largas, y nunca se rinde. Tras un minuto más o menos sin datos, el carril dice Perdida y puedes hacer clic para reintentar al momento o quitarla.</p>
 
@@ -86,13 +75,13 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <table>
   <thead><tr><th scope="col">Banda</th><th scope="col">Qué debes saber</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Polar H9, H10</th><td>Frecuencia cardiaca Bluetooth estándar. La H10 admite dos conexiones, así que una app del teléfono y HR Wall pueden leerla a la vez.</td></tr>
+    <tr><th scope="row">Polar H9, H10</th><td>Frecuencia cardiaca Bluetooth estándar. Polar indica que la H10 acepta dos conexiones Bluetooth a la vez, así que una app del teléfono y HR Wall deberían poder leerla al mismo tiempo.</td></tr>
     <tr><th scope="row">Wahoo TICKR</th><td>Frecuencia cardiaca Bluetooth estándar. Las luces del sensor indican que está despierta.</td></tr>
     <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Elige la entrada Bluetooth. ANT+ no es visible para un navegador.</td></tr>
     <tr><th scope="row">Coospo y otras bandas económicas</th><td>Normalmente usan frecuencia cardiaca Bluetooth estándar. Si funciona con Zwift por Bluetooth, es muy probable que funcione aquí.</td></tr>
   </tbody>
 </table>
-<p>Estas notas se basan en que cada banda usa el perfil estándar Bluetooth Heart Rate. Todavía no se han probado todas en HR Wall; la página de inicio indica cuáles sí.</p>
+<p>Estas notas se basan en que cada banda usa el perfil estándar Bluetooth Heart Rate y en las especificaciones de cada fabricante. Todavía no se ha probado ninguna de estas bandas en HR Wall, así que empareja una antes de planificar una clase con ella.</p>
 
     <aside class="next" aria-label="Más guías">
       <h2>Más guías</h2>

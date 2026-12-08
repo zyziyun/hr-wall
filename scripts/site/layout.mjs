@@ -27,11 +27,12 @@ export const links = (locale) => ({
 });
 
 /**
- * Runs before first paint. Mirrors pickLocale in src/core/i18n/locales.ts, kept tiny and inline so a
+ * Served as /lang.js and loaded blocking in <head>, so it runs before first paint and the CSP can stay
+ * script-src 'self'. Mirrors pickLocale in src/core/i18n/locales.ts, kept tiny and inline so a
  * visitor never sees the wrong language flash: ?lang hint, then a saved switcher choice, then the browser
  * languages. Only English pages at the root redirect on their own; a /zh/ link from a Chinese channel stays put.
  */
-const LANG_SCRIPT = `(function(){var L=${JSON.stringify(LOCALES)},K="hrw.lang",cur=document.documentElement.dataset.locale;
+export const LANG_SCRIPT = `(function(){var L=${JSON.stringify(LOCALES)},K="hrw.lang",cur=document.documentElement.dataset.locale;
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
 var rest=location.pathname.replace(/^\\/(zh|fr|es)(?=\\/)/,"");
 function ok(l){return L.indexOf(l)>=0}
@@ -112,7 +113,7 @@ ${ogAlt ? `  <meta property="og:image:alt" content="${esc(ogAlt)}" />\n` : ''}  
   <meta name="twitter:title" content="${esc(ogTitle ?? title)}" />
   <meta name="twitter:description" content="${esc(ogDescription ?? description)}" />
   <meta name="twitter:image" content="${SITE}/og.png" />
-${lds.map((ld) => `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n`).join('')}  <script>${LANG_SCRIPT}</script>
+${lds.map((ld) => `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n`).join('')}  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>

@@ -28,18 +28,7 @@
   <meta name="twitter:description" content="HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HIIT 和团课的心率区间","description":"HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -58,7 +47,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <h1>HIIT 和团课的心率区间</h1>
     <p class="updated">更新于 2026年12月8日</p>
 
-<p>心率区间就是按最大心率的百分比划分的心率范围。有了区间，25 岁和 60 岁的学员可以在同样的相对强度下训练，虽然显示的心率数字不同。HR Wall 用的是常见的五区间模型。</p>
+<p>心率区间就是按最大心率的百分比划分的心率范围。有了区间，25 岁和 60 岁的学员心率数字虽然不同，也能按同样的相对强度来练。HR Wall 用的是常见的五区间模型。</p>
 
 <table>
   <thead><tr><th scope="col">区间</th><th scope="col">最大心率百分比</th><th scope="col">一般的体感</th></tr></thead>
@@ -73,8 +62,8 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <p>低于 50% 时横条显示静息。体感这一列只是粗略参考，因人、因体能水平而异，不能当作测试。</p>
 
 <h2>最大心率从哪来</h2>
-<p>如果只填了年龄，HR Wall 用 Tanaka 公式估算最大心率：208 减去 0.7 乘以年龄。Tanaka、Monahan 和 Seals 在 2001 年汇总了大量研究，发表在 Journal of the American College of Cardiology 上，发现它比老的 220 减年龄更贴近实测值。</p>
-<p>任何年龄公式描述的都是平均水平。落到具体某个人身上，可能偏高也可能偏低，而且偏差可以很大。如果学员最近做过力竭测试或比赛，有实测的最大心率，就填到他横条上的最大心率里。实测值永远比公式准。</p>
+<p>如果只填了年龄，HR Wall 用 Tanaka 公式估算最大心率：208 减去 0.7 乘以年龄。Tanaka、Monahan 和 Seals 在 2001 年汇总了大量研究，结果发表在 Journal of the American College of Cardiology 上。他们发现这个公式比老的 220 减年龄更接近实测值。</p>
+<p>任何年龄公式描述的都是平均水平。落到具体某个人身上，可能偏高也可能偏低，而且偏差可以很大。如果学员最近做过力竭测试或比过赛，知道自己的最大心率，就把实测值填到他的横条里。实测值永远比公式准。</p>
 <p>估算不准的信号：有人整组间歇都在 Z5，还能边练边聊天；或者明明已经拼尽全力，却始终上不了 Z3。先问问本人，再调整他的最大心率。</p>
 
 <h2>间歇训练时怎么看心率墙</h2>
@@ -86,8 +75,8 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 </ul>
 
 <h2>Z3 及以上分钟数</h2>
-<p>每条横条右侧的大数字，统计的是课程计时期间在 3、4、5 区的分钟数。会员一看就懂，也愿意去刷。课后总结按这个数字排名，并列出每个区间的分钟数。</p>
-<p>HR Wall 是训练显示工具，不是医疗器械。区间只是参考，医生不建议的情况下，任何人都不应该硬冲 Z5。</p>
+<p>每条横条右侧的大数字，是课程计时期间待在 3、4、5 区的分钟数。会员一看就懂，也愿意去刷。课后总结按这个数字排名，并列出每个区间的分钟数。</p>
+<p>HR Wall 是训练显示工具，不是医疗器械。区间只是参考，医生没有同意的话，谁都不该硬冲 Z5。</p>
 
     <aside class="next" aria-label="更多指南">
       <h2>更多指南</h2>

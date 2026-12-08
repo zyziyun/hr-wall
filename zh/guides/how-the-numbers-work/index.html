@@ -28,18 +28,7 @@
   <meta name="twitter:description" content="最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HR Wall 怎么计算区间、分钟数和卡路里","description":"最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/how-the-numbers-work/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -58,10 +47,10 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <h1>HR Wall 怎么计算区间、分钟数和卡路里</h1>
     <p class="updated">更新于 2026年12月8日</p>
 
-<p>心率墙上的每个数字都来自心率、学员资料和课程计时。不会发送到任何服务器。这一页列出具体规则，方便教练给会员解释这些数字。</p>
+<p>心率墙上的每个数字都是用心率、学员资料和课程计时算出来的，不经过任何服务器。这一页列出具体规则，方便教练给会员解释这些数字。</p>
 
 <h2>心率</h2>
-<p>心率带大约每秒发送一次蓝牙心率测量数据，也就是特征值 0x2A37。HR Wall 从中读取 8 位或 16 位心率、皮肤接触标志位、能量字段和 RR 间期。低于 25 或高于 250 bpm 的读数视为噪声丢弃。如果 5 秒没有收到读数，横条显示无信号，而不是停在一个旧数字上。</p>
+<p>心率带大约每秒发送一次蓝牙心率测量数据，也就是特征值 0x2A37。HR Wall 从中读取 8 位或 16 位心率、皮肤接触标志位、能量字段和 RR 间期。低于 25 或高于 250 bpm 的读数当作噪声丢掉。如果 5 秒没有收到读数，横条显示无信号，而不是停在一个旧数字上。</p>
 
 <h2>最大心率</h2>
 <p>横条上填了实测最大心率，就用实测值。否则 HR Wall 用 Tanaka et al. 2001：<code>max = 208 - 0.7 x age</code>，四舍五入。没有年龄时默认 190 bpm，这种情况请补上年龄。</p>
@@ -70,7 +59,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
 <p><code>% of max = floor(heart rate / max x 100)</code>。向下取整，是为了让百分比和区间永远对得上：89.6% 显示为 89，仍然在 4 区。各区间分别从 50、60、70、80 和 90% 开始。</p>
 
 <h2>各区间分钟数</h2>
-<p>只有课程计时在走的时候才计时。两次读数之间的时间，算到前一次读数所在的区间。间隔超过 5 秒的不计入，所以心率带掉线一分钟，谁也不会白得一分钟。暂停计时或心率带重连后，重新开始计算。<strong>Z3 及以上分钟数</strong>就是 3、4、5 区的分钟数相加。</p>
+<p>只有课程计时在走的时候才计时。两次读数之间的时间，算到前一次读数所在的区间。间隔超过 5 秒的不计入，所以心率带掉线一分钟，谁也不会白得一分钟。暂停计时或心率带重连后，从头开始接着算。<strong>Z3 及以上分钟数</strong>就是 3、4、5 区的分钟数相加。</p>
 
 <h2>卡路里</h2>
 <p>卡路里用的是 Keytel et al., 2005 发表在 Journal of Sports Sciences 上的心率公式。每分钟消耗：</p>

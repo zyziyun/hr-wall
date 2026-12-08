@@ -27,18 +27,7 @@
   <meta name="twitter:title" content="更新日志" />
   <meta name="twitter:description" content="HR Wall 每次更新了什么。" />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
@@ -58,12 +47,12 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <section class="release">
       <h2>支持四种语言，换了一套新配色</h2>
       <p class="updated"><time datetime="2026-12-08">2026年12月8日</time></p>
-      <ul><li>网站和心率墙现在支持英文、中文、法文和西班牙文。在任意页面顶部选择语言，选择会被记住。</li><li>配色改用 Radix Colors 色阶，对比度由测试检查，所有文字和按钮都符合 WCAG。</li><li>心率解析、区间计算和所有文案都移到了一个不含浏览器代码的核心模块里，为以后的 iPhone 和 iPad app 做准备。</li></ul>
+      <ul><li>网站和心率墙现在支持英文、中文、法文和西班牙文。在任意页面顶部切换语言，下次打开会记住。</li><li>配色改用 Radix Colors 色阶，用测试检查对比度，所有文字和按钮都符合 WCAG。</li><li>心率解析、区间计算和所有文案都移到了一个不含浏览器代码的核心模块里，为以后的 iPhone 和 iPad app 做准备。</li></ul>
     </section>
     <section class="release">
       <h2>为电视重新设计的心率墙</h2>
       <p class="updated"><time datetime="2026-12-08">2026年12月8日</time></p>
-      <ul><li>新的横条布局：每位学员一行，显示首字母、心率、区间、带标记的 Z1 到 Z5 进度条，以及各区间分钟数。</li><li>文字随屏幕缩放。1920 x 1080 屏幕、4 位学员时，心率数字高 151 px，名字高 73 px。</li><li>菜单里的排序视图按 Z3 及以上分钟数给横条排序。</li><li>课程总结改为每位学员一张卡片，显示区间分钟数、平均心率、最高心率和卡路里，按强度排序。</li><li>手机上改为堆叠卡片，每个数字都看得到。</li><li>五篇指南：电视设置、HIIT 心率区间、连接问题排查、实话实说的对比，以及数字是怎么算的。</li></ul>
+      <ul><li>新的横条布局：每位学员一行，显示首字母、心率、区间、带标记的 Z1 到 Z5 进度条，以及各区间分钟数。</li><li>文字随屏幕缩放。1920 x 1080 屏幕、4 位学员时，心率数字高 151 px，名字高 73 px。</li><li>菜单里的排序视图按 Z3 及以上分钟数给横条排序。</li><li>课程总结改为每位学员一张卡片，显示区间分钟数、平均心率、最高心率和卡路里，按强度排序。</li><li>手机上改为堆叠卡片，每个数字都看得到。</li><li>新增五篇指南：电视设置、HIIT 心率区间、连接问题排查、几款工具的对比，以及数字是怎么算的。</li></ul>
     </section>
     <section class="release">
       <h2>首次发布</h2>

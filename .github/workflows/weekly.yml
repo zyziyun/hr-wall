@@ -16,10 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Generated pages, tokens and sitemap match their sources
+        run: git diff --exit-code -- index.html zh fr es guides changelog privacy 404.html app/index.html public/sitemap.xml src/styles/tokens.css
       - run: npm test
       - run: npx playwright install --with-deps chrome
       - run: npx playwright test
@@ -31,11 +33,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chrome
       - name: Demo class on the live site
-        run: npx playwright test tests/e2e/demo.spec.ts -g "demo class runs end to end"
+        run: npx playwright test tests/e2e/demo.spec.ts tests/e2e/i18n.spec.ts -g "demo class runs end to end|hreflang|sitemap"
         env:
           BASE_URL: https://hrwall.vercel.app

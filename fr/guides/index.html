@@ -27,25 +27,14 @@
   <meta name="twitter:title" content="Guides pour faire tourner un écran cardio" />
   <meta name="twitter:description" content="Installer la TV, choisir les zones pour le HIIT, régler les problèmes d'appairage, comparer les outils cardio de groupe et voir exactement comment HR Wall calcule chaque chiffre." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="top">
     <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="/fr/guides/">Guides</a>
       <a href="/fr/changelog/">Nouveautés</a>
       <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>

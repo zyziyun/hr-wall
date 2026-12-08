@@ -27,25 +27,14 @@
   <meta name="twitter:title" content="Confidentialité" />
   <meta name="twitter:description" content="HR Wall garde les données de fréquence cardiaque sur votre portable. Pas de compte, pas d'envoi en ligne. Ce qui est stocké, où, et comment le supprimer." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="top">
     <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="/fr/guides/">Guides</a>
       <a href="/fr/changelog/">Nouveautés</a>
       <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
@@ -69,7 +58,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <h2>Bluetooth</h2>
     <p>Chrome affiche sa propre liste de sélection avant que le site puisse communiquer avec une ceinture. HR Wall demande uniquement le service de fréquence cardiaque et, quand il est disponible, le niveau de batterie. Il ne peut pas voir les autres appareils Bluetooth.</p>
     <h2>Statistiques de visite</h2>
-    <p>Si les statistiques sont activées, le site utilise Plausible, qui n'utilise pas de cookies et ne collecte pas de données personnelles. Il compte les pages vues et quelques événements comme "demo started" ou "session ended", avec le nombre d'athlètes et de minutes. Jamais de prénoms ni de fréquences cardiaques.</p>
+    <p>Si les statistiques sont activées, le site utilise Plausible, qui n'utilise pas de cookies et ne collecte pas de données personnelles. Il compte les pages vues et quelques événements comme « demo started » ou « session ended », avec le nombre d'athlètes et de minutes. Jamais de prénoms ni de fréquences cardiaques.</p>
     <h2>Hébergement</h2>
     <p>Le site est hébergé chez Vercel. Comme tout hébergeur, Vercel conserve brièvement des journaux de requêtes qui contiennent les adresses IP et le type de navigateur. Ces journaux ne contiennent jamais de fréquence cardiaque ni de prénom, car la page ne les envoie jamais.</p>
     <h2>Publicité</h2>
@@ -79,7 +68,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <h2>Données de santé</h2>
     <p>HR Wall n'est pas un dispositif médical. Si vous entraînez des mineurs, obtenez l'accord des parents ou de l'établissement avant de saisir des prénoms, et envisagez de n'utiliser que des prénoms ou des numéros.</p>
     <h2>Contact</h2>
-    <p>Des questions : ouvrez une issue sur <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a>.</p>
+    <p>Pour toute question, ouvrez une issue sur <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a>.</p>
 
   </main>
   <footer class="foot">

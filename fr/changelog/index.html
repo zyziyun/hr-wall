@@ -27,25 +27,14 @@
   <meta name="twitter:title" content="Nouveautés" />
   <meta name="twitter:description" content="Ce qui a changé dans HR Wall, et quand." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
-var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
-function ok(l){return L.indexOf(l)>=0}
-function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
-var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
-if(ok(q))return go(q);
-if(cur!=="en")return;
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(ok(s))return go(s);
-var n=navigator.languages||[navigator.language||""];
-for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <script src="/lang.js"></script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="top">
     <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="/fr/guides/">Guides</a>
       <a href="/fr/changelog/">Nouveautés</a>
       <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
@@ -58,7 +47,7 @@ for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b)
     <section class="release">
       <h2>Quatre langues et de nouvelles couleurs</h2>
       <p class="updated"><time datetime="2026-12-08">8 décembre 2026</time></p>
-      <ul><li>Le site et l'écran sont désormais disponibles en anglais, chinois, français et espagnol. Choisissez une langue en haut de n'importe quelle page, et ce choix est mémorisé.</li><li>Les couleurs viennent des palettes Radix Colors, avec un contraste vérifié par des tests pour que chaque texte et chaque bouton respecte les WCAG.</li><li>L'analyse de la fréquence cardiaque, le calcul des zones et tous les textes se trouvent maintenant dans un module central sans code navigateur, prêt pour une future appli iPhone et iPad.</li></ul>
+      <ul><li>Le site et l'écran sont désormais disponibles en anglais, chinois, français et espagnol. Choisissez la langue en haut de n'importe quelle page, le choix est mémorisé.</li><li>Les couleurs viennent des palettes Radix Colors, avec un contraste vérifié par des tests pour que chaque texte et chaque bouton respecte les WCAG.</li><li>L'analyse de la fréquence cardiaque, le calcul des zones et tous les textes se trouvent maintenant dans un module central sans code navigateur, prêt pour une future appli iPhone et iPad.</li></ul>
     </section>
     <section class="release">
       <h2>Un écran conçu pour la TV</h2>
