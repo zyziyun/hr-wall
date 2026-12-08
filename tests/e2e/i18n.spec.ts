@@ -69,3 +69,15 @@ test('a /zh/ link from a Chinese channel stays Chinese for an English browser', 
   // A hint does not overwrite the saved choice; only the switcher does.
   expect(await page.evaluate(() => localStorage.getItem('hrw.lang'))).toBeNull();
 });
+
+test('the empty wall shows the language buttons without opening the menu, and remembers the pick', async ({ page }) => {
+  await page.goto('/app/');
+  const fr = page.locator('#empty-langs button[data-lang="fr"]');
+  await expect(fr).toBeVisible();
+  await fr.click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(fr).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('hrw.lang'))).toBe('fr');
+  const box = await fr.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(48);
+});

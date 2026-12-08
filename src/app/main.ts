@@ -11,7 +11,7 @@ import { app, athletes, params, session } from './state';
 import { exportFileName } from '../core/summary';
 import { openHistory, shareSummary, summaryImage } from './summaryView';
 import { applyRanking, layoutGrid } from './tiles';
-import { LOCALES, LOCALE_LABEL, type Locale } from '../core/i18n';
+import { LANG_TAG, LOCALES, LOCALE_LABEL, type Locale } from '../core/i18n';
 import { applyDom, href, initAppLocale, locale, m, setLocale, t } from './i18n';
 
 /* Wiring only. Each feature lives in its own module. */
@@ -47,22 +47,31 @@ function renderLocaleText() {
   $('menu-rank').textContent = app.ranked ? m.app.menu.unrank : m.app.menu.rank;
   ($('brand-name') as HTMLAnchorElement).href = href('/');
   document.querySelectorAll<HTMLButtonElement>('#menu-langs button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.lang === locale)));
+  document.querySelectorAll<HTMLButtonElement>('#empty-langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === locale)));
   updateButtons();
   applyBrand();
 }
 
+/** The same four buttons live in the menu and, visible before anyone pairs, on the empty screen. */
+function langButton(l: Locale, role?: string) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  if (role) b.setAttribute('role', role);
+  b.dataset.lang = l;
+  b.lang = LANG_TAG[l];
+  b.textContent = LOCALE_LABEL[l].short;
+  b.title = LOCALE_LABEL[l].name;
+  b.setAttribute('aria-label', LOCALE_LABEL[l].name);
+  return b;
+}
+
 function buildLanguageMenu() {
-  $('menu-langs').replaceChildren(...LOCALES.map((l) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('role', 'menuitemradio');
-    b.dataset.lang = l;
-    b.lang = l === 'zh' ? 'zh-Hans' : l;
-    b.textContent = LOCALE_LABEL[l].short;
-    b.title = LOCALE_LABEL[l].name;
-    b.setAttribute('aria-label', LOCALE_LABEL[l].name);
-    return b;
-  }));
+  $('menu-langs').replaceChildren(...LOCALES.map((l) => langButton(l, 'menuitemradio')));
+  $('empty-langs').replaceChildren(...LOCALES.map((l) => langButton(l)));
+  $('empty-langs').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.lang) void chooseLanguage(b.dataset.lang as Locale);
+  });
 }
 
 async function chooseLanguage(l: Locale) {
