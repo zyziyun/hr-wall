@@ -85,13 +85,13 @@ async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 } });
   const page = await ctx.newPage();
   const shot = readFileSync(`${OUT}/wall-demo.png`).toString('base64');
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#0d0f14;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f4f6fa;display:flex;align-items:center;overflow:hidden">
+  await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#111113;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#edeef0;display:flex;align-items:center;overflow:hidden">
   <div style="padding:0 0 0 64px;width:520px;flex:none">
-    <div style="display:flex;align-items:center;gap:12px;font-weight:850;font-size:30px"><span style="width:16px;height:16px;border-radius:50%;background:#ff5a36;display:inline-block"></span>HR Wall</div>
+    <div style="display:flex;align-items:center;gap:12px;font-weight:850;font-size:30px"><span style="width:16px;height:16px;border-radius:50%;background:#e54d2e;display:inline-block"></span>HR Wall</div>
     <div style="font-size:52px;font-weight:850;line-height:1.05;letter-spacing:-0.02em;margin:22px 0 18px">Everyone's heart rate on the gym TV.</div>
-    <div style="font-size:24px;color:#a3acbb;line-height:1.4">Bluetooth chest straps, a Chrome tab and your TV. Free for up to 4 athletes.</div>
+    <div style="font-size:24px;color:#b0b4ba;line-height:1.4">Bluetooth chest straps, a Chrome tab and your TV. Free for up to 4 athletes.</div>
   </div>
-  <img src="data:image/png;base64,${shot}" style="width:760px;border-radius:14px;margin-left:24px;border:1px solid #2a303c;box-shadow:0 20px 60px rgba(0,0,0,.6)"/>
+  <img src="data:image/png;base64,${shot}" style="width:760px;border-radius:14px;margin-left:24px;border:1px solid #363a3f;box-shadow:0 20px 60px rgba(0,0,0,.6)"/>
   </body></html>`);
   await page.screenshot({ path: `${OUT}/og.png` });
   await ctx.close();

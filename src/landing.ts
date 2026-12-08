@@ -1,4 +1,4 @@
-import { CONFIG } from './config';
+import { CONFIG } from './core/config';
 import { initAnalytics } from './analytics';
 import { renderCheck } from './app/check';
 

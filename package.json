@@ -4,7 +4,7 @@
   "description": "Live group heart rate wall in the browser. Pair Bluetooth chest straps in Chrome and put everyone on the TV.",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-pages.mjs && tsc && vite build",
+    "build": "node scripts/build-tokens.mjs && node scripts/build-pages.mjs && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",

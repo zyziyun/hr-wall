@@ -1,4 +1,4 @@
-import { CONFIG } from './config';
+import { CONFIG } from './core/config';
 
 declare global {
   interface Window { plausible?: (e: string, o?: { props?: Record<string, string | number> }) => void }

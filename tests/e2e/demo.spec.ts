@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { makeKey } from '../../src/license';
+import { makeKey } from '../../src/core/license';
 
 test('demo class runs end to end and is labeled as demo everywhere', async ({ page }) => {
   const errors: string[] = [];
@@ -57,7 +57,7 @@ test('demo class runs end to end and is labeled as demo everywhere', async ({ pa
     ctx.drawImage(img, 0, 0);
     return [...ctx.getImageData(Math.floor(img.width * 0.9), 40, 1, 1).data.slice(0, 3)];
   }, png.toString('base64'));
-  expect(band).toEqual([0xff, 0xd2, 0x3f]);
+  expect(band).toEqual([0xff, 0xc5, 0x3d]); // Radix amber 9, the same yellow as the DEMO banner on the wall
 
   await dlg.getByRole('button', { name: 'New session' }).click();
   await expect(page.locator('#clock')).toHaveText('0:00');
