@@ -11,7 +11,8 @@
     "typecheck": "tsc",
     "keygen": "node scripts/keygen.mjs",
     "pages": "node scripts/build-pages.mjs",
-    "sizes": "node scripts/measure-sizes.mjs"
+    "sizes": "node scripts/measure-sizes.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name hr-wall --branch main"
   },
   "license": "MIT",
   "type": "module",
