@@ -15,9 +15,9 @@ jobs:
         run: |
           set -e
           for path in / /app/ /guides/ /privacy/; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://hrwall.vercel.app$path")
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://hr-wall.pages.dev$path")
             echo "$path $code"
             test "$code" = "200"
           done
       - name: Health file says ok
-        run: curl -sf --max-time 20 https://hrwall.vercel.app/health.json | grep -q '"status":"ok"'
+        run: curl -sf --max-time 20 https://hr-wall.pages.dev/health.json | grep -q '"status":"ok"'

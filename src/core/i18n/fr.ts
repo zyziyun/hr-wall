@@ -176,7 +176,7 @@ export const fr: Messages = {
       kcal: 'KCAL',
       rest: 'Repos',
       rough: '~ calories approximatives, profil incomplet',
-      footer: 'Créé avec HR Wall  ·  hrwall.vercel.app',
+      footer: 'Créé avec HR Wall  ·  hr-wall.pages.dev',
       watermark: 'DONNÉES DÉMO',
     },
     csv: {

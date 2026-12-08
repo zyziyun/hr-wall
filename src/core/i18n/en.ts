@@ -176,7 +176,7 @@ export const en = {
       kcal: 'KCAL',
       rest: 'Rest',
       rough: '~ rough calories, profile incomplete',
-      footer: 'Made with HR Wall  ·  hrwall.vercel.app',
+      footer: 'Made with HR Wall  ·  hr-wall.pages.dev',
       watermark: 'DEMO DATA',
     },
     csv: {

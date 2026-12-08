@@ -8,8 +8,8 @@ test('every localized page has its language, hreflang for all four plus x-defaul
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('h1')).toHaveText(h1);
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(5);
-    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', 'https://hrwall.vercel.app/');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://hrwall.vercel.app${pre}/`);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', 'https://hr-wall.pages.dev/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://hr-wall.pages.dev${pre}/`);
     await expect(page.locator('.langs a')).toHaveCount(4);
     await expect(page.locator('.langs a[aria-current]')).toHaveAttribute('data-lang', pre ? pre.slice(1) : 'en');
   }
@@ -29,8 +29,8 @@ test('a ?lang hint on any page opens that locale', async ({ page }) => {
 test('the sitemap lists every page in every locale with alternates', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect((xml.match(/<url>/g) ?? []).length).toBe(9 * LOCALES.length);
-  expect(xml).toContain('<loc>https://hrwall.vercel.app/zh/guides/tv-setup/</loc>');
-  expect(xml).toContain('hreflang="x-default" href="https://hrwall.vercel.app/guides/tv-setup/"');
+  expect(xml).toContain('<loc>https://hr-wall.pages.dev/zh/guides/tv-setup/</loc>');
+  expect(xml).toContain('hreflang="x-default" href="https://hr-wall.pages.dev/guides/tv-setup/"');
 });
 
 test.describe('with a Chinese browser', () => {

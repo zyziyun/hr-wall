@@ -173,7 +173,7 @@ export const zh: Messages = {
       kcal: 'KCAL',
       rest: '其余',
       rough: '~ 卡路里为粗略估算，资料不全',
-      footer: '由 HR Wall 生成  ·  hrwall.vercel.app',
+      footer: '由 HR Wall 生成  ·  hr-wall.pages.dev',
       watermark: '演示数据',
     },
     csv: {

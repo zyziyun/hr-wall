@@ -40,4 +40,4 @@ jobs:
       - name: Demo class on the live site
         run: npx playwright test tests/e2e/demo.spec.ts tests/e2e/i18n.spec.ts -g "demo class runs end to end|hreflang|sitemap"
         env:
-          BASE_URL: https://hrwall.vercel.app
+          BASE_URL: https://hr-wall.pages.dev

@@ -9,7 +9,7 @@ test('landing page has SEO basics and no console errors', async ({ page }) => {
   await expect(page).toHaveTitle(/HR Wall/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /heart rate/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hrwall.vercel.app/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hr-wall.pages.dev/');
   expect(await page.locator('script[type="application/ld+json"]').count()).toBe(2);
   await expect(page.locator('.straps li')).toHaveCount(5);
   await expect(page.locator('h1')).toHaveCount(1);
@@ -41,7 +41,7 @@ test('every guide has a title, canonical, Article data and links to the others',
   for (const g of GUIDES) {
     await page.goto(`/guides/${g}/`);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://hrwall.vercel.app/guides/${g}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://hr-wall.pages.dev/guides/${g}/`);
     const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
     expect(ld['@type']).toBe('Article');
     await expect(page.locator('.next li')).toHaveCount(GUIDES.length - 1);

@@ -2,7 +2,7 @@
 import { DEFAULT_LOCALE, LANG_TAG, LOCALE_LABEL, LOCALES, fmt, localePath } from '../../src/core/i18n/locales.ts';
 import { color } from '../../src/core/tokens.ts';
 
-export const SITE = 'https://hrwall.vercel.app';
+export const SITE = 'https://hr-wall.pages.dev';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Bare & in trusted HTML bodies becomes &amp;, leaving real entities alone. */
 export const ampFix = (html) => html.replace(/&(?![a-zA-Z]+;|#\d+;)/g, '&amp;');

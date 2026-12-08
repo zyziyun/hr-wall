@@ -9,7 +9,7 @@ export function landingJsonLd(locale, M) {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'HR Wall',
-      url: 'https://hrwall.vercel.app/',
+      url: 'https://hr-wall.pages.dev/',
       inLanguage: M.meta.htmlLang,
       applicationCategory: 'HealthApplication',
       operatingSystem: 'Windows, macOS, Linux, ChromeOS (Chrome or Edge)',
