@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { isValidKey, makeKey, normalizeKey } from '../../src/license';
-import { exportFileName, sessionCsv, type SessionSummary } from '../../src/app/summary';
+import { exportFileName, localIso, sessionCsv, type SessionSummary } from '../../src/app/summary';
 import { classIntensity, DEMO_ROSTER, mulberry32, stepDemo } from '../../src/hr/demo';
 import { parseHeartRateMeasurement } from '../../src/hr/parse';
 
@@ -67,6 +67,19 @@ describe('CSV export', () => {
   it('quotes commas and quotes, and blocks spreadsheet formulas', () => {
     expect(sessionCsv(summary(false, 'Lee, "Jr"'))).toContain('"Lee, ""Jr"""');
     expect(sessionCsv(summary(false, '=HYPERLINK("x")'))).toContain(`"'=HYPERLINK(""x"")"`);
+  });
+
+  it('writes the start time in local time with an offset', () => {
+    const iso = localIso(Date.UTC(2026, 11, 8, 18, 30));
+    expect(iso).toMatch(/^2026-12-0[89]T\d{2}:30:00[+-]\d{2}:\d{2}$/);
+    expect(new Date(iso).getTime()).toBe(Date.UTC(2026, 11, 8, 18, 30));
+    expect(sessionCsv(summary(false))).toContain(iso);
+  });
+
+  it('marks athletes who left early', () => {
+    const s = summary(false);
+    s.athletes[0].leftEarly = true;
+    expect(sessionCsv(s).trim().split('\r\n')[1].endsWith(',left before the end')).toBe(true);
   });
 
   it('puts DEMO in demo file names', () => {

@@ -11,6 +11,8 @@ export interface AthleteSummary {
   effortMinutes: number;
   kcal: number;
   kcalRough: boolean;
+  /** Removed from the wall before the session ended. Their numbers cover the time they were on. */
+  leftEarly?: boolean;
 }
 
 export interface SessionSummary {
@@ -49,10 +51,10 @@ export function sessionCsv(s: SessionSummary): string {
   const head = [
     'session_start', 'duration_min', 'data_source', 'athlete', 'strap', 'max_hr_used', 'avg_bpm', 'peak_bpm',
     ...ZONE_NAMES.map((n, i) => `z${i}_${n.toLowerCase().replace(/ /g, '_')}_min`),
-    'effort_min_z3_to_z5', 'kcal', 'kcal_note',
+    'effort_min_z3_to_z5', 'kcal', 'kcal_note', 'note',
   ];
   const rows = s.athletes.map((a) => [
-    new Date(s.startedAt).toISOString(),
+    localIso(s.startedAt),
     (s.durationSec / 60).toFixed(1),
     source,
     a.name,
@@ -64,8 +66,23 @@ export function sessionCsv(s: SessionSummary): string {
     a.effortMinutes.toFixed(1),
     Math.round(a.kcal),
     a.kcalRough ? 'rough: add age, weight and sex for a better estimate' : 'Keytel 2005 estimate',
+    a.leftEarly ? 'left before the end' : '',
   ]);
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+
+/** Local time with offset, for example 2026-12-08T10:30:00-08:00, matching the file name. */
+export function localIso(ts: number): string {
+  const d = new Date(ts);
+  const pad = (n: number) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+  const off = -d.getTimezoneOffset();
+  const sign = off >= 0 ? '+' : '-';
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(off / 60)}:${pad(off % 60)}`;
+}
+
+/** CSV as a Blob with a UTF-8 BOM, so Excel shows accented names correctly. */
+export function csvBlob(s: SessionSummary): Blob {
+  return new Blob(['\uFEFF' + sessionCsv(s)], { type: 'text/csv;charset=utf-8' });
 }
 
 export function exportFileName(s: SessionSummary, ext: string): string {
