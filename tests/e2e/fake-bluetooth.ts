@@ -20,6 +20,7 @@ export function installFakeBluetooth() {
     char = new FakeChar();
     connected = false;
     failConnects = 0;
+    hangNext = 0;
     gatt: unknown;
     constructor(public id: string, public name: string) {
       super();
@@ -27,6 +28,7 @@ export function installFakeBluetooth() {
       const server = {
         get connected() { return dev.connected; },
         async getPrimaryService(svc: string) {
+          if (svc === 'heart_rate' && dev.hangNext > 0) { dev.hangNext--; return new Promise(() => {}); }
           if (svc !== 'heart_rate') throw new DOMException('no service', 'NotFoundError');
           return { getCharacteristic: async () => dev.char };
         },

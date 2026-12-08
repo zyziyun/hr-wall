@@ -48,6 +48,20 @@ test('pairs a strap, parses packets, survives a drop and reconnects', async ({ p
   await expect(tile.locator('.num')).toHaveText('150');
 });
 
+test('a reconnect that stalls mid-chain times out and tries again', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto('/app/');
+  await page.getByRole('button', { name: 'Add strap' }).first().click();
+  await page.getByRole('dialog', { name: 'Athlete' }).getByRole('button', { name: 'Save' }).click();
+  const tile = page.locator('.tile');
+  // the next service lookup hangs forever, like a strap that half answers
+  await page.evaluate(() => { (window as any).__fake.devices[0].hangNext = 1; (window as any).__fake.drop(0); });
+  await expect(tile.locator('.status')).toHaveText('Reconnecting');
+  await expect(tile.locator('.status')).toHaveText('Waiting for data', { timeout: 30000 });
+  await send(page, 0, [0x00, 101]);
+  await expect(tile.locator('.num')).toHaveText('101');
+});
+
 test('a strap that goes quiet shows No signal instead of a frozen number', async ({ page }) => {
   await page.goto('/app/');
   await page.getByRole('button', { name: 'Add strap' }).first().click();
@@ -81,7 +95,7 @@ test('a reload clears real straps, so a demo never mixes with them', async ({ pa
   await page.goto('/app/?demo');
   // a reload clears the wall, so the demo starts cleanly and nothing real is mixed in
   await expect(page.locator('.tile')).toHaveCount(4);
-  await expect(page.locator('.tile .status').first()).toHaveText('Live');
+  await expect(page.locator('.tile .status').first()).toHaveText('Simulated');
 });
 
 test.describe('unsupported browser', () => {

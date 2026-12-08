@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
@@ -12,5 +13,6 @@ export default defineConfig({
     },
   },
   server: { port: 5175 },
+  test: { include: ['tests/unit/**/*.test.ts'] },
   preview: { port: 4175 },
 });

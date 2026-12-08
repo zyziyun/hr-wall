@@ -20,7 +20,7 @@ test('demo class runs end to end and is labeled as demo everywhere', async ({ pa
   // zones fill in and calories count up
   await expect(tiles.first().locator('.kcal')).not.toHaveText('0 kcal');
   // a simulated dropout happened for Jordan at 95 s and recovered
-  await expect(tiles.nth(1).locator('.status')).toHaveText('Live');
+  await expect(tiles.nth(1).locator('.status')).toHaveText('Simulated');
 
   // pause stops the clock
   await page.getByRole('button', { name: 'Pause' }).click();
@@ -83,6 +83,20 @@ test('free tier stops at 4 athletes, a valid key unlocks more', async ({ page })
   await brand.getByLabel('Gym or coach name').fill('North Loop Strength');
   await brand.getByRole('button', { name: 'Save' }).click();
   await expect(page.locator('#brand-name')).toHaveText('North Loop Strength');
+});
+
+test('an athlete removed mid-class stays in the summary, marked as left early', async ({ page }) => {
+  await page.goto('/app/?demo&speed=30');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.waitForTimeout(3000);
+  page.once('dialog', (d) => d.accept());
+  await page.locator('.tile').nth(3).click();
+  await page.getByRole('button', { name: 'Remove from wall' }).click();
+  await expect(page.locator('.tile')).toHaveCount(3);
+  await page.getByRole('button', { name: 'End' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Session summary' });
+  await expect(dlg.locator('tbody tr')).toHaveCount(4);
+  await expect(dlg.locator('tbody')).toContainText('Sam (left early)');
 });
 
 test('leaving demo clears simulated athletes and the banner', async ({ page }) => {
