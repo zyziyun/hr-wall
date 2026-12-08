@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Wall: free group heart rate display for your gym TV</title>
+  <meta name="description" content="Show every client's live heart rate and zone on the gym TV from a Chrome tab. Works with Polar, Wahoo, Coospo and Garmin Bluetooth straps. Free for up to 4 athletes, no install, no account." />
+  <link rel="canonical" href="https://hr-wall.vercel.app/" />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:title" content="HR Wall: everyone's heart rate on the gym TV" />
+  <meta property="og:description" content="Pair the Bluetooth chest straps your clients already own. Zones, minutes and calories on big tiles, from a Chrome tab. Free for up to 4 athletes." />
+  <meta property="og:url" content="https://hr-wall.vercel.app/" />
+  <meta property="og:image" content="https://hr-wall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Six heart rate tiles colored by zone on a dark screen, labeled as demo data" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HR Wall: everyone's heart rate on the gym TV" />
+  <meta name="twitter:description" content="Bluetooth chest straps, a Chrome tab and your TV. Free for up to 4 athletes." />
+  <meta name="twitter:image" content="https://hr-wall.vercel.app/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HR Wall",
+    "url": "https://hr-wall.vercel.app/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Windows, macOS, Linux, ChromeOS (Chrome or Edge)",
+    "description": "Live group heart rate display that runs in Chrome or Edge and pairs standard Bluetooth heart rate chest straps.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free, up to 4 athletes" },
+      { "@type": "Offer", "price": "39", "priceCurrency": "USD", "name": "Pro, per year" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Which heart rate straps work with HR Wall?", "acceptedAnswer": { "@type": "Answer", "text": "Any chest strap or armband that speaks the standard Bluetooth Heart Rate profile. That includes Polar H9 and H10, Wahoo TICKR, Coospo straps and the Bluetooth side of the Garmin HRM-Dual. ANT+ only straps do not work." } },
+      { "@type": "Question", "name": "How many athletes can one laptop show?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the laptop's Bluetooth chip and operating system. Public reports range from about 4 to 7 straps per laptop. HR Wall shows a live count so you can find your own laptop's limit before class." } },
+      { "@type": "Question", "name": "Does it work on iPad, iPhone or Safari?", "acceptedAnswer": { "@type": "Answer", "text": "No. Apple does not support Web Bluetooth in Safari or in any iOS browser. Use Chrome or Edge on a Windows, Mac, Linux or ChromeOS computer." } },
+      { "@type": "Question", "name": "Is heart rate data uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Heart rate goes from the strap to the browser and stays on that laptop. There are no accounts and no server that stores sessions." } }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#straps">Straps</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small primary" href="/app/">Open the wall</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">For personal trainers and small group classes</p>
+        <h1>Everyone's heart rate on the gym TV. From a Chrome tab.</h1>
+        <p class="sub">Pair the Bluetooth chest straps your clients already wear. Each person gets a big tile with live BPM, % of max, zone color, zone minutes and calories. After class, send them a summary image.</p>
+        <div class="ctas">
+          <a class="btn primary big" href="/app/">Open the wall</a>
+          <a class="btn big" href="/app/?demo">Try the demo, no strap needed</a>
+        </div>
+        <p class="fine">Free for up to 4 athletes. No install, no account. Chrome or Edge on a laptop.</p>
+      </div>
+      <figure class="hero-shot">
+        <picture>
+          <source srcset="/wall-demo.webp" type="image/webp" />
+          <img src="/wall-demo.png" width="1280" height="800" alt="HR Wall showing four athletes in different heart rate zones, with a yellow demo mode banner" fetchpriority="high" />
+        </picture>
+        <figcaption>Screenshot of demo mode. The athletes are simulated.</figcaption>
+      </figure>
+    </section>
+
+    <section class="check-block" aria-labelledby="check-title">
+      <h2 id="check-title">Will it work on this laptop?</h2>
+      <p>Open this page on the laptop you plug into the TV. The check runs here, nothing is sent anywhere.</p>
+      <div id="landing-check" class="check" aria-live="polite"><noscript>Turn on JavaScript to run the check.</noscript></div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="three">
+        <li><strong>Connect the laptop to the TV.</strong> HDMI or casting, whatever you already use. Open HR Wall in Chrome or Edge.</li>
+        <li><strong>Pair each strap.</strong> Click Add strap and pick it from Chrome's list. Name it once; the name comes back next class.</li>
+        <li><strong>Press Start.</strong> Tiles change color with each zone. When a strap drops, it reconnects on its own. Press End for the summary.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="wall-title">
+      <h2 id="wall-title">What the wall shows</h2>
+      <div class="features">
+        <div><h3>Readable from across the room</h3><p>BPM fills most of the tile. The whole tile turns the zone color, so clients can check themselves mid-burpee.</p></div>
+        <div><h3>Zones that match the person</h3><p>Max HR from age with the Tanaka formula, or a number from a real test. Five zones, from warm up to max.</p></div>
+        <div><h3>Zone minutes and calories</h3><p>Minutes in each zone build up as the class runs. Calories use the Keytel equation and say "rough" until you add weight and age.</p></div>
+        <div><h3>Drops handled for you</h3><p>If a strap slips or a client walks to the water fountain, the tile says so and reconnects without you touching the laptop.</p></div>
+        <div><h3>Interval timer</h3><p>Work and rest countdown at the top of the screen, with an optional beep.</p></div>
+        <div><h3>Summary to send</h3><p>A CSV for your records and an image you can text to the group. Peak, average, zone minutes, calories.</p></div>
+      </div>
+    </section>
+
+    <section id="straps" aria-labelledby="straps-title">
+      <h2 id="straps-title">Straps that work</h2>
+      <p>Any strap that speaks standard Bluetooth heart rate. These are common and known to use that standard profile:</p>
+      <ul id="strap-list" class="straps"></ul>
+      <p class="fine" id="affiliate-note" hidden>Some links above are affiliate links. If you buy through them, HR Wall gets a small cut at no cost to you.</p>
+    </section>
+
+    <section aria-labelledby="limits-title" class="limits">
+      <h2 id="limits-title">The honest limits</h2>
+      <ul>
+        <li><strong>No iPad, iPhone or Safari.</strong> Apple does not allow websites to use Bluetooth. Chrome on iOS is Safari underneath, so it does not work either.</li>
+        <li><strong>About 4 to 7 straps per laptop.</strong> The limit comes from the laptop's Bluetooth chip, not from HR Wall. Test yours with a few straps before you sell it to a class.</li>
+        <li><strong>One app per strap at a time.</strong> If a client's phone is already connected to their strap through Strava or Zwift, close that app first. The Polar H10 can take two connections.</li>
+        <li><strong>Chrome asks again after a reload.</strong> You pick each strap from Chrome's list again. Names, ages and max HR come back automatically.</li>
+      </ul>
+      <p>If you run classes of 10 or more every day, a dedicated system with ANT+ receivers will serve you better. HR Wall is for the trainer with a few clients and a TV.</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>Up to 4 athletes</li>
+            <li>Live zones, timer, interval countdown</li>
+            <li>CSV and summary image</li>
+            <li>Demo mode</li>
+          </ul>
+          <a class="btn" href="/app/">Open the wall</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="price">$39 <span>a year</span></p>
+          <ul>
+            <li>Post-class summary images with your logo and name, ready to text clients</li>
+            <li>Your gym name and color on the wall</li>
+            <li>Session history on your laptop</li>
+            <li>No athlete cap beyond what your laptop holds</li>
+          </ul>
+          <a class="btn primary" href="/app/#pro" id="pro-cta">Get Pro</a>
+        </div>
+        <figure class="plan-sample">
+          <img src="/summary-sample.png" width="540" height="634" loading="lazy" alt="Sample Pro summary image with a gym logo, four athletes and their zone minutes, marked as demo data" />
+          <figcaption>A Pro summary image, made from demo data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Which heart rate straps work?</summary><p>Any chest strap or armband with the standard Bluetooth Heart Rate profile. That covers Polar H9 and H10, Wahoo TICKR, Coospo, and the Bluetooth side of the Garmin HRM-Dual. Straps that only do ANT+ will not show up.</p></details>
+      <details><summary>How many athletes can one laptop show?</summary><p>It depends on the Bluetooth chip and operating system. Public reports range from about 4 to 7. Add straps one at a time; the laptop check in the app counts live connections so you find the limit before class, not during it.</p></details>
+      <details><summary>I have more athletes than one laptop holds. Now what?</summary><p>Use two laptops, each with HR Wall open in its own tab, and split the group between them. Put both on screen with two TVs or picture in picture. Each laptop pairs its own straps. For daily classes of 10 or more, a system with ANT+ receivers is the better tool.</p></details>
+      <details><summary>Does it work on iPad, iPhone or Safari?</summary><p>No. Apple blocks Web Bluetooth in Safari and every iOS browser. Use Chrome or Edge on Windows, Mac, Linux or a Chromebook.</p></details>
+      <details><summary>Is my clients' data uploaded?</summary><p>No. Heart rate goes from the strap straight to the browser and stays on that laptop. There are no accounts. Session history, if you use Pro, lives in the browser's storage on your laptop.</p></details>
+      <details><summary>How accurate are the calories?</summary><p>They are estimates from heart rate using the Keytel 2005 equation, which needs age, weight and sex. Without those the number is marked rough. Treat it as a motivator, not a measurement.</p></details>
+      <details><summary>How does Pro work?</summary><p>Pay with PayPal, get a license key by email, paste it in the app. The key is checked on the laptop, so it works offline. It is an honor system for now; please buy one key per gym.</p></details>
+      <details><summary>Can I try it without a strap?</summary><p>Yes. Demo mode runs a simulated class with a yellow banner across the top, and every export from it says DEMO.</p></details>
+    </section>
+
+    <aside id="ad-slot" class="ad-slot" hidden aria-label="Advertisement"></aside>
+  </main>
+
+  <footer class="foot">
+    <p>HR Wall is not a medical device. Zones and calories are training guides only.</p>
+    <p><a href="/privacy/">Privacy</a> · <a href="https://github.com/zyziyun/hr-wall">Source on GitHub</a> · <a href="/app/">Open the wall</a></p>
+  </footer>
+  <script type="module" src="/src/landing.ts"></script>
+</body>
+</html>
