@@ -36,7 +36,7 @@ if (check) {
   });
 }
 
-if (CONFIG.ads.adsenseClient) {
+if (CONFIG.ads.adsenseClient && CONFIG.ads.adsenseSlot) {
   const slot = document.getElementById('ad-slot');
   if (slot) {
     slot.hidden = false;
@@ -49,7 +49,7 @@ if (CONFIG.ads.adsenseClient) {
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';
     ins.dataset.adClient = CONFIG.ads.adsenseClient;
-    if (CONFIG.ads.adsenseSlot) ins.dataset.adSlot = CONFIG.ads.adsenseSlot;
+    ins.dataset.adSlot = CONFIG.ads.adsenseSlot;
     ins.dataset.adFormat = 'auto';
     ins.dataset.fullWidthResponsive = 'true';
     slot.append(ins);

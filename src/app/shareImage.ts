@@ -85,8 +85,8 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.font = font(700, 40);
     ctx.fillText(fit(ctx, a.name, 440), 48, y);
     if (a.leftEarly) {
-      ctx.font = font(600, 22);
-      ctx.fillStyle = '#9aa3b2';
+      ctx.font = font(700, 28);
+      ctx.fillStyle = '#c3cad6';
       ctx.fillText('left early', 48, y + 46);
       ctx.fillStyle = '#fff';
     }

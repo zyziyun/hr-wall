@@ -91,7 +91,8 @@ function buildTile(a: Athlete): TileEls {
   const effort = h('span', { class: 'effort' });
   const kcal = h('span', { class: 'kcal' });
   const alert = h('div', { class: 'tile-alert', role: 'note' });
-  const edit = h('button', { type: 'button', class: 'tile-edit' });
+  const editLabel = h('span', { class: 'sr' });
+  const edit = h('button', { type: 'button', class: 'tile-edit' }, editLabel);
   const root = h('div', { class: 'tile', 'data-id': a.id },
     h('header', {}, name, h('span', { class: 'badges' }, battery, status)),
     h('div', { class: 'bpm' }, bpm, h('span', { class: 'unit' }, 'bpm')),
@@ -159,7 +160,7 @@ function renderTile(a: Athlete, t: number) {
   const key = `${a.profile.name}|${z}|${bpm === null ? '' : Math.round(bpm / 5)}|${el.status.textContent}|${alert}`;
   if (key !== el.labelKey) {
     el.labelKey = key;
-    el.edit.textContent = `Edit ${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `About ${Math.round(bpm! / 5) * 5} bpm, zone ${z}, ${el.zone.textContent}` : el.status.textContent}.${alert ? ' ' + alert + '.' : ''}`;
+    (el.edit.firstChild as HTMLElement).textContent = `Edit ${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `About ${Math.round(bpm! / 5) * 5} bpm, zone ${z}, ${el.zone.textContent}` : el.status.textContent}.${alert ? ' ' + alert + '.' : ''}`;
   }
 }
 
@@ -596,6 +597,9 @@ function openPro(reason = '') {
     help.hidden = true;
   }
   const pay = $<HTMLAnchorElement>('pro-pay');
+  $('pro-how').textContent = CONFIG.pro.paypalLink
+    ? 'Pay through PayPal and you get a key by email. Paste it here. The key is checked on this laptop, so it works offline.'
+    : 'Pro opens soon. If you already have a key, paste it here.';
   if (CONFIG.pro.paypalLink) {
     pay.href = CONFIG.pro.paypalLink;
     pay.hidden = false;
@@ -687,7 +691,7 @@ function showSummary(s: SessionSummary, saved: boolean) {
     h('td', {}, `${Math.round(a.kcal)}${a.kcalRough ? '*' : ''}`),
   ));
   t.replaceChildren(h('thead', {}, head), h('tbody', {}, ...rows));
-  const notes: string[] = ['Zone columns are minutes.'];
+  const notes: string[] = [window.innerWidth > 480 ? 'Zone columns are minutes.' : 'Zone minutes are in the CSV and the image.'];
   if (s.athletes.some((a) => a.kcalRough)) notes.push('* Rough calories. Add age, weight and sex on the tile for a better estimate.');
   if (saved) notes.push('Saved to session history on this laptop.');
   else if (!store.isPro() && !s.demo) notes.push('Pro keeps a history of every class on this laptop.');
