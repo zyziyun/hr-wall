@@ -24,7 +24,10 @@ export interface Profile {
 export const DEFAULT_MAX_HR = 190;
 export const ZONE_LOWER_BOUNDS = [0, 50, 60, 70, 80, 90] as const;
 export const ZONE_NAMES = ['Resting', 'Warm up', 'Easy', 'Aerobic', 'Threshold', 'Max'] as const;
+/** Bar and legend colors. */
 export const ZONE_COLORS = ['#3b4252', '#6b7a8f', '#2f80ed', '#27ae60', '#f2994a', '#eb3b3b'] as const;
+/** Darker tile backgrounds, each at least 4.5:1 against white text. */
+export const ZONE_TILE_COLORS = ['#3b4252', '#5b6779', '#2a6fd1', '#1d7a43', '#b8560f', '#d32f2f'] as const;
 
 /** Tanaka et al. 2001: 208 - 0.7 * age. Closer to measured values than 220 - age across adults. */
 export function estimateMaxHr(age: number | null): number {
