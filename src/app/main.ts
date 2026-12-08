@@ -175,8 +175,8 @@ function init() {
   setInterval(loop, 250);
   loop();
 
-  // Read-only state for e2e tests. Harmless in production.
-  (window as unknown as { __hrw: unknown }).__hrw = { athletes, session, isDemo: () => app.demoMode };
+  // Read-only state for poking at the wall in dev builds only.
+  if (import.meta.env.DEV) (window as unknown as { __hrw: unknown }).__hrw = { athletes, session, isDemo: () => app.demoMode };
 }
 
 void initAppLocale().then(init);
