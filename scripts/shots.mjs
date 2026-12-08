@@ -21,7 +21,7 @@ function key() {
 const browser = await chromium.launch({ channel: 'chrome' });
 
 async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   if (pro) {
     await page.addInitScript(([k, logo]) => {
@@ -58,7 +58,7 @@ async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
 
 // Pro summary sample for the pricing section: 4 athletes
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.addInitScript(([k, logo]) => {
     localStorage.setItem('hrw.license.v1', JSON.stringify(k));
