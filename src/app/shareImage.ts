@@ -1,0 +1,142 @@
+import { ZONE_COLORS } from '../hr/zones';
+import { formatDuration } from '../hr/session';
+import type { SessionSummary } from './summary';
+import type { Brand } from './store';
+
+const W = 1080;
+const ROW = 150;
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((res) => {
+    if (!src) return res(null);
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = () => res(null);
+    img.src = src;
+  });
+}
+
+function fit(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+/** Draws the post-class card. Demo sessions always carry a banner and a watermark. */
+export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { pro: boolean }): Promise<Blob> {
+  const n = Math.max(1, s.athletes.length);
+  const top = s.demo ? 330 : 260;
+  const H = top + n * ROW + 140;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  const accent = opts.pro && brand.accent ? brand.accent : '#ff5a36';
+  const font = (w: number, px: number) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+
+  ctx.fillStyle = '#0d0f14';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, W, 10);
+
+  let y = 40;
+  if (s.demo) {
+    ctx.fillStyle = '#ffd23f';
+    ctx.fillRect(0, 10, W, 70);
+    ctx.fillStyle = '#111';
+    ctx.font = font(800, 30);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('DEMO DATA: simulated athletes, not real measurements', 48, 45);
+    y = 110;
+  }
+
+  const logo = opts.pro ? await loadImage(brand.logo) : null;
+  let x = 48;
+  ctx.textBaseline = 'top';
+  if (logo) {
+    const lh = 72;
+    const lw = Math.min(200, (logo.width / logo.height) * lh);
+    ctx.drawImage(logo, x, y, lw, lh);
+    x += lw + 24;
+  }
+  ctx.fillStyle = '#fff';
+  ctx.font = font(800, 54);
+  const title = (opts.pro && brand.gymName) || 'Class summary';
+  ctx.fillText(fit(ctx, title, W - x - 48), x, y);
+  ctx.fillStyle = '#9aa3b2';
+  ctx.font = font(500, 30);
+  const d = new Date(s.startedAt);
+  const when = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' +
+    d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  ctx.fillText(`${when}  ·  ${formatDuration(s.durationSec)} class  ·  ${s.athletes.length} athlete${s.athletes.length === 1 ? '' : 's'}`, x, y + 70);
+
+  y = top - 40;
+  ctx.font = font(600, 22);
+  ctx.fillStyle = '#6b7385';
+  ctx.fillText('AVG', 520, y);
+  ctx.fillText('PEAK', 640, y);
+  ctx.fillText('Z3+ MIN', 770, y);
+  ctx.fillText('KCAL', 930, y);
+
+  for (const a of s.athletes) {
+    y += 40;
+    ctx.fillStyle = '#fff';
+    ctx.font = font(700, 40);
+    ctx.fillText(fit(ctx, a.name, 440), 48, y);
+    ctx.font = font(700, 40);
+    ctx.fillText(a.avgBpm ? String(a.avgBpm) : '--', 520, y);
+    ctx.fillText(a.peakBpm ? String(a.peakBpm) : '--', 640, y);
+    ctx.fillText(a.effortMinutes.toFixed(1), 770, y);
+    ctx.fillText(String(Math.round(a.kcal)) + (a.kcalRough ? '*' : ''), 930, y);
+    const total = a.zoneMinutes.reduce((p, q) => p + q, 0);
+    const bx = 48, by = y + 62, bw = W - 96, bh = 22;
+    ctx.fillStyle = '#1c2029';
+    ctx.fillRect(bx, by, bw, bh);
+    if (total > 0) {
+      let cx = bx;
+      a.zoneMinutes.forEach((m, z) => {
+        const w = (m / total) * bw;
+        ctx.fillStyle = ZONE_COLORS[z];
+        ctx.fillRect(cx, by, w, bh);
+        cx += w;
+      });
+    }
+    y += ROW - 40;
+  }
+
+  y = H - 100;
+  ctx.font = font(500, 22);
+  ctx.fillStyle = '#6b7385';
+  const kx = 48;
+  ['Rest', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5'].forEach((label, z) => {
+    const lx = kx + z * 110;
+    ctx.fillStyle = ZONE_COLORS[z];
+    ctx.fillRect(lx, y + 4, 18, 18);
+    ctx.fillStyle = '#9aa3b2';
+    ctx.fillText(label, lx + 26, y);
+  });
+  if (s.athletes.some((a) => a.kcalRough)) {
+    ctx.fillStyle = '#6b7385';
+    ctx.fillText('* rough calories, profile incomplete', 720, y);
+  }
+  if (!opts.pro) {
+    ctx.fillStyle = '#6b7385';
+    ctx.font = font(600, 24);
+    ctx.fillText('Made with HR Wall  ·  hr-wall.vercel.app', 48, H - 50);
+  }
+
+  if (s.demo) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-Math.PI / 7);
+    ctx.font = font(900, 150);
+    ctx.fillStyle = 'rgba(255, 210, 63, 0.12)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('DEMO DATA', 0, 0);
+    ctx.restore();
+  }
+
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('image export failed'))), 'image/png'));
+}

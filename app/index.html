@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Wall: live group heart rate on your TV</title>
+  <meta name="description" content="The live wall. Pair Bluetooth chest straps in Chrome or Edge and put everyone's heart rate and zone on the TV." />
+  <link rel="canonical" href="https://hr-wall.vercel.app/app/" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/src/app/app.css" />
+</head>
+<body>
+  <a class="skip" href="#wall">Skip to the wall</a>
+  <div id="demo-banner" class="demo-banner" hidden role="status">
+    DEMO MODE: these are simulated athletes, not real heart rates.
+    <button type="button" id="leave-demo" class="linkish">Leave demo</button>
+  </div>
+
+  <header class="bar" id="topbar">
+    <div class="brand">
+      <img id="brand-logo" alt="" hidden />
+      <a href="/" class="brand-name" id="brand-name">HR Wall</a>
+    </div>
+    <div class="clock" aria-live="off">
+      <div class="clock-main" id="clock">0:00</div>
+      <div class="clock-sub" id="clock-sub">Not started</div>
+    </div>
+    <nav class="actions" aria-label="Session controls">
+      <button type="button" id="btn-add" class="btn">Add strap</button>
+      <button type="button" id="btn-start" class="btn primary" disabled>Start</button>
+      <button type="button" id="btn-end" class="btn" disabled>End</button>
+      <button type="button" id="btn-menu" class="btn icon" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="More">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+        <span class="sr">More options</span>
+      </button>
+      <div class="menu" id="menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-act="fullscreen">TV mode (fullscreen)</button>
+        <button type="button" role="menuitem" data-act="intervals">Interval timer</button>
+        <button type="button" role="menuitem" data-act="readd">Re-add last class's straps</button>
+        <button type="button" role="menuitem" data-act="check">Laptop check</button>
+        <button type="button" role="menuitem" data-act="history">Session history</button>
+        <button type="button" role="menuitem" data-act="brand">Gym branding</button>
+        <button type="button" role="menuitem" data-act="pro">Pro license</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="wall" class="wall" tabindex="-1">
+    <section id="empty" class="empty">
+      <h1>Put the class on the TV.</h1>
+      <p class="lede">Pair each athlete's Bluetooth chest strap from this laptop. Their heart rate, zone and minutes show up here in big tiles.</p>
+      <div class="empty-cards">
+        <div class="card">
+          <h2>Pair a real strap</h2>
+          <ol class="steps">
+            <li>Strap on, wet the sensor pads.</li>
+            <li>Close Strava, Zwift or the Polar app on the athlete's phone.</li>
+            <li>Click <strong>Add strap</strong> and pick it from the list.</li>
+          </ol>
+          <button type="button" class="btn primary big" id="empty-add">Add strap</button>
+          <div id="check-inline" class="check" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <h2>No strap with you?</h2>
+          <p>Run a demo class with simulated athletes. It is labeled as a demo everywhere, including exports.</p>
+          <button type="button" class="btn big" id="empty-demo">Try the demo</button>
+        </div>
+      </div>
+    </section>
+    <div id="grid" class="grid" data-count="0"></div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-athlete" aria-labelledby="dlg-athlete-title">
+    <form method="dialog" id="form-athlete">
+      <h2 id="dlg-athlete-title">Athlete</h2>
+      <p class="muted" id="athlete-strap"></p>
+      <label>Name <input name="name" required maxlength="24" autocomplete="off" /></label>
+      <div class="row">
+        <label>Age <input name="age" type="number" min="8" max="99" inputmode="numeric" /></label>
+        <label>Max HR <input name="maxHr" type="number" min="100" max="240" inputmode="numeric" placeholder="from age" /></label>
+      </div>
+      <div class="row">
+        <label>Weight kg <input name="weight" type="number" min="20" max="250" step="0.5" inputmode="decimal" /></label>
+        <label>Sex for calories
+          <select name="sex"><option value="unspecified">Not set</option><option value="female">Female</option><option value="male">Male</option></select>
+        </label>
+      </div>
+      <p class="hint">Max HR from a recent test beats the age formula. Age, weight and sex make the calorie estimate less rough. Saved on this laptop only, per strap.</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="athlete-remove">Remove from wall</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button value="save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-summary" aria-labelledby="dlg-summary-title" class="wide">
+    <div class="dlg-body">
+      <h2 id="dlg-summary-title">Session summary</h2>
+      <p class="muted" id="summary-meta"></p>
+      <div class="table-wrap"><table id="summary-table"></table></div>
+      <p class="hint" id="summary-note"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="sum-csv">Download CSV</button>
+        <button type="button" class="btn" id="sum-png">Download image</button>
+        <button type="button" class="btn" id="sum-share" hidden>Share image</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="sum-close">Back to wall</button>
+        <button type="button" class="btn primary" id="sum-new">New session</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-pro" aria-labelledby="dlg-pro-title">
+    <form method="dialog" id="form-pro">
+      <h2 id="dlg-pro-title">HR Wall Pro</h2>
+      <p id="pro-reason" class="lede-sm"></p>
+      <ul class="ticks">
+        <li>Summary images with your logo and gym name, without the HR Wall footer</li>
+        <li>Your gym name and color on the wall</li>
+        <li>Session history on this laptop, with summaries you can re-download</li>
+        <li>More than <span class="free-limit">4</span> athletes, up to what your laptop's Bluetooth holds</li>
+      </ul>
+      <p><strong id="pro-price"></strong>. Pay once by PayPal, get a key by email, paste it here. The key works offline.</p>
+      <p><a id="pro-pay" class="btn primary" target="_blank" rel="noopener">Pay with PayPal</a></p>
+      <p class="hint" id="pro-pay-missing" hidden>Payment link not set up yet. If you run this site, add your PayPal link in src/config.ts.</p>
+      <label>License key <input name="key" id="pro-key" placeholder="HRW-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" /></label>
+      <p class="field-msg" id="pro-msg" aria-live="polite"></p>
+      <div class="dlg-actions">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn" formnovalidate>Close</button>
+        <button value="save" class="btn primary" id="pro-activate">Activate</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-brand" aria-labelledby="dlg-brand-title">
+    <form method="dialog" id="form-brand">
+      <h2 id="dlg-brand-title">Gym branding <span class="pill">Pro</span></h2>
+      <label>Gym or coach name <input name="gymName" maxlength="40" /></label>
+      <label>Accent color <input name="accent" type="color" /></label>
+      <label>Logo, PNG or SVG under 200 KB <input name="logo" type="file" accept="image/png,image/svg+xml,image/jpeg" /></label>
+      <p class="field-msg" id="brand-msg" aria-live="polite"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="brand-clear">Clear logo</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button value="save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-history" aria-labelledby="dlg-history-title" class="wide">
+    <div class="dlg-body">
+      <h2 id="dlg-history-title">Session history <span class="pill">Pro</span></h2>
+      <p class="hint">Stored in this browser on this laptop. Clearing site data deletes it, so download CSVs you want to keep.</p>
+      <ul id="history-list" class="history"></ul>
+      <div class="dlg-actions"><span class="spacer"></span><button type="button" class="btn" id="history-close">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-intervals" aria-labelledby="dlg-intervals-title">
+    <form method="dialog" id="form-intervals">
+      <h2 id="dlg-intervals-title">Interval timer</h2>
+      <label class="check-row"><input type="checkbox" name="enabled" /> Show work and rest countdown on the wall</label>
+      <div class="row">
+        <label>Warm up, sec <input name="warmupSec" type="number" min="0" max="1800" /></label>
+        <label>Rounds <input name="rounds" type="number" min="1" max="99" /></label>
+      </div>
+      <div class="row">
+        <label>Work, sec <input name="workSec" type="number" min="5" max="1800" /></label>
+        <label>Rest, sec <input name="restSec" type="number" min="0" max="1800" /></label>
+      </div>
+      <label class="check-row"><input type="checkbox" name="beep" /> Beep on each change</label>
+      <div class="dlg-actions"><span class="spacer"></span>
+        <button value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button value="save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-check" aria-labelledby="dlg-check-title">
+    <div class="dlg-body">
+      <h2 id="dlg-check-title">Laptop check</h2>
+      <div id="check-full" class="check"></div>
+      <div class="dlg-actions"><span class="spacer"></span><button type="button" class="btn" id="check-close">Close</button></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>
