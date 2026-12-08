@@ -9,6 +9,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         app: resolve(__dirname, 'app/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
+        notFound: resolve(__dirname, '404.html'),
       },
     },
   },

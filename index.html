@@ -38,16 +38,76 @@
   }
   </script>
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Which heart rate straps work with HR Wall?", "acceptedAnswer": { "@type": "Answer", "text": "Any chest strap or armband that speaks the standard Bluetooth Heart Rate profile. That includes Polar H9 and H10, Wahoo TICKR, Coospo straps and the Bluetooth side of the Garmin HRM-Dual. ANT+ only straps do not work." } },
-      { "@type": "Question", "name": "How many athletes can one laptop show?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the laptop's Bluetooth chip and operating system. Public reports range from about 4 to 7 straps per laptop. HR Wall shows a live count so you can find your own laptop's limit before class." } },
-      { "@type": "Question", "name": "Does it work on iPad, iPhone or Safari?", "acceptedAnswer": { "@type": "Answer", "text": "No. Apple does not support Web Bluetooth in Safari or in any iOS browser. Use Chrome or Edge on a Windows, Mac, Linux or ChromeOS computer." } },
-      { "@type": "Question", "name": "Is heart rate data uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Heart rate goes from the strap to the browser and stays on that laptop. There are no accounts and no server that stores sessions." } }
-    ]
+   "@type": "Question",
+   "name": "Which heart rate straps work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any chest strap or armband with the standard Bluetooth Heart Rate profile. That covers Polar H9 and H10, Wahoo TICKR, Coospo, and the Bluetooth side of the Garmin HRM-Dual. Straps that only do ANT+ will not show up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many athletes can one laptop show?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the Bluetooth chip and operating system. Public reports range from about 4 to 7. Add straps one at a time; the laptop check in the app counts live connections so you find the limit before class, not during it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I have more athletes than one laptop holds. Now what?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use two laptops, each with HR Wall open in its own tab, and split the group between them. Put both on screen with two TVs or picture in picture. Each laptop pairs its own straps. For daily classes of 10 or more, a system with ANT+ receivers is the better tool."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on iPad, iPhone or Safari?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Apple blocks Web Bluetooth in Safari and every iOS browser. Use Chrome or Edge on Windows, Mac, Linux or a Chromebook."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my clients' data uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Heart rate goes from the strap straight to the browser and stays on that laptop. There are no accounts. Session history, if you use Pro, lives in the browser's storage on your laptop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate are the calories?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are estimates from heart rate using the Keytel 2005 equation, which needs age, weight and sex. Without those the tile shows a ~ in front of the number and the summary marks it rough. Treat it as a motivator, not a measurement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does Pro work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pay with PayPal, get a license key by email, paste it in the app. The key is checked on the laptop, so it works offline. It is an honor system for now; please buy one key per gym."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I try it without a strap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Demo mode runs a simulated class with a yellow banner across the top, and every export from it says DEMO."
+   }
   }
+ ]
+}
   </script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
