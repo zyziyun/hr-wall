@@ -55,6 +55,24 @@ export async function rememberedStraps(): Promise<BluetoothDevice[]> {
   }
 }
 
+/** Resolves on the first advertisement, or after `ms`, or at once where Chrome lacks the API. */
+export function waitForAdvertisement(device: BluetoothDevice, ms: number): Promise<void> {
+  const d = device as BluetoothDevice & { watchAdvertisements?: (o?: { signal?: AbortSignal }) => Promise<void> };
+  if (typeof d.watchAdvertisements !== 'function') return Promise.resolve();
+  return new Promise((resolve) => {
+    const ac = new AbortController();
+    const done = () => {
+      clearTimeout(t);
+      device.removeEventListener('advertisementreceived', done);
+      ac.abort();
+      resolve();
+    };
+    const t = setTimeout(done, ms);
+    device.addEventListener('advertisementreceived', done);
+    d.watchAdvertisements({ signal: ac.signal }).catch(done);
+  });
+}
+
 function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   return new Promise((resolve, reject) => {
     const t = setTimeout(() => reject(new Error(`${what} timed out`)), ms);
@@ -75,6 +93,7 @@ export class Strap {
   private attempt = 0;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private char: BluetoothRemoteGATTCharacteristic | null = null;
+  private inFlight: Promise<void> | null = null;
   private downSince: number | null = null;
   private readonly onValue = (ev: Event) => {
     const c = ev.target as BluetoothRemoteGATTCharacteristic;
@@ -103,16 +122,39 @@ export class Strap {
     await this.connectOnce();
   }
 
+  /**
+   * For straps remembered from an earlier class: wait briefly for an advertisement so Chrome
+   * knows the strap is in range, then connect. If that fails the strap stays on the wall and
+   * keeps retrying, instead of being dropped.
+   */
+  async startOrRetry(): Promise<void> {
+    await waitForAdvertisement(this.device, 10000);
+    try {
+      await this.connectOnce();
+    } catch (e) {
+      this.handleDrop(e instanceof Error ? e.message : 'not in range yet');
+    }
+  }
+
   private setStatus(s: LinkStatus, detail?: string) {
     this.status = s;
     this.events.onStatus(s, detail);
   }
 
+  /** One attempt at the full chain. Any step that stalls trips a single timeout. */
   private async connectOnce(): Promise<void> {
     if (this.closed) return;
+    if (this.inFlight) return this.inFlight;
+    this.inFlight = withTimeout(this.connectChain(), CONNECT_TIMEOUT_MS, 'connect').finally(() => {
+      this.inFlight = null;
+    });
+    return this.inFlight;
+  }
+
+  private async connectChain(): Promise<void> {
     if (!this.device.gatt) throw new Error('This device has no GATT server');
     if (this.status !== 'reconnecting' && this.status !== 'lost') this.setStatus('connecting');
-    const server = await withTimeout(this.device.gatt.connect(), CONNECT_TIMEOUT_MS, 'connect');
+    const server = await this.device.gatt.connect();
     const service = await server.getPrimaryService('heart_rate');
     const char = await service.getCharacteristic('heart_rate_measurement');
     if (this.char) this.char.removeEventListener('characteristicvaluechanged', this.onValue);
@@ -154,9 +196,11 @@ export class Strap {
     this.attempt++;
     this.timer = setTimeout(async () => {
       this.timer = null;
+      if (this.inFlight) return; // an attempt is already running; its outcome decides what happens next
       try {
         await this.connectOnce();
       } catch (e) {
+        if (this.closed) return;
         try { this.device.gatt?.disconnect(); } catch { /* ignore */ }
         this.handleDrop(e instanceof Error ? e.message : 'reconnect failed');
       }
@@ -165,7 +209,7 @@ export class Strap {
 
   /** Try now instead of waiting for the next backoff step. */
   retryNow() {
-    if (this.closed) return;
+    if (this.closed || this.inFlight || this.status === 'live') return;
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
     this.attempt = 0;
