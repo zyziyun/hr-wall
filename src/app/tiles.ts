@@ -120,6 +120,8 @@ export function renderTile(a: Athlete, t: number) {
   }
 }
 
+const PHONE = window.matchMedia('(max-width: 760px)');
+
 /** Lanes stack in one column; two columns on wide screens once there are 6 or more. */
 export function layoutGrid() {
   const grid = $('grid');
@@ -131,7 +133,7 @@ export function layoutGrid() {
   const cols = n >= 6 && grid.clientWidth >= 1400 ? 2 : 1;
   grid.dataset.cols = String(cols);
   // Under about 1000 px a lane is too short and wide for four columns of content, so it stacks.
-  grid.dataset.shape = grid.clientWidth / cols < 1000 ? 'stacked' : 'wide';
+  grid.dataset.shape = PHONE.matches ? 'phone' : grid.clientWidth / cols < 1000 ? 'stacked' : 'wide';
   grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   grid.style.gridTemplateRows = `repeat(${Math.ceil(n / cols)}, minmax(0, 1fr))`;
 }
