@@ -6,13 +6,13 @@ import { DEMO_ROSTER, inDropout, mulberry32, stepDemo, type DemoAthlete, type De
 import { intervalPhase } from '../hr/intervals';
 import { parseHeartRateMeasurement } from '../hr/parse';
 import { Accumulator, effortMinutes, formatDuration } from '../hr/session';
-import { maxHrFor, percentOfMax, zoneFor, ZONE_NAMES, type Profile, type Sex } from '../hr/zones';
+import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor, ZONE_NAMES, type Profile, type Sex } from '../hr/zones';
 import { isValidKey, normalizeKey, formatKey } from '../license';
 import { renderCheck } from './check';
 import { $, download, h, toast } from './dom';
 import { renderShareImage } from './shareImage';
 import * as store from './store';
-import { exportFileName, sessionCsv, summarizeAthlete, type SessionSummary } from './summary';
+import { csvBlob, exportFileName, summarizeAthlete, type AthleteSummary, type SessionSummary } from './summary';
 
 /* ---------- state ---------- */
 
@@ -32,6 +32,7 @@ interface TileEls {
   effort: HTMLElement;
   kcal: HTMLElement;
   alert: HTMLElement;
+  labelKey: string;
 }
 
 interface Athlete {
@@ -59,6 +60,10 @@ let lastSummary: SessionSummary | null = null;
 let editing: Athlete | null = null;
 let beep = false;
 let lastPhaseKey = '';
+/** Athletes removed while a session was running. They still appear in the summary. */
+let departed: AthleteSummary[] = [];
+let wakeLock: { release(): Promise<void> } | null = null;
+let audioCtx: AudioContext | null = null;
 
 const STALE_MS = 5000;
 
@@ -83,7 +88,7 @@ function buildTile(a: Athlete): TileEls {
   const effort = h('span', { class: 'effort' });
   const kcal = h('span', { class: 'kcal' });
   const alert = h('div', { class: 'tile-alert', role: 'note' });
-  const root = h('article', { class: 'tile', tabindex: '0', 'data-id': a.id },
+  const root = h('article', { class: 'tile', tabindex: '0', role: 'button', 'data-id': a.id },
     h('header', {}, name, h('span', { class: 'badges' }, battery, status)),
     h('div', { class: 'bpm' }, bpm, h('span', { class: 'unit' }, 'bpm')),
     h('div', { class: 'pct' }, pct, zone),
@@ -98,7 +103,7 @@ function buildTile(a: Athlete): TileEls {
       openAthlete(a);
     }
   });
-  return { root, name, status, battery, bpm, pct, zone, bar, effort, kcal, alert };
+  return { root, name, status, battery, bpm, pct, zone, bar, effort, kcal, alert, labelKey: '' };
 }
 
 const STATUS_TEXT: Record<LinkStatus, string> = {
@@ -121,8 +126,11 @@ function renderTile(a: Athlete, t: number) {
   el.name.textContent = a.profile.name;
   el.root.dataset.zone = String(z);
   el.root.dataset.status = showBpm ? 'live' : a.status === 'live' ? 'stale' : a.status;
-  el.status.textContent = a.status === 'live' && stale ? (a.last ? 'No signal' : 'Waiting for data') : STATUS_TEXT[a.status];
-  el.status.dataset.s = a.status === 'live' && stale ? 'stale' : a.status;
+  const demo = a.source.kind === 'demo';
+  el.status.textContent = a.status === 'live' && stale
+    ? (a.last ? 'No signal' : 'Waiting for data')
+    : demo && a.status === 'live' ? 'Simulated' : STATUS_TEXT[a.status];
+  el.status.dataset.s = a.status === 'live' && stale ? 'stale' : demo && a.status === 'live' ? 'demo' : a.status;
   el.battery.textContent = a.battery !== null && a.battery <= 20 ? `Battery ${a.battery}%` : '';
   el.bpm.textContent = bpm !== null ? String(bpm) : '--';
   el.pct.textContent = pct !== null ? `${pct}%` : '';
@@ -134,7 +142,9 @@ function renderTile(a: Athlete, t: number) {
     el.bar[i].style.flexGrow = total > 0 ? String(sec / total) : '0';
   });
   el.effort.textContent = `${effortMinutes(s).toFixed(1)} min Z3+`;
-  el.kcal.textContent = `${Math.round(s.kcal)} kcal`;
+  const rough = !calorieInputsComplete(a.profile);
+  el.kcal.textContent = `${rough ? '~' : ''}${Math.round(s.kcal)} kcal`;
+  el.kcal.title = rough ? 'Rough estimate. Add age, weight and sex for a better one.' : 'Estimated from heart rate (Keytel 2005)';
 
   let alert = '';
   if (a.status === 'live' && a.last && a.last.contact === false) alert = 'Check strap contact: wet the pads';
@@ -144,8 +154,13 @@ function renderTile(a: Athlete, t: number) {
   el.alert.textContent = alert;
   el.alert.hidden = !alert;
 
-  el.root.setAttribute('aria-label',
-    `${a.profile.name}${a.source.kind === 'demo' ? ', simulated' : ''}. ${bpm !== null ? `${bpm} beats per minute, ${pct}% of max, zone ${z}` : STATUS_TEXT[a.status]}. ${Math.round(s.kcal)} kilocalories. Press Enter to edit.`);
+  // Only rewrite the label when something a listener cares about changes, not on every BPM tick.
+  const key = `${a.profile.name}|${z}|${el.status.textContent}|${alert}`;
+  if (key !== el.labelKey) {
+    el.labelKey = key;
+    el.root.setAttribute('aria-label',
+      `${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `Zone ${z}, ${el.zone.textContent}` : el.status.textContent}. ${alert ? alert + '. ' : ''}Press Enter to edit.`);
+  }
 }
 
 function layoutGrid() {
@@ -194,6 +209,9 @@ function addAthlete(id: string, strapName: string, profile: Profile, source: Sou
 }
 
 function removeAthlete(a: Athlete) {
+  if (session.state !== 'idle' && a.acc.stats.countedSeconds > 0) {
+    departed.push({ ...summarizeAthlete(a.profile, a.strapName, maxHrFor(a.profile), a.acc.stats), leftEarly: true });
+  }
   if (a.source.kind === 'ble') a.source.strap.close();
   a.el.root.remove();
   athletes.splice(athletes.indexOf(a), 1);
@@ -250,7 +268,7 @@ async function pairStrap() {
   await connectDevice(device, true);
 }
 
-async function connectDevice(device: BluetoothDevice, askName: boolean) {
+async function connectDevice(device: BluetoothDevice, askName: boolean, remembered = false) {
   if (athletes.some((a) => a.id === device.id)) {
     toast(`${device.name ?? 'That strap'} is already on the wall.`);
     return;
@@ -264,6 +282,11 @@ async function connectDevice(device: BluetoothDevice, askName: boolean) {
     onBattery: (p) => a && (a.battery = p),
   });
   a = addAthlete(device.id, device.name ?? 'Heart rate strap', profile, { kind: 'ble', strap });
+  if (remembered) {
+    await strap.startOrRetry();
+    if (strap.status === 'live') toast(`${a.profile.name} is back.`);
+    return;
+  }
   try {
     await strap.start();
     store.saveRosterEntry(device.id, { profile: a.profile, strapName: a.strapName, lastSeen: Date.now() });
@@ -304,7 +327,7 @@ async function readdStraps() {
       openPro(`The free version shows up to ${CONFIG.FREE_ATHLETE_LIMIT} athletes.`);
       break;
     }
-    await connectDevice(d, false);
+    await connectDevice(d, false, true);
   }
 }
 
@@ -375,6 +398,7 @@ function startPause() {
     session.elapsedBefore = 0;
     session.resumedAt = now();
     athletes.forEach((a) => { a.acc.reset(); });
+    departed = [];
     lastPhaseKey = '';
     track('session_start', { athletes: athletes.length, demo: demoMode ? 1 : 0 });
   } else if (session.state === 'running') {
@@ -388,6 +412,7 @@ function startPause() {
   }
   updateButtons();
   renderClock();
+  syncWakeLock();
 }
 
 function endSession() {
@@ -402,16 +427,21 @@ function endSession() {
     durationSec,
     demo: demoMode,
     gymName: store.isPro() ? brand.gymName : '',
-    athletes: athletes.map((a) => summarizeAthlete(a.profile, a.strapName, maxHrFor(a.profile), a.acc.stats)),
+    athletes: [
+      ...athletes.map((a) => summarizeAthlete(a.profile, a.strapName, maxHrFor(a.profile), a.acc.stats)),
+      ...departed,
+    ],
   };
   let saved = false;
   if (store.isPro() && !demoMode) saved = store.addHistory(lastSummary);
   showSummary(lastSummary, saved);
   updateButtons();
+  syncWakeLock();
   track('session_end', { athletes: athletes.length, minutes: Math.round(durationSec / 60), demo: demoMode ? 1 : 0 });
 }
 
 function resetSession() {
+  departed = [];
   session.state = 'idle';
   session.elapsedBefore = 0;
   session.startedAt = 0;
@@ -431,10 +461,29 @@ function updateButtons() {
 
 /* ---------- clock + render loop ---------- */
 
+/** Keep the laptop screen on while a class is running, so the TV never goes dark mid-set. */
+async function syncWakeLock() {
+  const want = session.state === 'running' && document.visibilityState === 'visible';
+  const wl = (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void>; addEventListener(e: string, f: () => void): void }> } }).wakeLock;
+  if (want && !wakeLock && wl) {
+    try {
+      const lock = await wl.request('screen');
+      wakeLock = lock;
+      lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
+    } catch { /* battery saver or policy; nothing to do */ }
+  } else if (!want && wakeLock) {
+    const l = wakeLock;
+    wakeLock = null;
+    l.release().catch(() => {});
+  }
+}
+
 function beepOnce(freq: number) {
   try {
     const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
+    audioCtx ??= new Ctx();
+    const ctx = audioCtx;
+    if (ctx.state === 'suspended') void ctx.resume();
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.frequency.value = freq;
@@ -443,7 +492,6 @@ function beepOnce(freq: number) {
     o.connect(g).connect(ctx.destination);
     o.start();
     o.stop(ctx.currentTime + 0.36);
-    o.onended = () => ctx.close();
   } catch { /* no audio, no problem */ }
 }
 
@@ -596,6 +644,7 @@ function applyBrand() {
   const pro = store.isPro();
   const b = store.getBrand();
   document.documentElement.style.setProperty('--accent', pro ? b.accent : '#ff5a36');
+  document.body.classList.toggle('branded', pro && !!b.accent && b.accent.toLowerCase() !== '#ff5a36');
   $('brand-name').textContent = pro && b.gymName ? b.gymName : 'HR Wall';
   const logo = $<HTMLImageElement>('brand-logo');
   if (pro && b.logo) {
@@ -611,7 +660,7 @@ function showSummary(s: SessionSummary, saved: boolean) {
   const t = $('summary-table');
   const head = h('tr', {}, ...['Athlete', 'Avg', 'Peak', 'Rest', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z3+ min', 'kcal'].map((x) => h('th', { scope: 'col' }, x)));
   const rows = s.athletes.map((a) => h('tr', {},
-    h('th', { scope: 'row' }, a.name),
+    h('th', { scope: 'row' }, a.leftEarly ? `${a.name} (left early)` : a.name),
     h('td', {}, a.avgBpm ? String(a.avgBpm) : '--'),
     h('td', {}, a.peakBpm ? String(a.peakBpm) : '--'),
     ...a.zoneMinutes.map((m, z) => h('td', { class: `zc z${z}` }, m.toFixed(1))),
@@ -645,7 +694,7 @@ function openHistory() {
       const img = h('button', { class: 'btn small', type: 'button' }, 'Image');
       const view = h('button', { class: 'btn small', type: 'button' }, 'View');
       const del = h('button', { class: 'btn small danger', type: 'button', 'aria-label': 'Delete this session' }, 'Delete');
-      csv.onclick = () => download(exportFileName(s, 'csv'), new Blob([sessionCsv(s)], { type: 'text/csv' }));
+      csv.onclick = () => download(exportFileName(s, 'csv'), csvBlob(s));
       img.onclick = async () => download(exportFileName(s, 'png'), await summaryImage(s));
       view.onclick = () => {
         ($('dlg-history') as HTMLDialogElement).close();
@@ -773,6 +822,7 @@ function init() {
   $('athlete-remove').onclick = () => {
     if (!editing) return;
     const a = editing;
+    if (session.state !== 'idle' && !confirm(`Remove ${a.profile.name} from the wall? Their numbers so far stay in this session's summary.`)) return;
     athleteDlg.close('cancel');
     removeAthlete(a);
     toast(`${a.profile.name} removed.`);
@@ -792,7 +842,7 @@ function init() {
   $('history-close').onclick = () => ($('dlg-history') as HTMLDialogElement).close();
   $('check-close').onclick = () => ($('dlg-check') as HTMLDialogElement).close();
 
-  $('sum-csv').onclick = () => lastSummary && download(exportFileName(lastSummary, 'csv'), new Blob([sessionCsv(lastSummary)], { type: 'text/csv' }));
+  $('sum-csv').onclick = () => lastSummary && download(exportFileName(lastSummary, 'csv'), csvBlob(lastSummary));
   $('sum-png').onclick = async () => lastSummary && download(exportFileName(lastSummary, 'png'), await summaryImage(lastSummary));
   $('sum-share').onclick = async () => {
     if (!lastSummary) return;
@@ -824,6 +874,7 @@ function init() {
   });
   ['mousemove', 'keydown', 'pointerdown'].forEach((ev) => document.addEventListener(ev, wake, { passive: true }));
   window.addEventListener('resize', layoutGrid);
+  document.addEventListener('visibilitychange', () => void syncWakeLock());
   window.addEventListener('beforeunload', (e) => {
     if (session.state !== 'idle' && !demoMode) e.preventDefault();
   });
