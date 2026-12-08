@@ -11,7 +11,7 @@ test('landing page has SEO basics and no console errors', async ({ page }) => {
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hrwall.vercel.app/');
   expect(await page.locator('script[type="application/ld+json"]').count()).toBe(2);
-  await expect(page.locator('#strap-list li')).toHaveCount(5);
+  await expect(page.locator('.straps li')).toHaveCount(5);
   await expect(page.locator('h1')).toHaveCount(1);
   for (const path of ['/robots.txt', '/sitemap.xml', '/og.png', '/favicon.svg', '/wall-demo.png', '/summary-sample.png', '/privacy/']) {
     const r = await page.request.get(path);
@@ -20,8 +20,9 @@ test('landing page has SEO basics and no console errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('no em dashes in user-facing pages', async ({ page }) => {
-  for (const path of ['/', '/app/', '/privacy/', '/guides/', '/changelog/', ...GUIDES.map((g) => `/guides/${g}/`)]) {
+test('no em dashes in user-facing pages, in any language', async ({ page }) => {
+  const pages = ['/', '/privacy/', '/guides/', '/changelog/', ...GUIDES.map((g) => `/guides/${g}/`)];
+  for (const path of ['/app/', ...['', '/zh', '/fr', '/es'].flatMap((pre) => pages.map((p) => pre + p))]) {
     await page.goto(path);
     const text = await page.locator('body').innerText();
     expect(text, path).not.toContain('—');
