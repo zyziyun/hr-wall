@@ -1,0 +1,23 @@
+name: uptime
+# Checks the live site every 30 minutes. A failed run emails the repo owner through GitHub.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pages answer with 200
+        run: |
+          set -e
+          for path in / /app/ /guides/ /privacy/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://hrwall.vercel.app$path")
+            echo "$path $code"
+            test "$code" = "200"
+          done
+      - name: Health file says ok
+        run: curl -sf --max-time 20 https://hrwall.vercel.app/health.json | grep -q '"status":"ok"'
