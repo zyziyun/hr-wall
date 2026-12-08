@@ -1,0 +1,31 @@
+/* Shared design tokens for the landing pages and the wall. Zone colors mirror ZONE_COLORS in src/hr/zones.ts. */
+:root {
+  --bg: #0b1020;
+  --panel: #131a30;
+  --panel-2: #1a2340;
+  --line: #26304f;
+  --text: #f4f6fb;
+  --muted: #a9b2cc;
+  --accent: #ff5a36;
+  --primary-bg: #c93c17;
+  --z0: #3b4252; --z1: #6b7a8f; --z2: #2f80ed; --z3: #27ae60; --z4: #f2994a; --z5: #eb3b3b;
+  /* Zone shades that keep white text at 4.5:1 or better */
+  --t1: #5b6779; --t2: #2a6fd1; --t3: #1d7a43; --t4: #b8560f; --t5: #d32f2f;
+  --radius: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+  font-family: var(--font);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Laptop check list, used on the landing page and in the app */
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.check-item { display: flex; gap: 12px; line-height: 1.5; color: var(--muted); }
+.check-item strong { color: var(--text); }
+.check-mark { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 900; margin-top: 1px; }
+.check-item.ok .check-mark { background: #1f6f3e; color: #c8ffd9; }
+.check-item.bad .check-mark { background: #7a2420; color: #ffd6d2; }
+.check-item.unknown .check-mark { background: #4a4f5c; color: #fff; }

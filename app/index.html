@@ -28,7 +28,7 @@
       <div class="clock-sub" id="clock-sub">Not started</div>
     </div>
     <nav class="actions" aria-label="Session controls">
-      <button type="button" id="btn-add" class="btn">Add strap</button>
+      <button type="button" id="btn-add" class="btn" aria-label="Add strap"><span class="plus" aria-hidden="true">+</span><span class="lbl-long">Add strap</span><span class="lbl-short" aria-hidden="true">Add</span></button>
       <button type="button" id="btn-start" class="btn primary" disabled>Start</button>
       <button type="button" id="btn-end" class="btn" disabled>End</button>
       <button type="button" id="btn-menu" class="btn icon" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="More">
@@ -37,6 +37,7 @@
       </button>
       <div class="menu" id="menu" role="menu" hidden>
         <button type="button" role="menuitem" data-act="fullscreen">TV mode (fullscreen)</button>
+        <button type="button" role="menuitem" data-act="rank" id="menu-rank">Rank lanes by effort</button>
         <button type="button" role="menuitem" data-act="intervals">Interval timer</button>
         <button type="button" role="menuitem" data-act="readd">Re-add last class's straps</button>
         <button type="button" role="menuitem" data-act="check">Laptop check</button>
@@ -103,7 +104,7 @@
     <div class="dlg-body">
       <h2 id="dlg-summary-title">Session summary</h2>
       <p class="muted" id="summary-meta"></p>
-      <div class="table-wrap"><table id="summary-table"></table></div>
+      <div id="summary-cards" class="sum-cards"></div>
       <p class="hint" id="summary-note"></p>
       <div class="dlg-actions">
         <button type="button" class="btn" id="sum-csv">Download CSV</button>
