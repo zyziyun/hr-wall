@@ -41,5 +41,7 @@ export const CONFIG = {
   ads: {
     /** AdSense client id "ca-pub-...". Only used on the landing page, never on the wall. */
     adsenseClient: '',
+    /** Ad unit slot id from AdSense, for the single landing page slot. */
+    adsenseSlot: '',
   },
 } as const;

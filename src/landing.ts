@@ -45,5 +45,15 @@ if (CONFIG.ads.adsenseClient) {
     s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(CONFIG.ads.adsenseClient)}`;
     s.crossOrigin = 'anonymous';
     document.head.append(s);
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.dataset.adClient = CONFIG.ads.adsenseClient;
+    if (CONFIG.ads.adsenseSlot) ins.dataset.adSlot = CONFIG.ads.adsenseSlot;
+    ins.dataset.adFormat = 'auto';
+    ins.dataset.fullWidthResponsive = 'true';
+    slot.append(ins);
+    const w = window as unknown as { adsbygoogle?: unknown[] };
+    (w.adsbygoogle = w.adsbygoogle || []).push({});
   }
 }
