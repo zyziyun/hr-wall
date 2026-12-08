@@ -1,6 +1,7 @@
 import type { LinkStatus } from './ble';
 import { effortMinutes } from '../core/hr/session';
 import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor } from '../core/hr/zones';
+import { chooseLayout, WIDE_MIN_W } from '../core/layout';
 import { $, h } from './dom';
 import { m, t } from './i18n';
 import { app, athletes, STALE_MS, type Athlete, type TileEls } from './state';
@@ -117,7 +118,7 @@ export function renderTile(a: Athlete, nowMs: number) {
 
 const PHONE = window.matchMedia('(max-width: 760px)');
 
-/** Lanes stack in one column; two columns on wide screens once there are 6 or more. */
+/** Column count and lane shape come from the space each lane would get, see core/layout.ts. */
 export function layoutGrid() {
   const grid = $('grid');
   const n = athletes.length;
@@ -125,12 +126,21 @@ export function layoutGrid() {
   $('empty').hidden = n > 0;
   grid.hidden = n === 0;
   if (!n) return;
-  const cols = n >= 6 && grid.clientWidth >= 1400 ? 2 : 1;
-  grid.dataset.cols = String(cols);
-  // Under about 1000 px a lane is too short and wide for four columns of content, so it stacks.
-  grid.dataset.shape = PHONE.matches ? 'phone' : grid.clientWidth / cols < 1000 ? 'stacked' : 'wide';
-  grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-  grid.style.gridTemplateRows = `repeat(${Math.ceil(n / cols)}, minmax(0, 1fr))`;
+  if (PHONE.matches) {
+    grid.dataset.shape = 'phone';
+    grid.dataset.cols = '1';
+    delete grid.dataset.dense;
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = '';
+    return;
+  }
+  const gap = parseFloat(getComputedStyle(grid).rowGap) || 12;
+  const l = chooseLayout(n, grid.clientWidth, grid.clientHeight, gap);
+  grid.dataset.cols = String(l.cols);
+  grid.dataset.shape = l.shape;
+  grid.dataset.dense = l.dense ? '1' : '0';
+  grid.dataset.compact = l.shape === 'wide' && l.laneW < WIDE_MIN_W ? '1' : '0';
+  grid.style.gridTemplateColumns = `repeat(${l.cols}, minmax(0, 1fr))`;
+  grid.style.gridTemplateRows = `repeat(${l.rows}, minmax(0, 1fr))`;
 }
 
 /** In ranked mode lanes are ordered by effort minutes, highest first, with a rank badge. */

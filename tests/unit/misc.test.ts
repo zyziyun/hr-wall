@@ -133,3 +133,25 @@ describe('summary helpers', () => {
     expect((list as { name: string }[]).map((x) => x.name)).toEqual(['a', 'b', 'c']);
   });
 });
+
+describe('lane layout', async () => {
+  const { chooseLayout, MIN_H, MIN_W } = await import('../../src/core/layout');
+  it('keeps one wide column while lanes are tall enough', () => {
+    expect(chooseLayout(4, 1890, 860)).toMatchObject({ cols: 1, shape: 'wide' });
+  });
+  it('goes to two columns when one column would make lanes too short', () => {
+    const l = chooseLayout(8, 1250, 560);
+    expect(l.cols).toBe(2);
+    expect(l.laneH).toBeGreaterThanOrEqual(MIN_H[l.shape]);
+  });
+  it('never picks a lane below its minimum size when a fitting option exists', () => {
+    for (const [w, h] of [[1000, 640], [1250, 560], [1340, 610], [1890, 860], [2530, 1200]]) {
+      for (let n = 1; n <= 8; n++) {
+        if (w <= 1000 && n >= 7) continue; // no shape fits 7 lanes in 1024x768; e2e checks the fallback still shows everything
+        const l = chooseLayout(n, w, h);
+        expect(l.laneH, `${n} at ${w}x${h}`).toBeGreaterThanOrEqual(MIN_H[l.shape]);
+        expect(l.laneW, `${n} at ${w}x${h}`).toBeGreaterThanOrEqual(MIN_W[l.shape]);
+      }
+    }
+  });
+});
