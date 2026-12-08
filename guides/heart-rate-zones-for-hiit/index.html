@@ -1,34 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-locale="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Heart rate zones for HIIT and group classes: HR Wall</title>
   <meta name="description" content="The five zone model HR Wall uses, how max heart rate is estimated, why the age formula can be wrong for one person, and how to read the wall during intervals." />
   <link rel="canonical" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
-  <meta name="theme-color" content="#0b1020" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <meta name="theme-color" content="#111113" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Heart rate zones for HIIT and group classes" />
   <meta property="og:description" content="The five zone model HR Wall uses, how max heart rate is estimated, why the age formula can be wrong for one person, and how to read the wall during intervals." />
   <meta property="og:url" content="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
   <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Heart rate zones for HIIT and group classes" />
+  <meta name="twitter:description" content="The five zone model HR Wall uses, how max heart rate is estimated, why the age formula can be wrong for one person, and how to read the wall during intervals." />
   <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Heart rate zones for HIIT and group classes","description":"The five zone model HR Wall uses, how max heart rate is estimated, why the age formula can be wrong for one person, and how to read the wall during intervals.","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Heart rate zones for HIIT and group classes","description":"The five zone model HR Wall uses, how max heart rate is estimated, why the age formula can be wrong for one person, and how to read the wall during intervals.","inLanguage":"en","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
   <link rel="stylesheet" href="/src/landing.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
-    <nav aria-label="Main">
+    <nav class="main-nav" aria-label="Main">
       <a href="/guides/">Guides</a>
       <a href="/changelog/">Changelog</a>
       <a class="btn small primary" href="/app/">Open the wall</a>
     </nav>
+    <nav class="langs" aria-label="Language"><a href="/guides/heart-rate-zones-for-hiit/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/zh/guides/heart-rate-zones-for-hiit/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/guides/heart-rate-zones-for-hiit/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/heart-rate-zones-for-hiit/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
   </header>
   <main id="main" class="prose">
     <p class="crumbs"><a href="/guides/">Guides</a></p>

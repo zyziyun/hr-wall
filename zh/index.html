@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Wall：免费的团课心率墙，直接投到场馆电视</title>
+  <meta name="description" content="用一个 Chrome 标签页，把每位会员的实时心率和区间投到场馆电视上。支持 Polar、Wahoo、Coospo 和 Garmin 蓝牙心率带。4 人以内免费，不用安装，不用注册。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="HR Wall：所有人的心率，都在场馆电视上" />
+  <meta property="og:description" content="直接连会员自己的蓝牙心率带。心率区间、分钟数和卡路里以大号横条显示，只要一个 Chrome 标签页。4 人以内免费。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="深色屏幕上按心率区间着色的横条，标有演示数据" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HR Wall：所有人的心率，都在场馆电视上" />
+  <meta name="twitter:description" content="直接连会员自己的蓝牙心率带。心率区间、分钟数和卡路里以大号横条显示，只要一个 Chrome 标签页。4 人以内免费。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HR Wall","url":"https://hrwall.vercel.app/","inLanguage":"zh-Hans","applicationCategory":"HealthApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS (Chrome or Edge)","description":"在 Chrome 或 Edge 里运行的团体实时心率墙，可连接标准蓝牙心率带。","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"免费，最多 4 位学员"},{"@type":"Offer","price":"39","priceCurrency":"USD","name":"Pro，按年付费"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"哪些心率带能用？","acceptedAnswer":{"@type":"Answer","text":"支持标准蓝牙心率协议的胸带或臂带都可以，包括 Polar H9 和 H10、Wahoo TICKR、Coospo，以及 Garmin HRM-Dual 的蓝牙这一路。只支持 ANT+ 的心率带不会出现在列表里。"}},{"@type":"Question","name":"一台笔记本能显示多少位学员？","acceptedAnswer":{"@type":"Answer","text":"取决于蓝牙芯片和操作系统。公开的反馈大约在 4 到 7 条之间。心率带一条一条加，app 里的笔记本检测会统计在线连接数，这样上课前就能摸清上限，不会在课上才发现。"}},{"@type":"Question","name":"学员比一台笔记本能连的多，怎么办？","acceptedAnswer":{"@type":"Answer","text":"用两台笔记本，各开一个 HR Wall 标签页，把学员分到两边，各自连各自的心率带。再用两台电视或画中画把两边都投出来。如果每天都有 10 人以上的课，配 ANT+ 接收器的系统更合适。"}},{"@type":"Question","name":"iPad、iPhone 或 Safari 能用吗？","acceptedAnswer":{"@type":"Answer","text":"不能。Apple 在 Safari 和所有 iOS 浏览器里都禁用了 Web Bluetooth。请在 Windows、Mac、Linux 或 Chromebook 上用 Chrome 或 Edge。"}},{"@type":"Question","name":"会员的数据会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。心率从心率带直接传到浏览器，只留在那台笔记本上。没有账号体系。如果你用 Pro 的历史课程，数据也只存在你笔记本的浏览器里。"}},{"@type":"Question","name":"卡路里准吗？","acceptedAnswer":{"@type":"Answer","text":"卡路里是根据心率用 Keytel 2005 公式估算的，公式需要年龄、体重和性别。缺了这几项，横条上的数字前面会带一个 ~，总结里也会标为粗略估算。把它当作激励就好，不要当成测量值。"}},{"@type":"Question","name":"Pro 怎么用？","acceptedAnswer":{"@type":"Answer","text":"用 PayPal 付款，授权码会发到你的邮箱，粘贴到 app 里即可。授权码在本机校验，离线也能用。目前靠自觉，请每个场馆买一个授权码。"}},{"@type":"Question","name":"没有心率带能试吗？","acceptedAnswer":{"@type":"Answer","text":"能。演示模式会跑一节模拟课，顶部有黄色横幅，导出的所有文件也都会标 DEMO。"}}]}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#how">怎么用</a>
+      <a href="#straps">心率带</a>
+      <a href="#pricing">价格</a>
+      <a href="#faq">常见问题</a>
+      <a href="/zh/guides/">使用指南</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">给私教和小班团课用</p>
+        <h1>所有人的心率，都在场馆电视上。只要一个 Chrome 标签页。</h1>
+        <p class="sub">直接连会员平时戴的蓝牙心率带。每人一条横条，实时显示心率、区间、最大心率百分比、各区间分钟数和卡路里，字够大，站在最后一排也看得清。下课后把总结图发给他们。</p>
+        <div class="ctas">
+          <a class="btn primary big" href="/app/?lang=zh">打开心率墙</a>
+          <a class="btn big" href="/app/?demo&amp;lang=zh">试试演示，不用心率带</a>
+        </div>
+        <p class="fine">4 人以内免费。不用安装，不用注册。笔记本上用 Chrome 或 Edge 即可。</p>
+      </div>
+      <figure class="hero-shot">
+        <picture>
+          <source srcset="/wall-demo.webp" type="image/webp" />
+          <img src="/wall-demo.png" width="1280" height="800" alt="HR Wall 显示四位学员处在不同心率区间，顶部有黄色演示模式横幅" fetchpriority="high" />
+        </picture>
+        <figcaption>演示模式截图，学员是模拟的。</figcaption>
+      </figure>
+    </section>
+
+    <section class="check-block" aria-labelledby="check-title">
+      <h2 id="check-title">这台笔记本能用吗？</h2>
+      <p>在要接电视的那台笔记本上打开本页。检测就在本页完成，不会上传任何数据。</p>
+      <div id="landing-check" class="check" aria-live="polite"><noscript>请开启 JavaScript 来运行检测。</noscript></div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">怎么用</h2>
+      <ol class="three">
+        <li><strong>笔记本接上电视。</strong> HDMI 或投屏都行，用你现有的方式。在 Chrome 或 Edge 里打开 HR Wall。</li>
+        <li><strong>逐条连接心率带。</strong> 点添加心率带，在 Chrome 的列表里选中它。名字只填一次，下节课会自动带出来。</li>
+        <li><strong>点开始。</strong> 横条颜色随区间变化。心率带掉线会自动重连。点结束查看课程总结。</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="wall-title">
+      <h2 id="wall-title">心率墙上显示什么</h2>
+      <div class="features">
+        <div><h3>隔着整个场馆也看得清</h3><p>1920 x 1080 屏幕、4 位学员时，心率数字高 151 px，名字高 73 px。每条横条用区间的颜色，会员做波比跳时扫一眼就知道自己在哪个区间。</p></div>
+        <div><h3>区间按每个人来算</h3><p>最大心率可以按年龄用 Tanaka 公式估算，也可以填实测值。从热身到极限，一共五个区间。</p></div>
+        <div><h3>区间分钟数和卡路里</h3><p>Z1 到 Z5 的进度条显示每个人在当前区间里的具体位置。分钟数随课程累计，排序视图按强度给横条排序。</p></div>
+        <div><h3>掉线自动处理</h3><p>心率带滑开了，或者会员去饮水机喝口水，横条会提示，并且自动重连，不用你碰笔记本。</p></div>
+        <div><h3>间歇计时器</h3><p>屏幕顶部显示训练和休息倒计时，可以开提示音。</p></div>
+        <div><h3>可以发出去的总结</h3><p>一份 CSV 留档，一张图片可以直接发到学员群。最高心率、平均心率、区间分钟数、卡路里都在上面。</p></div>
+      </div>
+    </section>
+
+    <section id="straps" aria-labelledby="straps-title">
+      <h2 id="straps-title">能用的心率带</h2>
+      <p>只要支持标准蓝牙心率协议的心率带都可以。下面这些很常见，都用的是这个标准协议：</p>
+      <ul class="straps">
+        <li><strong>Polar H10</strong><span>信号很稳，可以同时连两个设备</span></li>
+        <li><strong>Polar H9</strong><span>H10 的平价款</span></li>
+        <li><strong>Wahoo TICKR</strong><span>动感单车房很常见</span></li>
+        <li><strong>Coospo H6 / H808S</strong><span>平价之选，标准蓝牙</span></li>
+        <li><strong>Garmin HRM-Dual</strong><span>蓝牙这一路能用，这里不用 ANT+</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="limits-title" class="limits">
+      <h2 id="limits-title">实话实说的限制</h2>
+      <ul>
+        <li><strong>不支持 iPad、iPhone 和 Safari。</strong> Apple 不允许网页使用蓝牙。iOS 上的 Chrome 底层就是 Safari，所以也不行。</li>
+        <li><strong>一台笔记本大约连 4 到 7 条。</strong> 上限取决于笔记本的蓝牙芯片，不是 HR Wall 限制的。拿来上课前，先用几条心率带测一下你这台。</li>
+        <li><strong>一条心率带同一时间只能连一个 app。</strong> 如果会员手机已经通过 Strava 或 Zwift 连着心率带，先把那个 app 关掉。Polar H10 可以同时连两个。</li>
+        <li><strong>刷新后 Chrome 会再问一次。</strong> 需要在 Chrome 的列表里重新选一遍心率带。名字、年龄和最大心率会自动恢复。</li>
+      </ul>
+      <p>如果你每天都带 10 人以上的大课，配 ANT+ 接收器的专业系统更合适。HR Wall 是给带几个学员、有一台电视的教练用的。</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">价格</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>免费版</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>最多 4 位学员</li>
+            <li>实时区间、计时器、间歇倒计时</li>
+            <li>CSV 和课程总结图</li>
+            <li>演示模式</li>
+          </ul>
+          <a class="btn" href="/app/?lang=zh">打开心率墙</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="price">$39 <span>一年</span></p>
+          <ul>
+            <li>课后总结图带你的 logo 和名字，直接发给会员</li>
+            <li>心率墙上显示你的场馆名和主题色</li>
+            <li>在笔记本上保存历史课程</li>
+            <li>不限人数，笔记本能连多少就显示多少</li>
+          </ul>
+          <a class="btn primary" href="/app/?lang=zh#pro" id="pro-cta">购买 Pro</a>
+        </div>
+        <figure class="plan-sample">
+          <img src="/summary-sample.png" width="540" height="634" loading="lazy" alt="Pro 课程总结图示例，带场馆 logo、四位学员及其区间分钟数，标有演示数据" />
+          <figcaption>一张用演示数据生成的 Pro 总结图。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">使用指南</h2>
+      <ul class="guide-cards">
+        <li><a href="/zh/guides/tv-setup/"><strong>把实时心率墙投到场馆电视上</strong><span>笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。</span></a></li>
+        <li><a href="/zh/guides/heart-rate-zones-for-hiit/"><strong>HIIT 和团课的心率区间</strong><span>HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。</span></a></li>
+        <li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/"><strong>在 Chrome 里连不上蓝牙心率带怎么办</strong><span>列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。</span></a></li>
+        <li><a href="/zh/guides/pulses-myzone-alternative/"><strong>HR Wall、Pulses、Myzone 和 Polar Club 对比</strong><span>面向小型场馆和私教的团体心率显示工具对比：各自需要什么、花多少钱，以及什么情况下不该选 HR Wall。</span></a></li>
+        <li><a href="/zh/guides/how-the-numbers-work/"><strong>HR Wall 怎么计算区间、分钟数和卡路里</strong><span>最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。</span></a></li>
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details><summary>哪些心率带能用？</summary><p>支持标准蓝牙心率协议的胸带或臂带都可以，包括 Polar H9 和 H10、Wahoo TICKR、Coospo，以及 Garmin HRM-Dual 的蓝牙这一路。只支持 ANT+ 的心率带不会出现在列表里。</p></details>
+      <details><summary>一台笔记本能显示多少位学员？</summary><p>取决于蓝牙芯片和操作系统。公开的反馈大约在 4 到 7 条之间。心率带一条一条加，app 里的笔记本检测会统计在线连接数，这样上课前就能摸清上限，不会在课上才发现。</p></details>
+      <details><summary>学员比一台笔记本能连的多，怎么办？</summary><p>用两台笔记本，各开一个 HR Wall 标签页，把学员分到两边，各自连各自的心率带。再用两台电视或画中画把两边都投出来。如果每天都有 10 人以上的课，配 ANT+ 接收器的系统更合适。</p></details>
+      <details><summary>iPad、iPhone 或 Safari 能用吗？</summary><p>不能。Apple 在 Safari 和所有 iOS 浏览器里都禁用了 Web Bluetooth。请在 Windows、Mac、Linux 或 Chromebook 上用 Chrome 或 Edge。</p></details>
+      <details><summary>会员的数据会上传吗？</summary><p>不会。心率从心率带直接传到浏览器，只留在那台笔记本上。没有账号体系。如果你用 Pro 的历史课程，数据也只存在你笔记本的浏览器里。</p></details>
+      <details><summary>卡路里准吗？</summary><p>卡路里是根据心率用 Keytel 2005 公式估算的，公式需要年龄、体重和性别。缺了这几项，横条上的数字前面会带一个 ~，总结里也会标为粗略估算。把它当作激励就好，不要当成测量值。</p></details>
+      <details><summary>Pro 怎么用？</summary><p>用 PayPal 付款，授权码会发到你的邮箱，粘贴到 app 里即可。授权码在本机校验，离线也能用。目前靠自觉，请每个场馆买一个授权码。</p></details>
+      <details><summary>没有心率带能试吗？</summary><p>能。演示模式会跑一节模拟课，顶部有黄色横幅，导出的所有文件也都会标 DEMO。</p></details>
+    </section>
+
+    <aside id="ad-slot" class="ad-slot" hidden aria-label="广告"></aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+  <script type="module" src="/src/landing.ts"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nouveautés: HR Wall</title>
+  <meta name="description" content="Ce qui a changé dans HR Wall, et quand." />
+  <link rel="canonical" href="https://hrwall.vercel.app/fr/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/changelog/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/changelog/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/changelog/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/changelog/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Nouveautés" />
+  <meta property="og:description" content="Ce qui a changé dans HR Wall, et quand." />
+  <meta property="og:url" content="https://hrwall.vercel.app/fr/changelog/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nouveautés" />
+  <meta name="twitter:description" content="Ce qui a changé dans HR Wall, et quand." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/fr/guides/">Guides</a>
+      <a href="/fr/changelog/">Nouveautés</a>
+      <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
+    </nav>
+    <nav class="langs" aria-label="Langue"><a href="/changelog/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/changelog/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/changelog/" hreflang="fr" lang="fr" data-lang="fr" title="Français" aria-current="true">FR</a><a href="/es/changelog/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>Nouveautés</h1>
+    <p class="lede">Toutes les versions, de la plus récente à la plus ancienne.</p>
+    <section class="release">
+      <h2>Quatre langues et de nouvelles couleurs</h2>
+      <p class="updated"><time datetime="2026-12-08">8 décembre 2026</time></p>
+      <ul><li>Le site et l'écran sont désormais disponibles en anglais, chinois, français et espagnol. Choisissez une langue en haut de n'importe quelle page, et ce choix est mémorisé.</li><li>Les couleurs viennent des palettes Radix Colors, avec un contraste vérifié par des tests pour que chaque texte et chaque bouton respecte les WCAG.</li><li>L'analyse de la fréquence cardiaque, le calcul des zones et tous les textes se trouvent maintenant dans un module central sans code navigateur, prêt pour une future appli iPhone et iPad.</li></ul>
+    </section>
+    <section class="release">
+      <h2>Un écran conçu pour la TV</h2>
+      <p class="updated"><time datetime="2026-12-08">8 décembre 2026</time></p>
+      <ul><li>Nouvelle disposition des lignes : une ligne par athlète avec une initiale, la fréquence cardiaque, la zone, une barre de Z1 à Z5 avec un repère, et les minutes par zone.</li><li>Le texte s'adapte à l'écran. En 1920 par 1080 avec 4 athlètes, la fréquence cardiaque fait 151 px et les prénoms 73 px.</li><li>La vue classée, dans le menu, trie les lignes par minutes en Z3 et plus.</li><li>Le bilan affiche maintenant une carte par athlète avec les minutes par zone, la moyenne, le pic et les calories, triées par effort.</li><li>Sur téléphone, les cartes sont empilées et tous les chiffres restent visibles.</li><li>Cinq guides : installation de la TV, zones pour le HIIT, problèmes d'appairage, une comparaison franche, et le détail des calculs.</li></ul>
+    </section>
+    <section class="release">
+      <h2>Première version</h2>
+      <p class="updated"><time datetime="2026-12-08">8 décembre 2026</time></p>
+      <ul><li>Appairez des ceintures cardio Bluetooth standard dans Chrome ou Edge et affichez-les sur la TV.</li><li>Zones d'après l'âge ou une FC max testée, minutes par zone et estimation des calories.</li><li>Les ceintures qui décrochent se reconnectent toutes seules.</li><li>CSV et image de bilan après le cours. Mode démo, signalé partout.</li><li>Gratuit pour 4 athlètes. Pro ajoute la personnalisation et l'historique, et supprime la limite.</li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>HR Wall n'est pas un dispositif médical. Les zones et les calories servent uniquement de repères d'entraînement.</p>
+    <p class="foot-links"><a href="/fr/guides/">Guides</a><a href="/fr/changelog/">Nouveautés</a><a href="/fr/privacy/">Confidentialité</a><a href="https://github.com/zyziyun/hr-wall">Code source sur GitHub</a><a href="/app/?lang=fr">Ouvrir l'écran</a></p>
+  </footer>
+</body>
+</html>

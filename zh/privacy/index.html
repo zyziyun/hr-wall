@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐私: HR Wall</title>
+  <meta name="description" content="HR Wall 把心率数据留在你的笔记本上。没有账号，不上传。这里说明存了什么、存在哪、怎么删。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/privacy/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/privacy/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/privacy/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/privacy/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="隐私" />
+  <meta property="og:description" content="HR Wall 把心率数据留在你的笔记本上。没有账号，不上传。这里说明存了什么、存在哪、怎么删。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/privacy/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="隐私" />
+  <meta name="twitter:description" content="HR Wall 把心率数据留在你的笔记本上。没有账号，不上传。这里说明存了什么、存在哪、怎么删。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/privacy/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>隐私</h1>
+    <p class="updated">更新于 2026年12月8日</p>
+
+    <h2>简单来说</h2>
+    <p>心率数据从心率带传到你的浏览器，只留在那台笔记本上。HR Wall 没有账号，也没有任何接收心率、名字或课程数据的服务器。</p>
+    <h2>笔记本上存了什么</h2>
+    <ul>
+      <li>你为每条心率带填写的名字、年龄、体重、性别和最大心率，和心率带的蓝牙 ID、型号名存在一起，下节课会自动带出来。</li>
+      <li>你的间歇计时器设置。</li>
+      <li>如果你用 Pro，还有 Pro 授权码和场馆品牌设置。</li>
+      <li>如果你用 Pro 的历史课程，还有每节课的总结。</li>
+    </ul>
+    <p>这些都存在浏览器里本站的本地存储中。在 Chrome 或 Edge 里清除网站数据就会删掉。导出的 CSV 和图片是你下载的文件，由你自己保管。</p>
+    <h2>蓝牙</h2>
+    <p>网站在连接任何心率带之前，Chrome 都会先弹出自己的选择框。HR Wall 只申请心率服务，以及在支持时读取电量。它看不到其他蓝牙设备。</p>
+    <h2>统计分析</h2>
+    <p>如果开启了统计，本站使用 Plausible，它不用 cookie，也不收集个人数据。它只统计页面浏览量和少数几个事件，比如“开始演示”或“结束课程”，附带学员人数和分钟数。从不包含名字或心率。</p>
+    <h2>托管</h2>
+    <p>本站托管在 Vercel。和所有网站托管服务一样，Vercel 会保留短期的请求日志，包含 IP 地址和浏览器类型。这些日志里不会有心率或名字，因为页面从不发送这些数据。</p>
+    <h2>广告</h2>
+    <p>首页有一个广告位，目前是关闭的。如果打开，Google AdSense 可能会在首页设置 cookie 来投放和统计广告，具体见 Google 自己的隐私政策。心率墙页面上永远不会出现广告。</p>
+    <h2>付款</h2>
+    <p>Pro 通过 PayPal 付款。PayPal 处理付款，并把你的邮箱提供给卖家，以便发送授权码。银行卡信息不会经过 HR Wall。</p>
+    <h2>健康数据</h2>
+    <p>HR Wall 不是医疗器械。如果你带的是未成年学员，填写名字前请先征得家长或学校同意，也可以考虑只用名或编号。</p>
+    <h2>联系方式</h2>
+    <p>有问题请在 <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a> 上提 issue。</p>
+
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

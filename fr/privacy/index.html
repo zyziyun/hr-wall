@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confidentialité: HR Wall</title>
+  <meta name="description" content="HR Wall garde les données de fréquence cardiaque sur votre portable. Pas de compte, pas d'envoi en ligne. Ce qui est stocké, où, et comment le supprimer." />
+  <link rel="canonical" href="https://hrwall.vercel.app/fr/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/privacy/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/privacy/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/privacy/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/privacy/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Confidentialité" />
+  <meta property="og:description" content="HR Wall garde les données de fréquence cardiaque sur votre portable. Pas de compte, pas d'envoi en ligne. Ce qui est stocké, où, et comment le supprimer." />
+  <meta property="og:url" content="https://hrwall.vercel.app/fr/privacy/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Confidentialité" />
+  <meta name="twitter:description" content="HR Wall garde les données de fréquence cardiaque sur votre portable. Pas de compte, pas d'envoi en ligne. Ce qui est stocké, où, et comment le supprimer." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/fr/guides/">Guides</a>
+      <a href="/fr/changelog/">Nouveautés</a>
+      <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
+    </nav>
+    <nav class="langs" aria-label="Langue"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/privacy/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français" aria-current="true">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>Confidentialité</h1>
+    <p class="updated">Mis à jour le 8 décembre 2026</p>
+
+    <h2>En bref</h2>
+    <p>Les données de fréquence cardiaque vont de la ceinture à votre navigateur et restent sur ce portable. HR Wall n'a pas de compte et aucun serveur ne reçoit les fréquences cardiaques, les prénoms ou les séances.</p>
+    <h2>Ce qui est stocké sur votre portable</h2>
+    <ul>
+      <li>Les prénoms, âges, poids, sexe et FC max que vous saisissez pour chaque ceinture, enregistrés avec l'identifiant Bluetooth et le nom du modèle de la ceinture, pour qu'ils reviennent au cours suivant.</li>
+      <li>Les réglages de votre minuteur fractionné.</li>
+      <li>Votre clé de licence Pro et votre personnalisation, si vous utilisez Pro.</li>
+      <li>Les bilans de séance, si vous utilisez l'historique Pro.</li>
+    </ul>
+    <p>Tout est conservé dans le stockage local du navigateur pour ce site. Effacer les données du site dans Chrome ou Edge supprime tout. Les exports CSV et image sont des fichiers que vous téléchargez et que vous gérez vous-même.</p>
+    <h2>Bluetooth</h2>
+    <p>Chrome affiche sa propre liste de sélection avant que le site puisse communiquer avec une ceinture. HR Wall demande uniquement le service de fréquence cardiaque et, quand il est disponible, le niveau de batterie. Il ne peut pas voir les autres appareils Bluetooth.</p>
+    <h2>Statistiques de visite</h2>
+    <p>Si les statistiques sont activées, le site utilise Plausible, qui n'utilise pas de cookies et ne collecte pas de données personnelles. Il compte les pages vues et quelques événements comme "demo started" ou "session ended", avec le nombre d'athlètes et de minutes. Jamais de prénoms ni de fréquences cardiaques.</p>
+    <h2>Hébergement</h2>
+    <p>Le site est hébergé chez Vercel. Comme tout hébergeur, Vercel conserve brièvement des journaux de requêtes qui contiennent les adresses IP et le type de navigateur. Ces journaux ne contiennent jamais de fréquence cardiaque ni de prénom, car la page ne les envoie jamais.</p>
+    <h2>Publicité</h2>
+    <p>La page d'accueil comporte un emplacement publicitaire, désactivé aujourd'hui. S'il est activé, Google AdSense peut déposer des cookies sur la page d'accueil pour diffuser et mesurer les annonces, comme le décrit la politique de confidentialité de Google. Aucune publicité n'apparaît sur l'écran lui-même.</p>
+    <h2>Paiements</h2>
+    <p>Pro se paie via PayPal. PayPal gère le paiement et transmet votre adresse e-mail au vendeur pour l'envoi de la clé de licence. Vos données de carte n'arrivent jamais jusqu'à HR Wall.</p>
+    <h2>Données de santé</h2>
+    <p>HR Wall n'est pas un dispositif médical. Si vous entraînez des mineurs, obtenez l'accord des parents ou de l'établissement avant de saisir des prénoms, et envisagez de n'utiliser que des prénoms ou des numéros.</p>
+    <h2>Contact</h2>
+    <p>Des questions : ouvrez une issue sur <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p>HR Wall n'est pas un dispositif médical. Les zones et les calories servent uniquement de repères d'entraînement.</p>
+    <p class="foot-links"><a href="/fr/guides/">Guides</a><a href="/fr/changelog/">Nouveautés</a><a href="/fr/privacy/">Confidentialité</a><a href="https://github.com/zyziyun/hr-wall">Code source sur GitHub</a><a href="/app/?lang=fr">Ouvrir l'écran</a></p>
+  </footer>
+</body>
+</html>

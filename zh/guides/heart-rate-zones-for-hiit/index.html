@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HIIT 和团课的心率区间: HR Wall</title>
+  <meta name="description" content="HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="HIIT 和团课的心率区间" />
+  <meta property="og:description" content="HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HIIT 和团课的心率区间" />
+  <meta name="twitter:description" content="HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HIIT 和团课的心率区间","description":"HR Wall 用的五区间模型，最大心率怎么估算，为什么年龄公式对某个人可能不准，以及间歇训练时怎么看心率墙。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/guides/heart-rate-zones-for-hiit/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/heart-rate-zones-for-hiit/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/guides/heart-rate-zones-for-hiit/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/heart-rate-zones-for-hiit/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/zh/guides/">使用指南</a></p>
+    <h1>HIIT 和团课的心率区间</h1>
+    <p class="updated">更新于 2026年12月8日</p>
+
+<p>心率区间就是按最大心率的百分比划分的心率范围。有了区间，25 岁和 60 岁的学员可以在同样的相对强度下训练，虽然显示的心率数字不同。HR Wall 用的是常见的五区间模型。</p>
+
+<table>
+  <thead><tr><th scope="col">区间</th><th scope="col">最大心率百分比</th><th scope="col">一般的体感</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="zchip z1">Z1</span> 热身</th><td>50 到 59%</td><td>轻松活动，可以正常聊天</td></tr>
+    <tr><th scope="row"><span class="zchip z2">Z2</span> 轻松</th><td>60 到 69%</td><td>平稳，能说完整的句子</td></tr>
+    <tr><th scope="row"><span class="zchip z3">Z3</span> 有氧</th><td>70 到 79%</td><td>有点累，只能说短句</td></tr>
+    <tr><th scope="row"><span class="zchip z4">Z4</span> 阈值</th><td>80 到 89%</td><td>很吃力，一次只能蹦几个字</td></tr>
+    <tr><th scope="row"><span class="zchip z5">Z5</span> 极限</th><td>90% 以上</td><td>全力冲刺，只能撑几秒到一两分钟</td></tr>
+  </tbody>
+</table>
+<p>低于 50% 时横条显示静息。体感这一列只是粗略参考，因人、因体能水平而异，不能当作测试。</p>
+
+<h2>最大心率从哪来</h2>
+<p>如果只填了年龄，HR Wall 用 Tanaka 公式估算最大心率：208 减去 0.7 乘以年龄。Tanaka、Monahan 和 Seals 在 2001 年汇总了大量研究，发表在 Journal of the American College of Cardiology 上，发现它比老的 220 减年龄更贴近实测值。</p>
+<p>任何年龄公式描述的都是平均水平。落到具体某个人身上，可能偏高也可能偏低，而且偏差可以很大。如果学员最近做过力竭测试或比赛，有实测的最大心率，就填到他横条上的最大心率里。实测值永远比公式准。</p>
+<p>估算不准的信号：有人整组间歇都在 Z5，还能边练边聊天；或者明明已经拼尽全力，却始终上不了 Z3。先问问本人，再调整他的最大心率。</p>
+
+<h2>间歇训练时怎么看心率墙</h2>
+<ul>
+  <li><strong>心率比用力慢半拍。</strong>高强度组刚开始时，数字要过一会儿才爬上去。20 秒的间歇，峰值可能出现在这组结束之后。短间歇看峰值，别看你喊开始那一刻的数字。</li>
+  <li><strong>训练组</strong>在大多数 HIIT 课里目标是 Z4 和 Z5。如果所有人都停在 Z3，说明训练时间太短、休息太长，或者强度不够。</li>
+  <li><strong>恢复速度反映体能。</strong>休息时横条从 Z5 回落到 Z3 的速度，通常会随着体能提高而变快。可以连续几周盯同一个会员看。</li>
+  <li><strong>进度条上的标记</strong>显示一个人在当前区间里的具体位置。标记在 Z4 最右边，说明再推一把就进 Z5 了。</li>
+</ul>
+
+<h2>Z3 及以上分钟数</h2>
+<p>每条横条右侧的大数字，统计的是课程计时期间在 3、4、5 区的分钟数。会员一看就懂，也愿意去刷。课后总结按这个数字排名，并列出每个区间的分钟数。</p>
+<p>HR Wall 是训练显示工具，不是医疗器械。区间只是参考，医生不建议的情况下，任何人都不应该硬冲 Z5。</p>
+
+    <aside class="next" aria-label="更多指南">
+      <h2>更多指南</h2>
+      <ul><li><a href="/zh/guides/tv-setup/">把实时心率墙投到场馆电视上</a></li><li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/">在 Chrome 里连不上蓝牙心率带怎么办</a></li><li><a href="/zh/guides/pulses-myzone-alternative/">HR Wall、Pulses、Myzone 和 Polar Club 对比</a></li><li><a href="/zh/guides/how-the-numbers-work/">HR Wall 怎么计算区间、分钟数和卡路里</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=zh">用模拟学员试试心率墙</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

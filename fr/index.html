@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Wall : affichage cardio de groupe gratuit pour la TV de votre salle</title>
+  <meta name="description" content="Affichez en direct la fréquence cardiaque et la zone de chaque client sur la TV de la salle, depuis un onglet Chrome. Compatible avec les ceintures Bluetooth Polar, Wahoo, Coospo et Garmin. Gratuit jusqu'à 4 athlètes, sans installation ni compte." />
+  <link rel="canonical" href="https://hrwall.vercel.app/fr/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="HR Wall : la fréquence cardiaque de tout le groupe sur la TV de la salle" />
+  <meta property="og:description" content="Appairez les ceintures cardio Bluetooth que vos clients ont déjà. Zones, minutes et calories sur de grandes lignes, depuis un onglet Chrome. Gratuit jusqu'à 4 athlètes." />
+  <meta property="og:url" content="https://hrwall.vercel.app/fr/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lignes de fréquence cardiaque colorées par zone sur un écran sombre, signalées comme données de démo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HR Wall : la fréquence cardiaque de tout le groupe sur la TV de la salle" />
+  <meta name="twitter:description" content="Appairez les ceintures cardio Bluetooth que vos clients ont déjà. Zones, minutes et calories sur de grandes lignes, depuis un onglet Chrome. Gratuit jusqu'à 4 athlètes." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HR Wall","url":"https://hrwall.vercel.app/","inLanguage":"fr","applicationCategory":"HealthApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS (Chrome or Edge)","description":"Affichage cardio de groupe en direct qui tourne dans Chrome ou Edge et appaire les ceintures cardio Bluetooth standard.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Gratuit, jusqu'à 4 athlètes"},{"@type":"Offer","price":"39","priceCurrency":"USD","name":"Pro, par an"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Quelles ceintures cardio sont compatibles ?","acceptedAnswer":{"@type":"Answer","text":"Toute ceinture thoracique ou tout brassard qui utilise le profil Bluetooth Heart Rate standard. Cela inclut les Polar H9 et H10, la Wahoo TICKR, les Coospo et la partie Bluetooth de la Garmin HRM-Dual. Les ceintures uniquement ANT+ n'apparaîtront pas."}},{"@type":"Question","name":"Combien d'athlètes un portable peut-il afficher ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend de la puce Bluetooth et du système d'exploitation. Selon les retours publics, entre 4 et 7 environ. Ajoutez les ceintures une par une. Le test du portable dans l'appli compte les connexions actives, pour que vous trouviez la limite avant le cours, pas pendant."}},{"@type":"Question","name":"J'ai plus d'athlètes que ce que gère un portable. Que faire ?","acceptedAnswer":{"@type":"Answer","text":"Utilisez deux portables, chacun avec HR Wall ouvert dans son onglet, et répartissez le groupe entre les deux. Affichez-les sur deux TV ou en image dans l'image. Chaque portable appaire ses propres ceintures. Pour des cours quotidiens de 10 personnes ou plus, un système avec récepteurs ANT+ est l'outil le plus adapté."}},{"@type":"Question","name":"Est-ce que ça marche sur iPad, iPhone ou Safari ?","acceptedAnswer":{"@type":"Answer","text":"Non. Apple bloque Web Bluetooth dans Safari et dans tous les navigateurs iOS. Utilisez Chrome ou Edge sous Windows, Mac, Linux ou sur un Chromebook."}},{"@type":"Question","name":"Les données de mes clients sont-elles envoyées en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Non. La fréquence cardiaque va directement de la ceinture au navigateur et reste sur ce portable. Il n'y a pas de compte. L'historique des séances, si vous utilisez Pro, est stocké dans le navigateur de votre portable."}},{"@type":"Question","name":"Les calories sont-elles précises ?","acceptedAnswer":{"@type":"Answer","text":"Ce sont des estimations à partir de la fréquence cardiaque, avec l'équation de Keytel 2005, qui a besoin de l'âge, du poids et du sexe. Sans ces informations, la ligne affiche un ~ devant le chiffre et le bilan l'indique comme approximatif. Voyez-le comme une source de motivation, pas comme une mesure."}},{"@type":"Question","name":"Comment fonctionne Pro ?","acceptedAnswer":{"@type":"Answer","text":"Payez avec PayPal, recevez une clé de licence par e-mail et collez-la dans l'appli. La clé est vérifiée sur le portable, elle fonctionne donc hors ligne. Pour l'instant, cela repose sur la confiance : merci d'acheter une clé par salle."}},{"@type":"Question","name":"Puis-je essayer sans ceinture ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le mode démo lance un cours simulé avec un bandeau jaune en haut de l'écran, et chaque export indique DEMO."}}]}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="#how">Fonctionnement</a>
+      <a href="#straps">Ceintures</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+      <a href="/fr/guides/">Guides</a>
+      <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
+    </nav>
+    <nav class="langs" aria-label="Langue"><a href="/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français" aria-current="true">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Pour les coachs sportifs et les cours en petit groupe</p>
+        <h1>La fréquence cardiaque de tout le groupe sur la TV de la salle. Depuis un onglet Chrome.</h1>
+        <p class="sub">Appairez les ceintures cardio Bluetooth que vos clients portent déjà. Chacun a sa ligne avec sa fréquence cardiaque en direct, sa zone, son % de FC max, ses minutes par zone et ses calories, assez grand pour être lu depuis le fond de la salle. Après le cours, envoyez-leur une image de bilan.</p>
+        <div class="ctas">
+          <a class="btn primary big" href="/app/?lang=fr">Ouvrir l'écran</a>
+          <a class="btn big" href="/app/?demo&amp;lang=fr">Essayer la démo, sans ceinture</a>
+        </div>
+        <p class="fine">Gratuit jusqu'à 4 athlètes. Sans installation ni compte. Chrome ou Edge sur un portable.</p>
+      </div>
+      <figure class="hero-shot">
+        <picture>
+          <source srcset="/wall-demo.webp" type="image/webp" />
+          <img src="/wall-demo.png" width="1280" height="800" alt="HR Wall affichant quatre athlètes dans différentes zones cardio, avec un bandeau jaune de mode démo" fetchpriority="high" />
+        </picture>
+        <figcaption>Capture d'écran du mode démo. Les athlètes sont simulés.</figcaption>
+      </figure>
+    </section>
+
+    <section class="check-block" aria-labelledby="check-title">
+      <h2 id="check-title">Est-ce que ça marche sur ce portable ?</h2>
+      <p>Ouvrez cette page sur le portable que vous branchez à la TV. Le test se fait ici, rien n'est envoyé nulle part.</p>
+      <div id="landing-check" class="check" aria-live="polite"><noscript>Activez JavaScript pour lancer le test.</noscript></div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Fonctionnement</h2>
+      <ol class="three">
+        <li><strong>Branchez le portable à la TV.</strong> En HDMI ou par cast, avec ce que vous utilisez déjà. Ouvrez HR Wall dans Chrome ou Edge.</li>
+        <li><strong>Appairez chaque ceinture.</strong> Cliquez sur Ajouter une ceinture et choisissez-la dans la liste de Chrome. Donnez-lui un prénom une fois, il revient au cours suivant.</li>
+        <li><strong>Cliquez sur Démarrer.</strong> Les lignes changent de couleur à chaque zone. Quand une ceinture décroche, elle se reconnecte toute seule. Cliquez sur Terminer pour le bilan.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="wall-title">
+      <h2 id="wall-title">Ce que montre l'écran</h2>
+      <div class="features">
+        <div><h3>Lisible depuis le fond de la salle</h3><p>En 1920 par 1080 avec quatre athlètes, la fréquence cardiaque fait 151 px de haut et les prénoms 73 px. Chaque ligne prend la couleur de sa zone, pour que les clients se repèrent en plein burpee.</p></div>
+        <div><h3>Des zones adaptées à chacun</h3><p>FC max calculée d'après l'âge avec la formule de Tanaka, ou valeur issue d'un vrai test. Cinq zones, de l'échauffement au max.</p></div>
+        <div><h3>Minutes par zone et calories</h3><p>Une barre de Z1 à Z5 montre où chacun se situe dans sa zone. Les minutes s'accumulent pendant le cours, et une vue classée trie les lignes par effort.</p></div>
+        <div><h3>Les décrochages gérés pour vous</h3><p>Si une ceinture glisse ou qu'un client va boire, la ligne l'indique et se reconnecte sans que vous touchiez au portable.</p></div>
+        <div><h3>Minuteur fractionné</h3><p>Compte à rebours effort et récup en haut de l'écran, avec un bip en option.</p></div>
+        <div><h3>Un bilan à envoyer</h3><p>Un CSV pour vos dossiers et une image à envoyer au groupe. Pic, moyenne, minutes par zone, calories.</p></div>
+      </div>
+    </section>
+
+    <section id="straps" aria-labelledby="straps-title">
+      <h2 id="straps-title">Ceintures compatibles</h2>
+      <p>Toute ceinture qui utilise le protocole Bluetooth standard de fréquence cardiaque. Ces modèles sont courants et connus pour utiliser ce profil standard :</p>
+      <ul class="straps">
+        <li><strong>Polar H10</strong><span>Signal très stable, accepte deux connexions en même temps</span></li>
+        <li><strong>Polar H9</strong><span>Petite sœur moins chère de la H10</span></li>
+        <li><strong>Wahoo TICKR</strong><span>Très répandue dans les studios de vélo</span></li>
+        <li><strong>Coospo H6 / H808S</strong><span>Choix petit budget, Bluetooth standard</span></li>
+        <li><strong>Garmin HRM-Dual</strong><span>Le Bluetooth fonctionne, l'ANT+ n'est pas utilisé ici</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="limits-title" class="limits">
+      <h2 id="limits-title">Les limites, en toute franchise</h2>
+      <ul>
+        <li><strong>Pas d'iPad, d'iPhone ni de Safari.</strong> Apple n'autorise pas les sites web à utiliser le Bluetooth. Chrome sur iOS repose sur Safari, donc il ne fonctionne pas non plus.</li>
+        <li><strong>Environ 4 à 7 ceintures par portable.</strong> La limite vient de la puce Bluetooth du portable, pas de HR Wall. Testez le vôtre avec quelques ceintures avant de le proposer en cours.</li>
+        <li><strong>Une seule appli par ceinture à la fois.</strong> Si le téléphone d'un client est déjà connecté à sa ceinture via Strava ou Zwift, fermez d'abord cette appli. La Polar H10 accepte deux connexions.</li>
+        <li><strong>Chrome redemande après un rechargement.</strong> Vous choisissez à nouveau chaque ceinture dans la liste de Chrome. Les prénoms, âges et FC max reviennent automatiquement.</li>
+      </ul>
+      <p>Si vous donnez tous les jours des cours de 10 personnes ou plus, un système dédié avec des récepteurs ANT+ vous conviendra mieux. HR Wall s'adresse au coach qui a quelques clients et une TV.</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Tarifs</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Gratuit</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>Jusqu'à 4 athlètes</li>
+            <li>Zones en direct, chrono, compte à rebours fractionné</li>
+            <li>CSV et image de bilan</li>
+            <li>Mode démo</li>
+          </ul>
+          <a class="btn" href="/app/?lang=fr">Ouvrir l'écran</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="price">39 $ <span>par an</span></p>
+          <ul>
+            <li>Images de bilan après le cours avec votre logo et votre nom, prêtes à envoyer aux clients</li>
+            <li>Le nom et la couleur de votre salle sur l'écran</li>
+            <li>Historique des séances sur votre portable</li>
+            <li>Pas de limite d'athlètes au-delà de ce que gère votre portable</li>
+          </ul>
+          <a class="btn primary" href="/app/?lang=fr#pro" id="pro-cta">Passer à Pro</a>
+        </div>
+        <figure class="plan-sample">
+          <img src="/summary-sample.png" width="540" height="634" loading="lazy" alt="Exemple d'image de bilan Pro avec un logo de salle, quatre athlètes et leurs minutes par zone, signalée comme données de démo" />
+          <figcaption>Une image de bilan Pro, créée à partir de données de démo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Guides</h2>
+      <ul class="guide-cards">
+        <li><a href="/fr/guides/tv-setup/"><strong>Afficher la fréquence cardiaque en direct sur la TV de la salle</strong><span>Où placer le portable, HDMI ou cast, réglages d'image de la TV, garder l'écran allumé, et la taille des chiffres vus du fond de la salle.</span></a></li>
+        <li><a href="/fr/guides/heart-rate-zones-for-hiit/"><strong>Zones cardio pour le HIIT et les cours collectifs</strong><span>Le modèle à cinq zones utilisé par HR Wall, l'estimation de la FC max, pourquoi la formule selon l'âge peut se tromper pour une personne, et comment lire l'écran pendant le fractionné.</span></a></li>
+        <li><a href="/fr/guides/pair-bluetooth-heart-rate-strap/"><strong>Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome</strong><span>Une ceinture absente de la liste, qui se connecte puis décroche, ou qui disparaît après un rechargement. Solutions par symptôme pour les ceintures Polar, Wahoo, Garmin et Coospo dans Chrome ou Edge.</span></a></li>
+        <li><a href="/fr/guides/pulses-myzone-alternative/"><strong>HR Wall, Pulses, Myzone et Polar Club comparés</strong><span>Une comparaison franche des affichages cardio de groupe pour les petites salles et les coachs : ce que chacun demande, ce qu'il coûte, et quand HR Wall n'est pas le bon choix.</span></a></li>
+        <li><a href="/fr/guides/how-the-numbers-work/"><strong>Comment HR Wall calcule les zones, les minutes et les calories</strong><span>Les formules exactes derrière le % de FC max, les zones, les minutes par zone et les calories, avec leurs sources et leurs limites.</span></a></li>
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Quelles ceintures cardio sont compatibles ?</summary><p>Toute ceinture thoracique ou tout brassard qui utilise le profil Bluetooth Heart Rate standard. Cela inclut les Polar H9 et H10, la Wahoo TICKR, les Coospo et la partie Bluetooth de la Garmin HRM-Dual. Les ceintures uniquement ANT+ n'apparaîtront pas.</p></details>
+      <details><summary>Combien d'athlètes un portable peut-il afficher ?</summary><p>Cela dépend de la puce Bluetooth et du système d'exploitation. Selon les retours publics, entre 4 et 7 environ. Ajoutez les ceintures une par une. Le test du portable dans l'appli compte les connexions actives, pour que vous trouviez la limite avant le cours, pas pendant.</p></details>
+      <details><summary>J'ai plus d'athlètes que ce que gère un portable. Que faire ?</summary><p>Utilisez deux portables, chacun avec HR Wall ouvert dans son onglet, et répartissez le groupe entre les deux. Affichez-les sur deux TV ou en image dans l'image. Chaque portable appaire ses propres ceintures. Pour des cours quotidiens de 10 personnes ou plus, un système avec récepteurs ANT+ est l'outil le plus adapté.</p></details>
+      <details><summary>Est-ce que ça marche sur iPad, iPhone ou Safari ?</summary><p>Non. Apple bloque Web Bluetooth dans Safari et dans tous les navigateurs iOS. Utilisez Chrome ou Edge sous Windows, Mac, Linux ou sur un Chromebook.</p></details>
+      <details><summary>Les données de mes clients sont-elles envoyées en ligne ?</summary><p>Non. La fréquence cardiaque va directement de la ceinture au navigateur et reste sur ce portable. Il n'y a pas de compte. L'historique des séances, si vous utilisez Pro, est stocké dans le navigateur de votre portable.</p></details>
+      <details><summary>Les calories sont-elles précises ?</summary><p>Ce sont des estimations à partir de la fréquence cardiaque, avec l'équation de Keytel 2005, qui a besoin de l'âge, du poids et du sexe. Sans ces informations, la ligne affiche un ~ devant le chiffre et le bilan l'indique comme approximatif. Voyez-le comme une source de motivation, pas comme une mesure.</p></details>
+      <details><summary>Comment fonctionne Pro ?</summary><p>Payez avec PayPal, recevez une clé de licence par e-mail et collez-la dans l'appli. La clé est vérifiée sur le portable, elle fonctionne donc hors ligne. Pour l'instant, cela repose sur la confiance : merci d'acheter une clé par salle.</p></details>
+      <details><summary>Puis-je essayer sans ceinture ?</summary><p>Oui. Le mode démo lance un cours simulé avec un bandeau jaune en haut de l'écran, et chaque export indique DEMO.</p></details>
+    </section>
+
+    <aside id="ad-slot" class="ad-slot" hidden aria-label="Publicité"></aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall n'est pas un dispositif médical. Les zones et les calories servent uniquement de repères d'entraînement.</p>
+    <p class="foot-links"><a href="/fr/guides/">Guides</a><a href="/fr/changelog/">Nouveautés</a><a href="/fr/privacy/">Confidentialité</a><a href="https://github.com/zyziyun/hr-wall">Code source sur GitHub</a><a href="/app/?lang=fr">Ouvrir l'écran</a></p>
+  </footer>
+  <script type="module" src="/src/landing.ts"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comment HR Wall calcule les zones, les minutes et les calories: HR Wall</title>
+  <meta name="description" content="Les formules exactes derrière le % de FC max, les zones, les minutes par zone et les calories, avec leurs sources et leurs limites." />
+  <link rel="canonical" href="https://hrwall.vercel.app/fr/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Comment HR Wall calcule les zones, les minutes et les calories" />
+  <meta property="og:description" content="Les formules exactes derrière le % de FC max, les zones, les minutes par zone et les calories, avec leurs sources et leurs limites." />
+  <meta property="og:url" content="https://hrwall.vercel.app/fr/guides/how-the-numbers-work/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Comment HR Wall calcule les zones, les minutes et les calories" />
+  <meta name="twitter:description" content="Les formules exactes derrière le % de FC max, les zones, les minutes par zone et les calories, avec leurs sources et leurs limites." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comment HR Wall calcule les zones, les minutes et les calories","description":"Les formules exactes derrière le % de FC max, les zones, les minutes par zone et les calories, avec leurs sources et leurs limites.","inLanguage":"fr","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/fr/guides/how-the-numbers-work/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/fr/guides/">Guides</a>
+      <a href="/fr/changelog/">Nouveautés</a>
+      <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
+    </nav>
+    <nav class="langs" aria-label="Langue"><a href="/guides/how-the-numbers-work/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/how-the-numbers-work/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/guides/how-the-numbers-work/" hreflang="fr" lang="fr" data-lang="fr" title="Français" aria-current="true">FR</a><a href="/es/guides/how-the-numbers-work/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/fr/guides/">Guides</a></p>
+    <h1>Comment HR Wall calcule les zones, les minutes et les calories</h1>
+    <p class="updated">Mis à jour le 8 décembre 2026</p>
+
+<p>Chaque chiffre affiché vient de la fréquence cardiaque, du profil de l'athlète et du chrono du cours. Rien n'est envoyé à un serveur. Cette page détaille les règles exactes, pour qu'un coach puisse expliquer les chiffres à un client.</p>
+
+<h2>Fréquence cardiaque</h2>
+<p>La ceinture envoie une mesure Bluetooth Heart Rate Measurement, caractéristique 0x2A37, environ une fois par seconde. HR Wall en lit la fréquence cardiaque sur 8 ou 16 bits, les bits de contact avec la peau, le champ d'énergie et les intervalles RR. Les mesures inférieures à 25 ou supérieures à 250 bpm sont écartées comme du bruit. Si aucune mesure n'arrive pendant 5 secondes, la ligne affiche Pas de signal au lieu d'un chiffre figé.</p>
+
+<h2>FC max</h2>
+<p>Une FC max testée et saisie sur la ligne est prioritaire. Sinon, HR Wall utilise Tanaka et al. 2001 : <code>max = 208 - 0.7 x age</code>, arrondi. Sans âge, il prend 190 bpm par défaut, et il vaut mieux renseigner un âge.</p>
+
+<h2>% de FC max et zone</h2>
+<p><code>% of max = floor(heart rate / max x 100)</code>. L'arrondi se fait vers le bas pour que le pourcentage ne contredise jamais la zone : 89,6 % s'affiche 89 et reste en zone 4. Les zones commencent à 50, 60, 70, 80 et 90 %.</p>
+
+<h2>Minutes par zone</h2>
+<p>Le temps n'est compté que lorsque le chrono du cours tourne. Le temps entre deux mesures est attribué à la zone de la première. Un écart de plus de 5 secondes n'est pas compté du tout : une ceinture qui décroche pendant une minute ne fait gagner une minute à personne. Mettre le chrono en pause ou la reconnexion d'une ceinture démarre une nouvelle série de mesures. <strong>Minutes en Z3 et plus</strong> correspond à la somme des zones 3, 4 et 5.</p>
+
+<h2>Calories</h2>
+<p>Les calories utilisent les équations basées sur la fréquence cardiaque de Keytel et al., 2005, publiées dans le Journal of Sports Sciences. Par minute :</p>
+<ul>
+  <li>Hommes : <code>(-55.0969 + 0.6309 x HR + 0.1988 x weight kg + 0.2017 x age) / 4.184</code></li>
+  <li>Femmes : <code>(-20.4022 + 0.4472 x HR - 0.1263 x weight kg + 0.074 x age) / 4.184</code></li>
+</ul>
+<p>Si le sexe n'est pas renseigné, HR Wall fait la moyenne des deux. S'il manque l'âge ou le poids, il prend 35 ans et 70 kg par défaut, et la ligne affiche un ~ devant le chiffre pour signaler qu'il est approximatif. En dessous de la zone 1, il compte 0, car l'équation a été établie sur de l'exercice et surestime au repos.</p>
+<p>Les estimations de calories basées sur la fréquence cardiaque peuvent être assez éloignées de la réalité pour une personne donnée. Servez-vous-en pour comparer deux cours d'un même client, pas comme d'une mesure.</p>
+
+<h2>Moyenne et pic</h2>
+<p>La fréquence cardiaque moyenne du bilan est une moyenne pondérée par le temps sur les secondes comptées. Le pic est la mesure acceptée la plus élevée pendant que le chrono tournait.</p>
+
+<h2>Mode démo</h2>
+<p>Les athlètes de la démo sont simulés. La démo génère de vrais paquets 0x2A37 et les fait passer par le même analyseur qu'une vraie ceinture, ce qui teste le même code. Tout ce qui sort du mode démo est marqué DEMO, CSV et image compris.</p>
+<p>Le code est ouvert sur <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. Les calculs se trouvent dans <code>src/hr/zones.ts</code> et <code>src/hr/session.ts</code>, avec des tests unitaires pour chaque règle.</p>
+
+    <aside class="next" aria-label="D'autres guides">
+      <h2>D'autres guides</h2>
+      <ul><li><a href="/fr/guides/tv-setup/">Afficher la fréquence cardiaque en direct sur la TV de la salle</a></li><li><a href="/fr/guides/heart-rate-zones-for-hiit/">Zones cardio pour le HIIT et les cours collectifs</a></li><li><a href="/fr/guides/pair-bluetooth-heart-rate-strap/">Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome</a></li><li><a href="/fr/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone et Polar Club comparés</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=fr">Essayer l'écran avec des athlètes simulés</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall n'est pas un dispositif médical. Les zones et les calories servent uniquement de repères d'entraînement.</p>
+    <p class="foot-links"><a href="/fr/guides/">Guides</a><a href="/fr/changelog/">Nouveautés</a><a href="/fr/privacy/">Confidentialité</a><a href="https://github.com/zyziyun/hr-wall">Code source sur GitHub</a><a href="/app/?lang=fr">Ouvrir l'écran</a></p>
+  </footer>
+</body>
+</html>

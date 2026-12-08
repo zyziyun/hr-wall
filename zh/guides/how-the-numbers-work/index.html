@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Wall 怎么计算区间、分钟数和卡路里: HR Wall</title>
+  <meta name="description" content="最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/how-the-numbers-work/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="HR Wall 怎么计算区间、分钟数和卡路里" />
+  <meta property="og:description" content="最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/guides/how-the-numbers-work/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HR Wall 怎么计算区间、分钟数和卡路里" />
+  <meta name="twitter:description" content="最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HR Wall 怎么计算区间、分钟数和卡路里","description":"最大心率百分比、心率区间、各区间分钟数和卡路里背后的具体公式，附出处和各自的局限。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/how-the-numbers-work/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/guides/how-the-numbers-work/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/how-the-numbers-work/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/guides/how-the-numbers-work/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/how-the-numbers-work/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/zh/guides/">使用指南</a></p>
+    <h1>HR Wall 怎么计算区间、分钟数和卡路里</h1>
+    <p class="updated">更新于 2026年12月8日</p>
+
+<p>心率墙上的每个数字都来自心率、学员资料和课程计时。不会发送到任何服务器。这一页列出具体规则，方便教练给会员解释这些数字。</p>
+
+<h2>心率</h2>
+<p>心率带大约每秒发送一次蓝牙心率测量数据，也就是特征值 0x2A37。HR Wall 从中读取 8 位或 16 位心率、皮肤接触标志位、能量字段和 RR 间期。低于 25 或高于 250 bpm 的读数视为噪声丢弃。如果 5 秒没有收到读数，横条显示无信号，而不是停在一个旧数字上。</p>
+
+<h2>最大心率</h2>
+<p>横条上填了实测最大心率，就用实测值。否则 HR Wall 用 Tanaka et al. 2001：<code>max = 208 - 0.7 x age</code>，四舍五入。没有年龄时默认 190 bpm，这种情况请补上年龄。</p>
+
+<h2>最大心率百分比和区间</h2>
+<p><code>% of max = floor(heart rate / max x 100)</code>。向下取整，是为了让百分比和区间永远对得上：89.6% 显示为 89，仍然在 4 区。各区间分别从 50、60、70、80 和 90% 开始。</p>
+
+<h2>各区间分钟数</h2>
+<p>只有课程计时在走的时候才计时。两次读数之间的时间，算到前一次读数所在的区间。间隔超过 5 秒的不计入，所以心率带掉线一分钟，谁也不会白得一分钟。暂停计时或心率带重连后，重新开始计算。<strong>Z3 及以上分钟数</strong>就是 3、4、5 区的分钟数相加。</p>
+
+<h2>卡路里</h2>
+<p>卡路里用的是 Keytel et al., 2005 发表在 Journal of Sports Sciences 上的心率公式。每分钟消耗：</p>
+<ul>
+  <li>男性：<code>(-55.0969 + 0.6309 x HR + 0.1988 x weight kg + 0.2017 x age) / 4.184</code></li>
+  <li>女性：<code>(-20.4022 + 0.4472 x HR - 0.1263 x weight kg + 0.074 x age) / 4.184</code></li>
+</ul>
+<p>没设性别时，HR Wall 取两个公式的平均值。缺年龄或体重时，按 35 岁、70 kg 计算，横条上的数字前面会加一个 ~，表示是粗略估算。低于 1 区时计为 0，因为这个公式是用运动数据拟合的，用在静息状态会高估。</p>
+<p>用心率估算卡路里，落到具体某个人身上可能偏差很大。适合拿同一个会员的这节课和下节课做对比，不要当作测量值。</p>
+
+<h2>平均心率和最高心率</h2>
+<p>总结里的平均心率，是对计入的秒数按时间加权的平均值。最高心率是计时期间收到的最高有效读数。</p>
+
+<h2>演示模式</h2>
+<p>演示学员是模拟的。演示模式会生成真实格式的 0x2A37 数据包，送进和真实心率带相同的解析器，所以走的是同一条代码路径。演示模式产生的所有内容都标有 DEMO，CSV 和图片也一样。</p>
+<p>代码开源在 <a href="https://github.com/zyziyun/hr-wall">GitHub</a> 上。计算逻辑在 <code>src/hr/zones.ts</code> 和 <code>src/hr/session.ts</code> 里，每条规则都有单元测试。</p>
+
+    <aside class="next" aria-label="更多指南">
+      <h2>更多指南</h2>
+      <ul><li><a href="/zh/guides/tv-setup/">把实时心率墙投到场馆电视上</a></li><li><a href="/zh/guides/heart-rate-zones-for-hiit/">HIIT 和团课的心率区间</a></li><li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/">在 Chrome 里连不上蓝牙心率带怎么办</a></li><li><a href="/zh/guides/pulses-myzone-alternative/">HR Wall、Pulses、Myzone 和 Polar Club 对比</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=zh">用模拟学员试试心率墙</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

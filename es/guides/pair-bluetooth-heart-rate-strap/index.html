@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es" data-locale="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome: HR Wall</title>
+  <meta name="description" content="Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge." />
+  <link rel="canonical" href="https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome" />
+  <meta property="og:description" content="Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge." />
+  <meta property="og:url" content="https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome" />
+  <meta name="twitter:description" content="Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome","description":"Una banda que no aparece en la lista, que conecta y se desconecta, o que desaparece al recargar. Soluciones por síntoma para bandas Polar, Wahoo, Garmin y Coospo en Chrome o Edge.","inLanguage":"es","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top">
+    <a class="logo" href="/es/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/changelog/">Novedades</a>
+      <a class="btn small primary" href="/app/?lang=es">Abrir el muro</a>
+    </nav>
+    <nav class="langs" aria-label="Idioma"><a href="/guides/pair-bluetooth-heart-rate-strap/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/pair-bluetooth-heart-rate-strap/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/guides/pair-bluetooth-heart-rate-strap/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/pair-bluetooth-heart-rate-strap/" hreflang="es" lang="es" data-lang="es" title="Español" aria-current="true">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/es/guides/">Guías</a></p>
+    <h1>Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome</h1>
+    <p class="updated">Actualizado el 8 de diciembre de 2026</p>
+
+<p>HR Wall usa Web Bluetooth, que funciona en Chrome y Edge en Windows, macOS, Linux y ChromeOS. No funciona en Safari ni en ningún navegador de iPhone o iPad. La mayoría de los problemas de emparejamiento son uno de estos cinco.</p>
+
+<h2>La banda no aparece en la lista de Chrome</h2>
+<ol>
+  <li><strong>Despierta la banda.</strong> La mayoría de las bandas pectorales solo se encienden cuando los electrodos tocan piel húmeda. Humedece los electrodos, ponte la banda y espera diez segundos.</li>
+  <li><strong>Libérala de otras apps.</strong> Muchas bandas solo aceptan una conexión Bluetooth a la vez. Si el teléfono del atleta tiene abierta Strava, Zwift, Peloton o la app de la marca, puede que la banda esté ocupada. Cierra la app o desactiva el Bluetooth del teléfono. La Polar H10 admite dos conexiones, así que normalmente aparece de todos modos.</li>
+  <li><strong>Comprueba que use Bluetooth.</strong> Las bandas que solo usan ANT+ nunca aparecen en un navegador. Las Garmin HRM-Dual y HRM-Pro usan los dos; HR Wall usa la parte Bluetooth.</li>
+  <li><strong>Revisa el portátil.</strong> Bluetooth tiene que estar activado y Chrome necesita permiso para usarlo. En macOS, mira en Configuración del Sistema, en Privacidad y seguridad, Bluetooth. Haz la comprobación del portátil en la página de inicio para ver qué indica el navegador.</li>
+</ol>
+
+<h2>Conecta y luego se desconecta una y otra vez</h2>
+<ul>
+  <li><strong>Distancia y cuerpos.</strong> Acerca el portátil a donde se entrena, a la altura del pecho. Consulta <a href="/es/guides/tv-setup/">la guía de configuración de la TV</a>.</li>
+  <li><strong>Contacto seco.</strong> Si el carril dice Revisa el contacto de la banda, la banda está puesta pero no puede leer el latido. Humedece los electrodos y ajusta la cinta.</li>
+  <li><strong>El portátil está en su límite.</strong> Cada chip Bluetooth admite un número limitado de conexiones. Los casos publicados lo sitúan entre unas 4 y 7, y en Windows las bandas de más pueden dejar de actualizarse sin mostrar ningún error. Si la que falla es la última banda que añadiste, probablemente has encontrado el techo de tu portátil. HR Wall te avisa cuando una banda nueva no consigue conectar y ya hay 4 o más en el muro.</li>
+</ul>
+<p>Cuando una banda se desconecta, HR Wall sigue reintentando solo, con esperas cada vez más largas, y nunca se rinde. Tras un minuto más o menos sin datos, el carril dice Perdida y puedes hacer clic para reintentar al momento o quitarla.</p>
+
+<h2>Todo desaparece al recargar</h2>
+<p>Chrome olvida qué bandas puede usar una página al recargarla, salvo que esté activado el permiso experimental para recordar dispositivos. Haz clic en Añadir banda y vuelve a elegir cada una. Los nombres, las edades, los pesos y las FC máximas se recuperan solos, porque HR Wall los guarda en el portátil para cada banda.</p>
+
+<h2>El nombre de la lista no es el del atleta</h2>
+<p>Chrome muestra el nombre propio de la banda, por ejemplo Polar H10 6A7B8C9D. Los últimos dígitos vienen impresos en el sensor. Escribe el nombre del atleta en la funda de la banda, o ponle nombre al carril una vez y HR Wall lo recordará para esa banda.</p>
+
+<h2>Notas por marca</h2>
+<table>
+  <thead><tr><th scope="col">Banda</th><th scope="col">Qué debes saber</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Polar H9, H10</th><td>Frecuencia cardiaca Bluetooth estándar. La H10 admite dos conexiones, así que una app del teléfono y HR Wall pueden leerla a la vez.</td></tr>
+    <tr><th scope="row">Wahoo TICKR</th><td>Frecuencia cardiaca Bluetooth estándar. Las luces del sensor indican que está despierta.</td></tr>
+    <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Elige la entrada Bluetooth. ANT+ no es visible para un navegador.</td></tr>
+    <tr><th scope="row">Coospo y otras bandas económicas</th><td>Normalmente usan frecuencia cardiaca Bluetooth estándar. Si funciona con Zwift por Bluetooth, es muy probable que funcione aquí.</td></tr>
+  </tbody>
+</table>
+<p>Estas notas se basan en que cada banda usa el perfil estándar Bluetooth Heart Rate. Todavía no se han probado todas en HR Wall; la página de inicio indica cuáles sí.</p>
+
+    <aside class="next" aria-label="Más guías">
+      <h2>Más guías</h2>
+      <ul><li><a href="/es/guides/tv-setup/">Un muro de frecuencia cardiaca en directo en la TV del gimnasio</a></li><li><a href="/es/guides/heart-rate-zones-for-hiit/">Zonas de frecuencia cardiaca para HIIT y clases en grupo</a></li><li><a href="/es/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone y Polar Club comparados</a></li><li><a href="/es/guides/how-the-numbers-work/">Cómo calcula HR Wall las zonas, los minutos y las calorías</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=es">Prueba el muro con atletas simulados</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall no es un dispositivo médico. Las zonas y las calorías son solo una guía de entrenamiento.</p>
+    <p class="foot-links"><a href="/es/guides/">Guías</a><a href="/es/changelog/">Novedades</a><a href="/es/privacy/">Privacidad</a><a href="https://github.com/zyziyun/hr-wall">Código en GitHub</a><a href="/app/?lang=es">Abrir el muro</a></p>
+  </footer>
+</body>
+</html>

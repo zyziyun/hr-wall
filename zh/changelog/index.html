@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>更新日志: HR Wall</title>
+  <meta name="description" content="HR Wall 每次更新了什么。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/changelog/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/changelog/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/changelog/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/changelog/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="更新日志" />
+  <meta property="og:description" content="HR Wall 每次更新了什么。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/changelog/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="更新日志" />
+  <meta name="twitter:description" content="HR Wall 每次更新了什么。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/changelog/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/changelog/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/changelog/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/changelog/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>更新日志</h1>
+    <p class="lede">所有版本，最新的在前。</p>
+    <section class="release">
+      <h2>支持四种语言，换了一套新配色</h2>
+      <p class="updated"><time datetime="2026-12-08">2026年12月8日</time></p>
+      <ul><li>网站和心率墙现在支持英文、中文、法文和西班牙文。在任意页面顶部选择语言，选择会被记住。</li><li>配色改用 Radix Colors 色阶，对比度由测试检查，所有文字和按钮都符合 WCAG。</li><li>心率解析、区间计算和所有文案都移到了一个不含浏览器代码的核心模块里，为以后的 iPhone 和 iPad app 做准备。</li></ul>
+    </section>
+    <section class="release">
+      <h2>为电视重新设计的心率墙</h2>
+      <p class="updated"><time datetime="2026-12-08">2026年12月8日</time></p>
+      <ul><li>新的横条布局：每位学员一行，显示首字母、心率、区间、带标记的 Z1 到 Z5 进度条，以及各区间分钟数。</li><li>文字随屏幕缩放。1920 x 1080 屏幕、4 位学员时，心率数字高 151 px，名字高 73 px。</li><li>菜单里的排序视图按 Z3 及以上分钟数给横条排序。</li><li>课程总结改为每位学员一张卡片，显示区间分钟数、平均心率、最高心率和卡路里，按强度排序。</li><li>手机上改为堆叠卡片，每个数字都看得到。</li><li>五篇指南：电视设置、HIIT 心率区间、连接问题排查、实话实说的对比，以及数字是怎么算的。</li></ul>
+    </section>
+    <section class="release">
+      <h2>首次发布</h2>
+      <p class="updated"><time datetime="2026-12-08">2026年12月8日</time></p>
+      <ul><li>在 Chrome 或 Edge 里连接标准蓝牙心率带，并显示到电视上。</li><li>按年龄或实测最大心率划分区间，统计区间分钟数，估算卡路里。</li><li>心率带掉线后自动重连。</li><li>课后生成 CSV 和总结图。演示模式在所有地方都有标注。</li><li>4 位学员以内免费。Pro 增加场馆品牌、历史课程，并且不限人数。</li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

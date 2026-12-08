@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" data-locale="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novedades: HR Wall</title>
+  <meta name="description" content="Qué ha cambiado en HR Wall y cuándo." />
+  <link rel="canonical" href="https://hrwall.vercel.app/es/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/changelog/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/changelog/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/changelog/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/changelog/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Novedades" />
+  <meta property="og:description" content="Qué ha cambiado en HR Wall y cuándo." />
+  <meta property="og:url" content="https://hrwall.vercel.app/es/changelog/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Novedades" />
+  <meta name="twitter:description" content="Qué ha cambiado en HR Wall y cuándo." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top">
+    <a class="logo" href="/es/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/changelog/">Novedades</a>
+      <a class="btn small primary" href="/app/?lang=es">Abrir el muro</a>
+    </nav>
+    <nav class="langs" aria-label="Idioma"><a href="/changelog/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/changelog/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/changelog/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/changelog/" hreflang="es" lang="es" data-lang="es" title="Español" aria-current="true">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>Novedades</h1>
+    <p class="lede">Todas las versiones, de la más reciente a la más antigua.</p>
+    <section class="release">
+      <h2>Cuatro idiomas y un nuevo sistema de colores</h2>
+      <p class="updated"><time datetime="2026-12-08">8 de diciembre de 2026</time></p>
+      <ul><li>El sitio y el muro ya están disponibles en inglés, chino, francés y español. Elige un idioma en la parte superior de cualquier página y se recordará tu elección.</li><li>Los colores salen de las escalas de Radix Colors, con el contraste verificado con pruebas automáticas para que todo el texto y los botones cumplan WCAG.</li><li>La lectura de la frecuencia cardiaca, el cálculo de zonas y todos los textos están ahora en un módulo central sin código de navegador, listo para una futura app de iPhone y iPad.</li></ul>
+    </section>
+    <section class="release">
+      <h2>Un muro pensado para la TV</h2>
+      <p class="updated"><time datetime="2026-12-08">8 de diciembre de 2026</time></p>
+      <ul><li>Nuevo diseño de carriles: una fila por atleta con inicial, frecuencia cardiaca, zona, una barra de Z1 a Z5 con marcador y los minutos en cada zona.</li><li>El texto se adapta a la pantalla. A 1920 por 1080 con 4 atletas, la frecuencia cardiaca mide 151 px y los nombres 73 px.</li><li>La vista de clasificación del menú ordena los carriles por minutos en Z3 o más.</li><li>El resumen ahora es una tarjeta por atleta con minutos por zona, media, pico y calorías, ordenadas por esfuerzo.</li><li>En teléfonos se ven tarjetas apiladas con todos los números visibles.</li><li>Cinco guías: configuración de la TV, zonas para HIIT, soluciones de emparejamiento, una comparación honesta y cómo funcionan los números.</li></ul>
+    </section>
+    <section class="release">
+      <h2>Primera versión</h2>
+      <p class="updated"><time datetime="2026-12-08">8 de diciembre de 2026</time></p>
+      <ul><li>Empareja bandas de frecuencia cardiaca Bluetooth estándar en Chrome o Edge y muéstralas en la TV.</li><li>Zonas según la edad o una máxima de prueba, minutos por zona y estimación de calorías.</li><li>Las bandas que se desconectan se reconectan solas.</li><li>CSV e imagen de resumen al final de la clase. Modo demo, marcado en todas partes.</li><li>Gratis para 4 atletas. Pro añade marca personalizada, historial y sin límite.</li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>HR Wall no es un dispositivo médico. Las zonas y las calorías son solo una guía de entrenamiento.</p>
+    <p class="foot-links"><a href="/es/guides/">Guías</a><a href="/es/changelog/">Novedades</a><a href="/es/privacy/">Privacidad</a><a href="https://github.com/zyziyun/hr-wall">Código en GitHub</a><a href="/app/?lang=es">Abrir el muro</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-locale="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacidad: HR Wall</title>
+  <meta name="description" content="HR Wall guarda los datos de frecuencia cardiaca en tu portátil. Sin cuentas y sin subidas. Qué se guarda, dónde y cómo borrarlo." />
+  <link rel="canonical" href="https://hrwall.vercel.app/es/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/privacy/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/privacy/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/privacy/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/privacy/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Privacidad" />
+  <meta property="og:description" content="HR Wall guarda los datos de frecuencia cardiaca en tu portátil. Sin cuentas y sin subidas. Qué se guarda, dónde y cómo borrarlo." />
+  <meta property="og:url" content="https://hrwall.vercel.app/es/privacy/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacidad" />
+  <meta name="twitter:description" content="HR Wall guarda los datos de frecuencia cardiaca en tu portátil. Sin cuentas y sin subidas. Qué se guarda, dónde y cómo borrarlo." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top">
+    <a class="logo" href="/es/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/changelog/">Novedades</a>
+      <a class="btn small primary" href="/app/?lang=es">Abrir el muro</a>
+    </nav>
+    <nav class="langs" aria-label="Idioma"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/privacy/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español" aria-current="true">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>Privacidad</h1>
+    <p class="updated">Actualizado el 8 de diciembre de 2026</p>
+
+    <h2>En pocas palabras</h2>
+    <p>Los datos de frecuencia cardiaca van de la banda a tu navegador y se quedan en ese portátil. HR Wall no tiene cuentas ni ningún servidor que reciba frecuencias cardiacas, nombres o sesiones.</p>
+    <h2>Qué se guarda en tu portátil</h2>
+    <ul>
+      <li>Los nombres, edades, pesos, sexo y FC máxima que escribes para cada banda, guardados junto con el identificador Bluetooth y el modelo de la banda, para que se recuperen en la siguiente clase.</li>
+      <li>La configuración de tu temporizador de intervalos.</li>
+      <li>Tu clave de licencia Pro y tu marca, si usas Pro.</li>
+      <li>Los resúmenes de sesión, si usas el historial de Pro.</li>
+    </ul>
+    <p>Todo se guarda en el almacenamiento local del navegador para este sitio. Si borras los datos del sitio en Chrome o Edge, se elimina. Las exportaciones CSV e imagen son archivos que descargas y controlas tú.</p>
+    <h2>Bluetooth</h2>
+    <p>Chrome muestra su propio selector antes de que el sitio pueda comunicarse con cualquier banda. HR Wall solo pide el servicio de frecuencia cardiaca y, cuando está disponible, el nivel de batería. No puede ver otros dispositivos Bluetooth.</p>
+    <h2>Analítica</h2>
+    <p>Si la analítica está activada, el sitio usa Plausible, que no usa cookies ni recoge datos personales. Cuenta visitas a páginas y algunos eventos como "demo iniciada" o "sesión terminada", con el número de atletas y de minutos. Nunca nombres ni frecuencias cardiacas.</p>
+    <h2>Alojamiento</h2>
+    <p>El sitio está alojado en Vercel. Como cualquier proveedor de alojamiento, Vercel guarda registros breves de las solicitudes que incluyen direcciones IP y tipo de navegador. Esos registros nunca contienen frecuencias cardiacas ni nombres, porque la página nunca los envía.</p>
+    <h2>Anuncios</h2>
+    <p>La página principal tiene un espacio publicitario que hoy está desactivado. Si se activa, Google AdSense puede poner cookies en la página principal para mostrar y medir anuncios, según lo descrito en la política de privacidad de Google. Los anuncios nunca aparecen en el muro.</p>
+    <h2>Pagos</h2>
+    <p>Pro se paga a través de PayPal. PayPal gestiona el pago y comparte tu correo electrónico con el vendedor para que se te pueda enviar una clave de licencia. Los datos de tu tarjeta nunca llegan a HR Wall.</p>
+    <h2>Datos de salud</h2>
+    <p>HR Wall no es un dispositivo médico. Si entrenas a menores, consigue el consentimiento de los padres o del colegio antes de introducir nombres, y plantéate usar solo nombres de pila o números.</p>
+    <h2>Contacto</h2>
+    <p>Preguntas: abre una incidencia en <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p>HR Wall no es un dispositivo médico. Las zonas y las calorías son solo una guía de entrenamiento.</p>
+    <p class="foot-links"><a href="/es/guides/">Guías</a><a href="/es/changelog/">Novedades</a><a href="/es/privacy/">Privacidad</a><a href="https://github.com/zyziyun/hr-wall">Código en GitHub</a><a href="/app/?lang=es">Abrir el muro</a></p>
+  </footer>
+</body>
+</html>

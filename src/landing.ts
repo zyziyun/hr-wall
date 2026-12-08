@@ -1,39 +1,19 @@
 import { CONFIG } from './core/config';
 import { initAnalytics } from './analytics';
 import { renderCheck } from './app/check';
+import { appHref, href, initPageLocale, m, t } from './app/i18n';
 
+/* Static pages are rendered per locale at build time. This file only adds the live laptop check and the ad slot. */
 initAnalytics();
-
-const list = document.getElementById('strap-list');
-if (list) {
-  let anyLink = false;
-  for (const s of CONFIG.straps) {
-    const li = document.createElement('li');
-    const name = document.createElement(s.url ? 'a' : 'strong');
-    name.textContent = s.name;
-    if (s.url) {
-      anyLink = true;
-      (name as HTMLAnchorElement).href = s.url;
-      (name as HTMLAnchorElement).rel = 'sponsored noopener';
-      (name as HTMLAnchorElement).target = '_blank';
-    }
-    const note = document.createElement('span');
-    note.textContent = s.note;
-    li.append(name, note);
-    list.append(li);
-  }
-  const aff = document.getElementById('affiliate-note');
-  if (aff) aff.hidden = !anyLink;
-}
 
 const check = document.getElementById('landing-check');
 if (check) {
-  renderCheck(check, { liveCount: 0, rememberSupported: false }, true).then(() => {
+  void initPageLocale().then(() => renderCheck(check, { liveCount: 0, rememberSupported: false }, true).then(() => {
     const p = document.createElement('p');
     p.className = 'fine';
-    p.innerHTML = 'Both green? Grab one strap and press <a href="/app/">Add strap</a>. Not green? <a href="/app/?demo">The demo</a> still runs.';
+    p.innerHTML = t(m.check.landingNextHtml, { app: appHref(), demo: appHref('demo'), guides: href('/guides/') });
     check.append(p);
-  });
+  }));
 }
 
 if (CONFIG.ads.adsenseClient && CONFIG.ads.adsenseSlot) {

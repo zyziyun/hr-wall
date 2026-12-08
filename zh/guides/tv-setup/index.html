@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>把实时心率墙投到场馆电视上: HR Wall</title>
+  <meta name="description" content="笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/guides/tv-setup/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/tv-setup/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/tv-setup/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/tv-setup/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/tv-setup/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/tv-setup/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="把实时心率墙投到场馆电视上" />
+  <meta property="og:description" content="笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/guides/tv-setup/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="把实时心率墙投到场馆电视上" />
+  <meta name="twitter:description" content="笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"把实时心率墙投到场馆电视上","description":"笔记本放哪里，HDMI 还是投屏，电视画面怎么调，怎么让屏幕不休眠，以及站在最后一排数字有多大。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/tv-setup/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/guides/tv-setup/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/tv-setup/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/guides/tv-setup/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/tv-setup/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/zh/guides/">使用指南</a></p>
+    <h1>把实时心率墙投到场馆电视上</h1>
+    <p class="updated">更新于 2026年12月8日</p>
+
+<p>HR Wall 在 Chrome 或 Edge 的标签页里运行。笔记本通过蓝牙接收心率带数据，再把画面送到电视上。下面五件事一次设好，之后每节课点两下就能开始。</p>
+
+<h2>1. 笔记本放在场馆里，别隔着墙</h2>
+<p>蓝牙心率带是低功耗无线设备，人体和墙壁对信号的阻挡都很明显。笔记本放在后面办公室的架子上，就会掉线，同样的心率带在场馆前方却用得好好的。把笔记本放在场地中间附近，高度在胸口或更高，和训练区域之间不要有遮挡。如果学员一走到最远那头，横条就一直显示重连中，先挪笔记本，再怀疑心率带。</p>
+
+<h2>2. 能用 HDMI 就用 HDMI，实在不行再投屏</h2>
+<p>HDMI 线是最稳的连接方式。投屏也可以用，它带来的延迟影响不大，因为心率带大约每秒才发一次数据。用投屏时，确认合上盖子后笔记本不会暂停标签页。最省心的做法是：开着盖子，插上充电器，接 HDMI。</p>
+<p>在 Mac 或 Windows 笔记本上，如果想在笔记本上也看到心率墙，选 <strong>镜像</strong>；也可以选 <strong>扩展</strong>，把窗口拖到电视上。然后在 HR Wall 里按 <kbd>F</kbd> 进入全屏。鼠标三秒不动，按钮就会自动隐藏。</p>
+
+<h2>3. 电视画面调一次就好</h2>
+<ul>
+  <li>把电视的输入模式设成 <strong>PC</strong> 或 <strong>游戏</strong> 模式。电影模式通常会把画面轻微放大，时钟和每条横条的边缘会被裁掉。</li>
+  <li>关掉运动补偿，也就是插帧平滑。它会让变化中的数字变糊。</li>
+  <li>笔记本输出用电视的原生分辨率，一般是 1920 x 1080 或 3840 x 2160。</li>
+</ul>
+
+<h2>4. 让屏幕保持常亮</h2>
+<p>上课期间，HR Wall 会请求浏览器保持屏幕常亮。但有些笔记本在用电池或者触发电源设置后仍会变暗。插上充电器，把接电源时的显示器睡眠设成永不。如果常亮请求失败，HR Wall 会弹一次提示告诉你。</p>
+
+<h2>5. 站到最后一排检查一遍</h2>
+<p>下面是心率墙在 1920 x 1080 屏幕全屏时的字号，在 Chrome 里实测：</p>
+<table>
+  <thead><tr><th scope="col">屏幕上的内容</th><th scope="col">4 位学员</th><th scope="col">6 位学员</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">心率</th><td>151 px</td><td>123 px</td></tr>
+    <tr><th scope="row">名字</th><td>73 px</td><td>49 px</td></tr>
+    <tr><th scope="row">区间和最大心率百分比</th><td>57 px</td><td>39 px</td></tr>
+    <tr><th scope="row">Z3 及以上分钟数</th><td>73 px</td><td>53 px</td></tr>
+  </tbody>
+</table>
+<p>一台 55 英寸 16:9 电视宽约 1,218 mm，1920 宽的画面每个像素约 0.63 mm。151 px 的心率数字，从最高字形的顶端到最低字形的底端约 95 mm 高。这是学员做组间隙瞄一眼的那个数字。名字和区间标签更小，所以请站到离屏幕最远的学员训练的位置，确认能看清。看不清的话，换更大的电视，或者每块屏幕少放几个人。</p>
+
+<h2>第一节课之前</h2>
+<ol>
+  <li>在这台笔记本上打开 <a href="/zh/">首页</a>，跑一遍笔记本检测。</li>
+  <li>连上你自己的心率带，在场馆每个角落走一圈。</li>
+  <li>在电视上跑一分钟 <a href="/app/?demo&amp;lang=zh">演示</a>，检查画面。</li>
+</ol>
+
+    <aside class="next" aria-label="更多指南">
+      <h2>更多指南</h2>
+      <ul><li><a href="/zh/guides/heart-rate-zones-for-hiit/">HIIT 和团课的心率区间</a></li><li><a href="/zh/guides/pair-bluetooth-heart-rate-strap/">在 Chrome 里连不上蓝牙心率带怎么办</a></li><li><a href="/zh/guides/pulses-myzone-alternative/">HR Wall、Pulses、Myzone 和 Polar Club 对比</a></li><li><a href="/zh/guides/how-the-numbers-work/">HR Wall 怎么计算区间、分钟数和卡路里</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=zh">用模拟学员试试心率墙</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

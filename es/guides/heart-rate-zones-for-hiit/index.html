@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" data-locale="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zonas de frecuencia cardiaca para HIIT y clases en grupo: HR Wall</title>
+  <meta name="description" content="El modelo de cinco zonas que usa HR Wall, cómo se estima la FC máxima, por qué la fórmula por edad puede fallar en una persona y cómo leer el muro durante los intervalos." />
+  <link rel="canonical" href="https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/heart-rate-zones-for-hiit/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Zonas de frecuencia cardiaca para HIIT y clases en grupo" />
+  <meta property="og:description" content="El modelo de cinco zonas que usa HR Wall, cómo se estima la FC máxima, por qué la fórmula por edad puede fallar en una persona y cómo leer el muro durante los intervalos." />
+  <meta property="og:url" content="https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zonas de frecuencia cardiaca para HIIT y clases en grupo" />
+  <meta name="twitter:description" content="El modelo de cinco zonas que usa HR Wall, cómo se estima la FC máxima, por qué la fórmula por edad puede fallar en una persona y cómo leer el muro durante los intervalos." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zonas de frecuencia cardiaca para HIIT y clases en grupo","description":"El modelo de cinco zonas que usa HR Wall, cómo se estima la FC máxima, por qué la fórmula por edad puede fallar en una persona y cómo leer el muro durante los intervalos.","inLanguage":"es","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/es/guides/heart-rate-zones-for-hiit/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top">
+    <a class="logo" href="/es/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/changelog/">Novedades</a>
+      <a class="btn small primary" href="/app/?lang=es">Abrir el muro</a>
+    </nav>
+    <nav class="langs" aria-label="Idioma"><a href="/guides/heart-rate-zones-for-hiit/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/heart-rate-zones-for-hiit/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/guides/heart-rate-zones-for-hiit/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/heart-rate-zones-for-hiit/" hreflang="es" lang="es" data-lang="es" title="Español" aria-current="true">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/es/guides/">Guías</a></p>
+    <h1>Zonas de frecuencia cardiaca para HIIT y clases en grupo</h1>
+    <p class="updated">Actualizado el 8 de diciembre de 2026</p>
+
+<p>Una zona es un rango de frecuencia cardiaca expresado como porcentaje de la máxima de cada persona. Las zonas permiten que alguien de 25 años y alguien de 60 trabajen al mismo esfuerzo relativo aunque muestren números distintos. HR Wall usa un modelo habitual de cinco zonas.</p>
+
+<table>
+  <thead><tr><th scope="col">Zona</th><th scope="col">% de la FC máxima</th><th scope="col">Cómo se suele sentir</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="zchip z1">Z1</span> Calentamiento</th><td>50 a 59%</td><td>Movimiento suave, se puede conversar con normalidad</td></tr>
+    <tr><th scope="row"><span class="zchip z2">Z2</span> Suave</th><td>60 a 69%</td><td>Ritmo constante, se puede hablar con frases completas</td></tr>
+    <tr><th scope="row"><span class="zchip z3">Z3</span> Aeróbica</th><td>70 a 79%</td><td>Trabajando, frases cortas</td></tr>
+    <tr><th scope="row"><span class="zchip z4">Z4</span> Umbral</th><td>80 a 89%</td><td>Duro, unas pocas palabras seguidas</td></tr>
+    <tr><th scope="row"><span class="zchip z5">Z5</span> Máxima</th><td>90% o más</td><td>A tope, de unos segundos a uno o dos minutos</td></tr>
+  </tbody>
+</table>
+<p>Por debajo del 50% el carril muestra Reposo. La columna de sensaciones es una guía aproximada que varía según la persona y su forma física. No es una prueba.</p>
+
+<h2>De dónde sale la FC máxima</h2>
+<p>Si solo introduces la edad, HR Wall estima la FC máxima con la fórmula de Tanaka: 208 menos 0.7 por la edad. Tanaka, Monahan y Seals la publicaron en 2001 en el Journal of the American College of Cardiology tras combinar muchos estudios, y vieron que se ajustaba mejor a los valores medidos que la antigua fórmula de 220 menos la edad.</p>
+<p>Cualquier fórmula por edad describe una media. En una persona concreta puede desviarse mucho hacia arriba o hacia abajo. Si un atleta tiene una máxima de una prueba exigente reciente o de una competición, escríbela en FC máx. en su carril. Un dato real siempre es mejor que la fórmula.</p>
+<p>Señales de que la estimación no encaja con alguien: pasa intervalos enteros en Z5 y sigue hablando, o nunca pasa de Z3 aunque se nota que lo está dando todo. Pregúntale y ajusta su máxima.</p>
+
+<h2>Cómo leer el muro durante los intervalos</h2>
+<ul>
+  <li><strong>La frecuencia cardiaca va por detrás del esfuerzo.</strong> Al empezar un intervalo duro, el número tarda en subir. En un intervalo de 20 segundos puede llegar al pico cuando el trabajo ya ha terminado. Valora los intervalos cortos por el pico, no por el número que hay cuando das la salida.</li>
+  <li><strong>Los intervalos de trabajo</strong> en la mayoría de formatos HIIT buscan Z4 y Z5. Si todo el mundo se queda en Z3, el trabajo es demasiado corto, el descanso demasiado largo o el esfuerzo demasiado bajo.</li>
+  <li><strong>La recuperación dice mucho de la forma física.</strong> Lo rápido que baja un carril de Z5 a Z3 durante el descanso suele mejorar a medida que la persona está más en forma. Observa al mismo cliente durante unas semanas.</li>
+  <li><strong>El marcador de la barra</strong> muestra en qué punto exacto de su zona está cada persona. Un marcador en el borde derecho de Z4 está a un empujón de Z5.</li>
+</ul>
+
+<h2>Minutos en Z3 o más</h2>
+<p>El número grande a la derecha de cada carril cuenta los minutos en las zonas 3, 4 y 5 mientras corre el reloj de la clase. Es un número que los clientes entienden y quieren superar. El resumen al final de la clase ordena a las personas por este número y muestra los minutos en cada zona.</p>
+<p>HR Wall es una pantalla de entrenamiento, no un dispositivo médico. Las zonas son una guía, y nadie debe forzar hasta Z5 si su médico se lo desaconseja.</p>
+
+    <aside class="next" aria-label="Más guías">
+      <h2>Más guías</h2>
+      <ul><li><a href="/es/guides/tv-setup/">Un muro de frecuencia cardiaca en directo en la TV del gimnasio</a></li><li><a href="/es/guides/pair-bluetooth-heart-rate-strap/">Cómo solucionar el emparejamiento de bandas de frecuencia cardiaca Bluetooth en Chrome</a></li><li><a href="/es/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone y Polar Club comparados</a></li><li><a href="/es/guides/how-the-numbers-work/">Cómo calcula HR Wall las zonas, los minutos y las calorías</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=es">Prueba el muro con atletas simulados</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall no es un dispositivo médico. Las zonas y las calorías son solo una guía de entrenamiento.</p>
+    <p class="foot-links"><a href="/es/guides/">Guías</a><a href="/es/changelog/">Novedades</a><a href="/es/privacy/">Privacidad</a><a href="https://github.com/zyziyun/hr-wall">Código en GitHub</a><a href="/app/?lang=es">Abrir el muro</a></p>
+  </footer>
+</body>
+</html>

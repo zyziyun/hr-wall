@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans" data-locale="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>在 Chrome 里连不上蓝牙心率带怎么办: HR Wall</title>
+  <meta name="description" content="列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。" />
+  <link rel="canonical" href="https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="在 Chrome 里连不上蓝牙心率带怎么办" />
+  <meta property="og:description" content="列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。" />
+  <meta property="og:url" content="https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="在 Chrome 里连不上蓝牙心率带怎么办" />
+  <meta name="twitter:description" content="列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"在 Chrome 里连不上蓝牙心率带怎么办","description":"列表里找不到心率带、连上又掉、刷新后全没了。按症状给出 Polar、Wahoo、Garmin 和 Coospo 心率带在 Chrome 或 Edge 里的解决办法。","inLanguage":"zh-Hans","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="logo" href="/zh/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="/zh/guides/">使用指南</a>
+      <a href="/zh/changelog/">更新日志</a>
+      <a class="btn small primary" href="/app/?lang=zh">打开心率墙</a>
+    </nav>
+    <nav class="langs" aria-label="语言"><a href="/guides/pair-bluetooth-heart-rate-strap/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/pair-bluetooth-heart-rate-strap/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文" aria-current="true">中文</a><a href="/fr/guides/pair-bluetooth-heart-rate-strap/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/guides/pair-bluetooth-heart-rate-strap/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/zh/guides/">使用指南</a></p>
+    <h1>在 Chrome 里连不上蓝牙心率带怎么办</h1>
+    <p class="updated">更新于 2026年12月8日</p>
+
+<p>HR Wall 用的是 Web Bluetooth，可以在 Windows、macOS、Linux 和 ChromeOS 上的 Chrome 和 Edge 里使用。Safari 以及 iPhone、iPad 上的所有浏览器都不行。大多数连接问题都是下面五种之一。</p>
+
+<h2>Chrome 的列表里没有这条心率带</h2>
+<ol>
+  <li><strong>唤醒心率带。</strong>大多数胸带只有在电极片接触到湿润皮肤时才会开机。打湿电极片，戴上，等十秒。</li>
+  <li><strong>让其他 app 放开它。</strong>很多心率带同一时间只能连一个蓝牙设备。如果学员手机上开着 Strava、Zwift、Peloton 或品牌自己的 app，心率带可能已经被占用。关掉那个 app，或者关掉手机蓝牙。Polar H10 可以同时连两个，所以通常照样能出现。</li>
+  <li><strong>确认它支持蓝牙。</strong>只支持 ANT+ 的心率带永远不会出现在浏览器里。Garmin HRM-Dual 和 HRM-Pro 两种都支持，HR Wall 用的是蓝牙这一路。</li>
+  <li><strong>检查笔记本。</strong>蓝牙要打开，Chrome 也要有蓝牙权限。macOS 上在系统设置的隐私与安全性里找到蓝牙查看。在首页跑一遍笔记本检测，看看浏览器报告的状态。</li>
+</ol>
+
+<h2>能连上，但一直掉线</h2>
+<ul>
+  <li><strong>距离和人体遮挡。</strong>把笔记本挪近训练区域，放在胸口高度。参考 <a href="/zh/guides/tv-setup/">电视设置指南</a>。</li>
+  <li><strong>接触不良。</strong>如果横条提示检查心率带接触，说明戴着但读不到心跳。打湿电极片，把带子收紧。</li>
+  <li><strong>笔记本到上限了。</strong>每块蓝牙芯片能保持的连接数都有限。公开的反馈大约在 4 到 7 条之间，而且在 Windows 上，多出来的心率带可能直接停止更新，也不报错。如果出问题的总是最新加的那一条，多半就是摸到这台笔记本的上限了。心率墙上已有 4 条或更多时，新的一条连不上，HR Wall 会提示你。</li>
+</ul>
+<p>心率带掉线后，HR Wall 会自动重试，间隔越来越长，但不会放弃。大约一分钟没有数据后，横条会显示已断开，你可以点击它立即重试或移除。</p>
+
+<h2>刷新后全没了</h2>
+<p>刷新页面后，Chrome 会忘记这个页面能用哪些心率带，除非打开了记住设备的实验性权限。点添加心率带，逐条重新选择。名字、年龄、体重和最大心率会自动恢复，因为 HR Wall 按心率带把这些信息存在了笔记本上。</p>
+
+<h2>列表里的名字对不上学员</h2>
+<p>Chrome 显示的是心率带自己的名字，比如 Polar H10 6A7B8C9D。最后几位印在传感器上。可以把学员名字写在心率带的收纳袋上，或者给横条命名一次，HR Wall 会把这个名字记在这条心率带上。</p>
+
+<h2>各品牌说明</h2>
+<table>
+  <thead><tr><th scope="col">心率带</th><th scope="col">需要知道的</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Polar H9, H10</th><td>标准蓝牙心率协议。H10 可以同时连两个设备，手机 app 和 HR Wall 能一起读。</td></tr>
+    <tr><th scope="row">Wahoo TICKR</th><td>标准蓝牙心率协议。传感器上的指示灯亮着，说明已经唤醒。</td></tr>
+    <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>选列表里蓝牙的那一项。浏览器看不到 ANT+。</td></tr>
+    <tr><th scope="row">Coospo 等平价心率带</th><td>一般都是标准蓝牙心率协议。如果它能通过蓝牙连 Zwift，在这里基本也能用。</td></tr>
+  </tbody>
+</table>
+<p>以上说明的依据是这些心率带都使用标准蓝牙心率协议。它们还没有全部在 HR Wall 上实测过，哪些测过以首页为准。</p>
+
+    <aside class="next" aria-label="更多指南">
+      <h2>更多指南</h2>
+      <ul><li><a href="/zh/guides/tv-setup/">把实时心率墙投到场馆电视上</a></li><li><a href="/zh/guides/heart-rate-zones-for-hiit/">HIIT 和团课的心率区间</a></li><li><a href="/zh/guides/pulses-myzone-alternative/">HR Wall、Pulses、Myzone 和 Polar Club 对比</a></li><li><a href="/zh/guides/how-the-numbers-work/">HR Wall 怎么计算区间、分钟数和卡路里</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=zh">用模拟学员试试心率墙</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall 不是医疗器械。心率区间和卡路里只作训练参考。</p>
+    <p class="foot-links"><a href="/zh/guides/">使用指南</a><a href="/zh/changelog/">更新日志</a><a href="/zh/privacy/">隐私</a><a href="https://github.com/zyziyun/hr-wall">GitHub 源码</a><a href="/app/?lang=zh">打开心率墙</a></p>
+  </footer>
+</body>
+</html>

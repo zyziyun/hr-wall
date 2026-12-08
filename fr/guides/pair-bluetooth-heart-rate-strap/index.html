@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr" data-locale="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome: HR Wall</title>
+  <meta name="description" content="Une ceinture absente de la liste, qui se connecte puis décroche, ou qui disparaît après un rechargement. Solutions par symptôme pour les ceintures Polar, Wahoo, Garmin et Coospo dans Chrome ou Edge." />
+  <link rel="canonical" href="https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="en" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hrwall.vercel.app/zh/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="fr" href="https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="es" href="https://hrwall.vercel.app/es/guides/pair-bluetooth-heart-rate-strap/" />
+  <link rel="alternate" hreflang="x-default" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome" />
+  <meta property="og:description" content="Une ceinture absente de la liste, qui se connecte puis décroche, ou qui disparaît après un rechargement. Solutions par symptôme pour les ceintures Polar, Wahoo, Garmin et Coospo dans Chrome ou Edge." />
+  <meta property="og:url" content="https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome" />
+  <meta name="twitter:description" content="Une ceinture absente de la liste, qui se connecte puis décroche, ou qui disparaît après un rechargement. Solutions par symptôme pour les ceintures Polar, Wahoo, Garmin et Coospo dans Chrome ou Edge." />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome","description":"Une ceinture absente de la liste, qui se connecte puis décroche, ou qui disparaît après un rechargement. Solutions par symptôme pour les ceintures Polar, Wahoo, Garmin et Coospo dans Chrome ou Edge.","inLanguage":"fr","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/fr/guides/pair-bluetooth-heart-rate-strap/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <script>(function(){var L=["en","zh","fr","es"],K="hrw.lang",cur=document.documentElement.dataset.locale;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.dataset.lang)}catch(x){}});
+var rest=location.pathname.replace(/^\/(zh|fr|es)(?=\/)/,"");
+function ok(l){return L.indexOf(l)>=0}
+function go(l){var p=(l==="en"?"":"/"+l)+rest;if(p!==location.pathname)location.replace(p+location.hash)}
+var q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();
+if(ok(q))return go(q);
+if(cur!=="en")return;
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(ok(s))return go(s);
+var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length;i++){var b=String(n[i]).slice(0,2).toLowerCase();if(ok(b))return go(b)}})();</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="logo" href="/fr/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="/fr/guides/">Guides</a>
+      <a href="/fr/changelog/">Nouveautés</a>
+      <a class="btn small primary" href="/app/?lang=fr">Ouvrir l'écran</a>
+    </nav>
+    <nav class="langs" aria-label="Langue"><a href="/guides/pair-bluetooth-heart-rate-strap/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="/zh/guides/pair-bluetooth-heart-rate-strap/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" title="简体中文">中文</a><a href="/fr/guides/pair-bluetooth-heart-rate-strap/" hreflang="fr" lang="fr" data-lang="fr" title="Français" aria-current="true">FR</a><a href="/es/guides/pair-bluetooth-heart-rate-strap/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/fr/guides/">Guides</a></p>
+    <h1>Régler les problèmes d'appairage des ceintures cardio Bluetooth dans Chrome</h1>
+    <p class="updated">Mis à jour le 8 décembre 2026</p>
+
+<p>HR Wall utilise Web Bluetooth, qui fonctionne dans Chrome et Edge sous Windows, macOS, Linux et ChromeOS. Il ne fonctionne pas dans Safari, ni dans aucun navigateur sur iPhone ou iPad. La plupart des problèmes d'appairage correspondent à l'un des cinq cas ci-dessous.</p>
+
+<h2>La ceinture n'apparaît pas dans la liste de Chrome</h2>
+<ol>
+  <li><strong>Réveillez la ceinture.</strong> La plupart des ceintures thoraciques ne s'allument que lorsque les électrodes touchent une peau humide. Humidifiez les électrodes, mettez la ceinture, attendez dix secondes.</li>
+  <li><strong>Libérez-la des autres applis.</strong> Beaucoup de ceintures n'acceptent qu'une connexion Bluetooth à la fois. Si Strava, Zwift, Peloton ou l'appli de la marque est ouverte sur le téléphone de l'athlète, la ceinture est peut-être occupée. Fermez l'appli ou coupez le Bluetooth du téléphone. La Polar H10 accepte deux connexions, elle apparaît donc en général quand même.</li>
+  <li><strong>Vérifiez qu'elle utilise le Bluetooth.</strong> Les ceintures uniquement ANT+ n'apparaissent jamais dans un navigateur. Les Garmin HRM-Dual et HRM-Pro gèrent les deux, et HR Wall utilise la partie Bluetooth.</li>
+  <li><strong>Vérifiez le portable.</strong> Le Bluetooth doit être activé et Chrome doit avoir l'autorisation de l'utiliser. Sur macOS, regardez dans Réglages système, Confidentialité et sécurité, Bluetooth. Lancez le test du portable sur la page d'accueil pour voir ce que le navigateur indique.</li>
+</ol>
+
+<h2>Elle se connecte, puis décroche sans arrêt</h2>
+<ul>
+  <li><strong>Distance et corps.</strong> Rapprochez le portable de la zone d'entraînement, à hauteur de poitrine. Voir <a href="/fr/guides/tv-setup/">le guide d'installation de la TV</a>.</li>
+  <li><strong>Contact sec.</strong> Si la ligne affiche Vérifiez le contact, la ceinture est bien portée mais ne détecte pas de battement. Humidifiez les électrodes et serrez la sangle.</li>
+  <li><strong>Le portable a atteint sa limite.</strong> Chaque puce Bluetooth ne gère qu'un nombre limité de connexions. Selon les retours publics, entre 4 et 7 environ, et sous Windows les ceintures en trop peuvent cesser de se mettre à jour sans message d'erreur. Si c'est la dernière ceinture ajoutée qui pose problème, vous avez probablement trouvé le plafond de votre portable. HR Wall vous prévient quand une nouvelle ceinture n'arrive pas à se connecter alors que 4 ou plus sont déjà à l'écran.</li>
+</ul>
+<p>Quand une ceinture décroche, HR Wall réessaie tout seul avec des délais de plus en plus longs, sans jamais abandonner. Après environ une minute sans données, la ligne affiche Perdue : vous pouvez cliquer dessus pour relancer tout de suite ou la retirer.</p>
+
+<h2>Tout a disparu après un rechargement</h2>
+<p>Chrome oublie les ceintures qu'une page a le droit d'utiliser quand vous la rechargez, sauf si l'autorisation expérimentale de mémoriser les appareils est activée. Cliquez sur Ajouter une ceinture et choisissez à nouveau chacune d'elles. Les prénoms, âges, poids et FC max reviennent tout seuls, car HR Wall les enregistre sur le portable pour chaque ceinture.</p>
+
+<h2>Le nom dans la liste ne correspond pas à l'athlète</h2>
+<p>Chrome affiche le nom propre de la ceinture, par exemple Polar H10 6A7B8C9D. Les derniers caractères sont imprimés sur le capteur. Écrivez le prénom de l'athlète sur la pochette de la ceinture, ou nommez la ligne une fois et HR Wall s'en souviendra pour cette ceinture.</p>
+
+<h2>Notes par marque</h2>
+<table>
+  <thead><tr><th scope="col">Ceinture</th><th scope="col">À savoir</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Polar H9, H10</th><td>Fréquence cardiaque Bluetooth standard. La H10 accepte deux connexions, une appli sur téléphone et HR Wall peuvent donc la lire en même temps.</td></tr>
+    <tr><th scope="row">Wahoo TICKR</th><td>Fréquence cardiaque Bluetooth standard. Les voyants du capteur indiquent qu'elle est allumée.</td></tr>
+    <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Choisissez l'entrée Bluetooth. L'ANT+ n'est pas visible par un navigateur.</td></tr>
+    <tr><th scope="row">Coospo et autres ceintures petit budget</th><td>En général, fréquence cardiaque Bluetooth standard. Si elle fonctionne avec Zwift en Bluetooth, elle fonctionnera très probablement ici.</td></tr>
+  </tbody>
+</table>
+<p>Ces notes reposent sur le fait que chaque ceinture utilise le profil Bluetooth Heart Rate standard. Elles n'ont pas encore toutes été testées sur HR Wall. La page d'accueil indique lesquelles l'ont été.</p>
+
+    <aside class="next" aria-label="D'autres guides">
+      <h2>D'autres guides</h2>
+      <ul><li><a href="/fr/guides/tv-setup/">Afficher la fréquence cardiaque en direct sur la TV de la salle</a></li><li><a href="/fr/guides/heart-rate-zones-for-hiit/">Zones cardio pour le HIIT et les cours collectifs</a></li><li><a href="/fr/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone et Polar Club comparés</a></li><li><a href="/fr/guides/how-the-numbers-work/">Comment HR Wall calcule les zones, les minutes et les calories</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo&amp;lang=fr">Essayer l'écran avec des athlètes simulés</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall n'est pas un dispositif médical. Les zones et les calories servent uniquement de repères d'entraînement.</p>
+    <p class="foot-links"><a href="/fr/guides/">Guides</a><a href="/fr/changelog/">Nouveautés</a><a href="/fr/privacy/">Confidentialité</a><a href="https://github.com/zyziyun/hr-wall">Code source sur GitHub</a><a href="/app/?lang=fr">Ouvrir l'écran</a></p>
+  </footer>
+</body>
+</html>
