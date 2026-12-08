@@ -1,0 +1,225 @@
+/* ---- wall ---- */
+.wall { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: clamp(10px, 0.8vw, 18px); outline: none; }
+.grid { flex: 1; min-height: 0; display: grid; gap: clamp(8px, 0.6vw, 14px); }
+
+.tile {
+  --zc: var(--line-strong);
+  --zt: var(--panel-2);
+  --edge: clamp(8px, 0.75vw, 18px);
+  container-type: size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 2fr) minmax(0, 1.05fr);
+  align-items: center;
+  /* Never use cq units on the tile itself: they would resolve against the window, not the tile. */
+  column-gap: 3%;
+  padding: 0 2.4% 0 3.6%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--zt) 55%, var(--panel)) 0%, var(--panel) 75%);
+  box-shadow: inset var(--edge) 0 0 var(--zc);
+  transition: background 600ms ease, box-shadow 600ms ease;
+}
+.tile[data-zone="0"] { --zc: var(--z0); --zt: var(--z0); }
+.tile[data-zone="1"] { --zc: var(--z1); --zt: var(--t1); }
+.tile[data-zone="2"] { --zc: var(--z2); --zt: var(--t2); }
+.tile[data-zone="3"] { --zc: var(--z3); --zt: var(--t3); }
+.tile[data-zone="4"] { --zc: var(--z4); --zt: var(--t4); }
+.tile[data-zone="5"] { --zc: var(--z5); --zt: var(--t5); }
+.tile[data-status="reconnecting"], .tile[data-status="lost"], .tile[data-status="stale"], .tile[data-status="connecting"] { --zc: var(--line-strong); --zt: var(--panel-2); }
+.tile[data-status="lost"] { box-shadow: inset var(--edge) 0 0 var(--danger), inset 0 0 0 3px var(--danger); }
+
+/* who */
+.who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.4cqw; min-width: 0; }
+.avatar {
+  position: relative;
+  width: clamp(44px, min(42cqh, 6cqw), 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--avatar);
+  color: var(--on-solid);
+  font-weight: 850;
+  font-size: clamp(18px, min(17cqh, 2.4cqw), 48px);
+  letter-spacing: 0.02em;
+}
+.avatar[data-rank]::after {
+  content: attr(data-rank);
+  position: absolute;
+  top: -8%;
+  left: -8%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--on-solid);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 0.62em;
+  font-weight: 900;
+  box-shadow: 0 0 0 3px var(--panel);
+}
+.who-text { display: flex; flex-direction: column; gap: 0.6cqh; min-width: 0; }
+.name {
+  font-weight: 850;
+  font-size: clamp(18px, min(36cqh, 4.6cqw), 130px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.name[data-long="1"] { font-size: clamp(18px, min(27cqh, 3.4cqw), 100px); }
+.name[data-long="2"] { font-size: clamp(18px, min(20cqh, 2.6cqw), 76px); }
+.badges { display: flex; gap: 0.5em; flex-wrap: wrap; min-width: 0; }
+.status, .battery {
+  font-size: clamp(18px, min(11cqh, 1.5cqw), 28px);
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.battery:empty { display: none; }
+.battery { color: var(--warn-text); }
+.status[data-s="live"]::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--ok); margin-right: 0.4em; vertical-align: 0.05em; animation: pulse 1.6s infinite; }
+.status[data-s="demo"] { color: var(--warn-text); }
+.status[data-s="demo"]::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; border-radius: 2px; background: var(--warn); margin-right: 0.4em; vertical-align: 0.05em; }
+.status[data-s="reconnecting"], .status[data-s="stale"], .status[data-s="connecting"] { background: var(--warn); color: var(--on-bright); padding: 0.1em 0.55em; border-radius: 99px; }
+.status[data-s="lost"] { background: var(--danger); color: var(--on-bright); padding: 0.1em 0.55em; border-radius: 99px; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+/* bpm */
+.bpm { display: flex; flex-direction: column; justify-content: center; line-height: 0.88; min-width: 0; }
+.bpm .num { font-size: clamp(48px, min(74cqh, 10.5cqw), 340px); font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; color: var(--on-solid); }
+.bpm .unit { font-size: clamp(18px, min(12cqh, 1.6cqw), 34px); font-weight: 700; color: var(--muted); margin-top: 0.45em; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* zone and track */
+.zonecol { display: flex; flex-direction: column; justify-content: center; gap: 5cqh; min-width: 0; }
+.zone-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6em; min-height: 1.1em; font-size: clamp(18px, min(28cqh, 3.5cqw), 100px); }
+.zone-label { font-weight: 850; line-height: 1; color: var(--on-solid); }
+.tile[data-zone="0"] .zone-label { color: var(--muted); }
+.pctnum { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1; }
+.track { position: relative; display: flex; gap: 0.4cqw; height: clamp(22px, 22cqh, 64px); }
+.seg {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(18px, min(12cqh, 1.6cqw), 30px);
+  /* Inactive zones: a dim tint with muted text that still reads at 4.5:1, instead of fading the label away. */
+  color: var(--muted);
+  transition: background 400ms, color 400ms;
+}
+.seg:first-child { border-radius: 99px 0 0 99px; }
+.seg:nth-last-child(2) { border-radius: 0 99px 99px 0; }
+.seg.z1 { background: color-mix(in srgb, var(--z1) 30%, var(--panel)); }
+.seg.z2 { background: color-mix(in srgb, var(--z2) 30%, var(--panel)); }
+.seg.z3 { background: color-mix(in srgb, var(--z3) 30%, var(--panel)); }
+.seg.z4 { background: color-mix(in srgb, var(--z4) 30%, var(--panel)); }
+.seg.z5 { background: color-mix(in srgb, var(--z5) 30%, var(--panel)); }
+.tile[data-zone="1"] .seg.z1 { background: var(--z1); color: var(--on-bright); }
+.tile[data-zone="2"] .seg.z2 { background: var(--z2); color: var(--on-bright); }
+.tile[data-zone="3"] .seg.z3 { background: var(--z3); color: var(--on-bright); }
+.tile[data-zone="4"] .seg.z4 { background: var(--z4); color: var(--on-bright); }
+.tile[data-zone="5"] .seg.z5 { background: var(--z5); color: var(--on-bright); }
+/* A thin line through the track and a pointer under it, so the marker never hides a zone label. */
+.track-marker {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: clamp(3px, 0.3cqw, 6px);
+  left: calc(var(--fill, 0) * 100%);
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--on-solid);
+  box-shadow: 0 0 0 2px var(--bg);
+  transition: left 500ms ease;
+}
+.track-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: clamp(14px, 1.4cqw, 30px);
+  aspect-ratio: 1.2;
+  transform: translateX(-50%);
+  background: var(--on-solid);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.tile[data-zone="-1"] .track-marker, .tile[data-zone="0"] .track-marker { display: none; }
+
+/* stats */
+.stats { display: flex; flex-direction: column; align-items: flex-end; gap: 1.6cqh; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.effort-row { display: flex; align-items: baseline; gap: 0.3em; }
+.effort { font-size: clamp(28px, min(36cqh, 4.6cqw), 130px); font-weight: 850; line-height: 1; }
+.effort-unit, .kcal { font-size: clamp(18px, min(12cqh, 1.6cqw), 34px); font-weight: 700; color: var(--muted); }
+.zmins { display: flex; gap: 0.35em; flex-wrap: wrap; justify-content: flex-end; font-size: clamp(18px, min(11cqh, 1.35cqw), 28px); font-weight: 700; }
+.zm { padding: 0.08em 0.4em; border-radius: 6px; background: var(--panel-2); border-bottom: 3px solid; white-space: nowrap; }
+.zm.z1 { border-color: var(--z1); } .zm.z2 { border-color: var(--z2); } .zm.z3 { border-color: var(--z3); }
+.zm.z4 { border-color: var(--z4); } .zm.z5 { border-color: var(--z5); }
+
+.tile-alert {
+  position: absolute;
+  left: 1.2cqw;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--on-solid);
+  text-align: center;
+  font-weight: 700;
+  padding: 0.35em;
+  font-size: clamp(18px, min(12cqh, 1.6cqw), 32px);
+}
+.tile-edit { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; border-radius: var(--radius); cursor: pointer; }
+.tile-edit:focus-visible { outline: 4px solid var(--on-solid); outline-offset: -4px; }
+
+/* Narrow lanes (two columns of lanes, or a portrait screen) are closer to square,
+   so each stacks into two rows: who, BPM and minutes on top, zone and track below. */
+.grid[data-shape="stacked"] .tile {
+  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "who bpm stats" "zone zone zone";
+  row-gap: 6%;
+  padding: clamp(10px, 1.2vw, 24px) 2.4% clamp(14px, 1.6vw, 30px) 4%;
+}
+.grid[data-shape="stacked"] .who { grid-area: who; }
+.grid[data-shape="stacked"] .bpm { grid-area: bpm; }
+.grid[data-shape="stacked"] .stats { grid-area: stats; }
+.grid[data-shape="stacked"] .zonecol { grid-area: zone; flex-direction: row; align-items: center; gap: 2.4cqw; }
+.grid[data-shape="stacked"] .zone-head { flex: 0 0 auto; gap: 0.5em; font-size: clamp(18px, min(18cqh, 4.4cqw), 80px); }
+.grid[data-shape="stacked"] .track { flex: 1; height: clamp(22px, 16cqh, 52px); }
+.grid[data-shape="stacked"] .avatar { width: clamp(44px, min(30cqh, 8cqw), 110px); font-size: clamp(18px, min(12cqh, 3cqw), 40px); }
+.grid[data-shape="stacked"] .name { font-size: clamp(18px, min(24cqh, 5.6cqw), 96px); }
+.grid[data-shape="stacked"] .name[data-long="1"] { font-size: clamp(18px, min(18cqh, 4.2cqw), 72px); }
+.grid[data-shape="stacked"] .name[data-long="2"] { font-size: clamp(18px, min(14cqh, 3.2cqw), 56px); }
+.grid[data-shape="stacked"] .status, .grid[data-shape="stacked"] .battery { font-size: clamp(18px, min(9cqh, 2.2cqw), 28px); }
+.grid[data-shape="stacked"] .bpm .num { font-size: clamp(48px, min(56cqh, 14cqw), 260px); }
+.grid[data-shape="stacked"] .bpm .unit { font-size: clamp(18px, min(8cqh, 2cqw), 30px); }
+.grid[data-shape="stacked"] .effort { font-size: clamp(28px, min(26cqh, 6cqw), 110px); }
+.grid[data-shape="stacked"] .effort-unit, .grid[data-shape="stacked"] .kcal { font-size: clamp(18px, min(9cqh, 2.2cqw), 30px); }
+.grid[data-shape="stacked"] .zmins { font-size: clamp(18px, min(8cqh, 1.9cqw), 26px); }
+.grid[data-shape="stacked"] .seg { font-size: clamp(18px, min(9cqh, 2.2cqw), 28px); }
+.grid[data-shape="stacked"] .tile-alert { font-size: clamp(18px, min(9cqh, 2.2cqw), 30px); }
+
+/* Short stacked lanes have no room for five zone chips; the summary and CSV still carry them. */
+/* Short lanes, picked in core/layout.ts: drop the chips so the big numbers keep their size. */
+.grid[data-dense="1"] .zmins { display: none; }
+/* One-row lanes narrower than 1000 px: the name column is tight, so names step down before they break. */
+.grid[data-compact="1"] .tile { column-gap: 4.5%; }
+.grid[data-compact="1"] .name { font-size: clamp(18px, min(30cqh, 3.5cqw), 100px); }
+.grid[data-compact="1"] .name[data-long="1"] { font-size: clamp(18px, min(24cqh, 2.8cqw), 80px); }
+.grid[data-compact="1"] .name[data-long="2"] { font-size: 18px; }
+/* The banner already says demo; in tight lanes the badge only crowds the name. */
+.grid[data-dense="1"] .status[data-s="demo"] { display: none; }
+
+@container (max-height: 250px) {
+  .grid[data-shape="stacked"] .zmins { display: none; }
+}
+

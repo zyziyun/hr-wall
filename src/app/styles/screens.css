@@ -1,0 +1,59 @@
+/* ---- TV mode ---- */
+body.tv .bar { border-bottom-color: transparent; }
+body.tv.idle { cursor: none; }
+body.tv.idle .actions { opacity: 0; pointer-events: none; transition: opacity 300ms; }
+
+/* ---- small screens: lanes become stacked cards ---- */
+@media (max-width: 760px) {
+  body { overflow: auto; font-size: 17px; }
+  dialog, .toast { font-size: 17px; }
+  .wall, .grid { flex: none; min-height: auto; }
+  .bar { grid-template-columns: 1fr auto; grid-template-areas: "brand clock" "actions actions"; row-gap: 10px; }
+  .brand { grid-area: brand; }
+  .clock { grid-area: clock; text-align: right; }
+  .actions { grid-area: actions; display: grid; grid-template-columns: 1fr 1fr 1fr 52px; }
+  .lbl-long { display: none; }
+  .lbl-short { display: inline; }
+  .menu { min-width: min(320px, 92vw); }
+  .empty { padding: 16px 6px; }
+  .empty-cards { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr !important; grid-template-rows: none !important; grid-auto-rows: auto; }
+  .tile {
+    container-type: normal;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "who bpm" "zone bpm" "track track" "stats stats";
+    row-gap: 10px;
+    padding: 14px 14px 14px 22px;
+    box-shadow: inset 8px 0 0 var(--zc);
+  }
+  .tile[data-status="lost"] { box-shadow: inset 8px 0 0 var(--danger), inset 0 0 0 3px var(--danger); }
+  .who { grid-area: who; gap: 10px; }
+  .avatar { width: 44px; font-size: 18px; }
+  .name, .name[data-long] { font-size: 24px; }
+  .status, .battery { font-size: 17px; }
+  .bpm { grid-area: bpm; align-items: flex-end; }
+  .bpm .num { font-size: 64px; }
+  .bpm .unit { font-size: 17px; margin-top: 0.25em; }
+  .zonecol { display: contents; }
+  .zone-head { grid-area: zone; font-size: 20px; justify-content: flex-start; gap: 0.5em; white-space: nowrap; }
+  .track { grid-area: track; height: 26px; gap: 3px; }
+  .seg { font-size: 17px; }
+  .track-marker { width: 8px; box-shadow: 0 0 0 3px var(--bg); }
+  .stats { grid-area: stats; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; text-align: left; }
+  .effort { font-size: 30px; }
+  .effort-unit, .kcal { font-size: 17px; }
+  .zmins { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: 17px; justify-content: stretch; }
+  .zm { text-align: center; padding: 2px 0; }
+  .tile-alert { left: 8px; font-size: 17px; }
+  .row { grid-template-columns: 1fr; }
+  .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dlg-actions .spacer { display: none; }
+  .dlg-actions .btn { width: 100%; white-space: normal; padding: 6px 10px; text-align: center; line-height: 1.2; }
+  .dlg-actions .btn.primary { grid-column: 1 / -1; }
+  dialog.wide { width: 96vw; }
+  .sum-cards { max-height: none; }
+  dialog { max-height: 94vh; }
+  .toast { right: 4vw; top: auto; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .status[data-s="live"]::before { animation: none; } .tile, .track-marker, .seg, .toast { transition: none; } }

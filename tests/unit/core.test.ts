@@ -39,6 +39,12 @@ describe('Radix tokens meet WCAG contrast', async () => {
     for (const z of zoneColors.slice(2)) expect(contrast(color.onBright, z)).toBeGreaterThanOrEqual(3);
     expect(contrast(color.onBright, color.warn)).toBeGreaterThanOrEqual(4.5);
   });
+  it('muted labels on the dim inactive zone tint (30% zone over the panel) reach 4.5:1', () => {
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mix = (a: string, b: string, p: number) =>
+      '#' + hex(a).map((v, i) => Math.round(v * p + hex(b)[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
+    for (const z of zoneColors.slice(1)) expect(contrast(color.muted, mix(z, color.panel, 0.3)), z).toBeGreaterThanOrEqual(4.5);
+  });
   it('white on the primary button reaches 3:1, and buttons use 19px bold so that counts as large text', () => {
     expect(contrast(color.onSolid, color.primary)).toBeGreaterThanOrEqual(3);
   });
@@ -48,7 +54,7 @@ describe('Radix tokens meet WCAG contrast', async () => {
 });
 
 describe('no stray colors outside the token file', () => {
-  it.each(['src/app/app.css', 'src/landing.css', 'src/app/shareImage.ts', 'src/app/tiles.ts', 'src/app/pro.ts', 'src/app/store.ts'])('%s has no hex colors', (f) => {
+  it.each(['src/app/app.css', 'src/app/styles/base.css', 'src/app/styles/bar.css', 'src/app/styles/lanes.css', 'src/app/styles/panels.css', 'src/app/styles/screens.css', 'src/landing.css', 'src/app/shareImage.ts', 'src/app/tiles.ts', 'src/app/pro.ts', 'src/app/store.ts'])('%s has no hex colors', (f) => {
     expect(readFileSync(f, 'utf8')).not.toMatch(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![\w-])/);
   });
 });
