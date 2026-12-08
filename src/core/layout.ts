@@ -14,7 +14,7 @@ export const MIN_W: Record<Shape, number> = { wide: COMPACT_W, stacked: 480 };
 /** Shortest lane each shape can show without clipping, measured with the 18 px text floor. */
 export const MIN_H: Record<Shape, number> = { wide: 104, stacked: 176 };
 /** Below this height the zone minute chips go, so name, BPM, zone and effort keep their size. */
-export const DENSE_H: Record<Shape, number> = { wide: 172, stacked: 250 };
+export const DENSE_H: Record<Shape, number> = { wide: 200, stacked: 250 };
 
 /** Mirrors the BPM font rules in app.css: wide min(74cqh, 10.5cqw), stacked min(56cqh, 14cqw), clamped. */
 export function bpmPx(shape: Shape, w: number, h: number): number {

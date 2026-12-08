@@ -56,7 +56,7 @@ export function buildTile(onEdit: () => void): TileEls {
     alert,
     edit,
   );
-  return { root, avatar, name, status, battery, bpm, pct, zone, effort, kcal, zmins, alert, editLabel, labelKey: '' };
+  return { root, avatar, name, status, battery, bpm, pct, zone, effort, kcal, zmins, alert, editLabel, labelKey: '', fitKey: '' };
 }
 
 export function renderTile(a: Athlete, nowMs: number) {
@@ -79,6 +79,7 @@ export function renderTile(a: Athlete, nowMs: number) {
   el.name.textContent = a.profile.name;
   // Long names step down a size and wrap instead of being cut off.
   el.name.dataset.long = a.profile.name.length > 12 ? (a.profile.name.length > 18 ? '2' : '1') : '0';
+  fitName(el);
   el.status.textContent = a.status === 'live' && stale
     ? (a.last ? m.app.tile.noSignal : m.app.tile.waiting)
     : demo && a.status === 'live' ? m.app.tile.simulated : statusText(a.status);
@@ -114,6 +115,33 @@ export function renderTile(a: Athlete, nowMs: number) {
       alert,
     ].filter(Boolean).join(' ');
   }
+}
+
+/**
+ * Names never break inside a word. If the longest word is wider than the name column at the CSS size,
+ * step the font down until it fits, never below 18 px; past that the CSS ellipsis takes over and the
+ * full name stays in the title. Only re-measured when the name or the lane size changes.
+ */
+function fitName(el: TileEls) {
+  const n = el.name;
+  const key = `${n.textContent}|${el.root.clientWidth}x${el.root.clientHeight}|${$('grid').dataset.shape}`;
+  if (key === el.fitKey) return;
+  el.fitKey = key;
+  n.style.fontSize = '';
+  n.title = '';
+  let px = parseFloat(getComputedStyle(n).fontSize);
+  const words = (n.textContent ?? '').split(/\s+/).filter(Boolean);
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit';
+  n.append(probe);
+  const widest = () => Math.max(...words.map((w) => { probe.textContent = w; return probe.offsetWidth; }), 0);
+  const room = n.clientWidth;
+  while (room > 0 && px > 18 && widest() > room) {
+    px = Math.max(18, px * 0.92);
+    n.style.fontSize = `${px}px`;
+  }
+  probe.remove();
+  if (room > 0 && widest() > room) n.title = n.textContent ?? '';
 }
 
 const PHONE = window.matchMedia('(max-width: 760px)');

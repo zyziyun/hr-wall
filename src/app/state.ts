@@ -26,6 +26,7 @@ export interface TileEls {
   alert: HTMLElement;
   editLabel: HTMLElement;
   labelKey: string;
+  fitKey: string;
 }
 
 export interface Athlete {

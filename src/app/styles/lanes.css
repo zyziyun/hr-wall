@@ -68,8 +68,13 @@
   font-size: clamp(18px, min(36cqh, 4.6cqw), 130px);
   line-height: 1.02;
   letter-spacing: -0.01em;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  /* Wrap only between words. tiles.ts shrinks a word that is still too wide, down to 18 px, then ellipsis. */
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 .name[data-long="1"] { font-size: clamp(18px, min(27cqh, 3.4cqw), 100px); }
 .name[data-long="2"] { font-size: clamp(18px, min(20cqh, 2.6cqw), 76px); }
@@ -127,30 +132,26 @@
 .tile[data-zone="3"] .seg.z3 { background: var(--z3); color: var(--on-bright); }
 .tile[data-zone="4"] .seg.z4 { background: var(--z4); color: var(--on-bright); }
 .tile[data-zone="5"] .seg.z5 { background: var(--z5); color: var(--on-bright); }
-/* A thin line through the track and a pointer under it, so the marker never hides a zone label. */
+/* Pointers above and below the track mark the exact spot, so nothing ever covers a zone label. */
 .track-marker {
   position: absolute;
-  top: -12%;
-  bottom: -12%;
-  width: clamp(3px, 0.3cqw, 6px);
+  top: 0;
+  bottom: 0;
+  width: 0;
   left: calc(var(--fill, 0) * 100%);
-  transform: translateX(-50%);
-  border-radius: 99px;
-  background: var(--on-solid);
-  box-shadow: 0 0 0 2px var(--bg);
   transition: left 500ms ease;
 }
-.track-marker::after {
+.track-marker::before, .track-marker::after {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 100%;
+  left: 0;
   width: clamp(14px, 1.4cqw, 30px);
   aspect-ratio: 1.2;
   transform: translateX(-50%);
   background: var(--on-solid);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
+.track-marker::before { bottom: calc(100% + 2px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.track-marker::after { top: calc(100% + 2px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .tile[data-zone="-1"] .track-marker, .tile[data-zone="0"] .track-marker { display: none; }
 
 /* stats */
@@ -213,6 +214,7 @@
 .grid[data-dense="1"] .zmins { display: none; }
 /* One-row lanes narrower than 1000 px: the name column is tight, so names step down before they break. */
 .grid[data-compact="1"] .tile { column-gap: 4.5%; }
+.grid[data-compact="1"] .bpm .num { font-size: clamp(48px, min(70cqh, 9cqw), 340px); }
 .grid[data-compact="1"] .name { font-size: clamp(18px, min(30cqh, 3.5cqw), 100px); }
 .grid[data-compact="1"] .name[data-long="1"] { font-size: clamp(18px, min(24cqh, 2.8cqw), 80px); }
 .grid[data-compact="1"] .name[data-long="2"] { font-size: 18px; }

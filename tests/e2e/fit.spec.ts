@@ -37,14 +37,28 @@ async function problems(page: import('@playwright/test').Page) {
         const iy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
         if (ix > 2 && iy > 2) out.push(`lane ${ti} blocks ${i} and ${j} overlap`);
       }
+      // The big number keeps clear air before the zone label, so the two never read as one.
+      if (tile.closest('[data-shape="wide"]')) {
+        const num = tile.querySelector('.num')!.getBoundingClientRect();
+        const zl = tile.querySelector('.zone-head')!.getBoundingClientRect();
+        if (zl.left - num.right < 8) out.push(`lane ${ti} bpm touches zone label`);
+      }
     });
     return out;
   });
 }
 
-for (const [w, h] of SIZES) {
-  test(`lanes fit at ${w}x${h} for 1 to 8 athletes`, async ({ page }) => {
+// The wide-font runs stand in for Linux and Windows fonts, which are wider than the macOS system font.
+const RUNS = [...SIZES.map(([w, h]) => [w, h, false] as const), [1280, 720, true] as const, [1920, 1080, true] as const, [1024, 768, true] as const];
+
+for (const [w, h, wide] of RUNS) {
+  test(`lanes fit at ${w}x${h}${wide ? ' with a wide font' : ''} for 1 to 8 athletes`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
+    if (wide) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      const s = document.createElement('style');
+      s.textContent = 'body, body * { font-family: Verdana, "DejaVu Sans", sans-serif !important; }';
+      document.head.append(s);
+    }));
     await page.addInitScript((key) => localStorage.setItem('hrw.license.v1', JSON.stringify(key)), makeKey());
     await page.goto('/app/?demo&speed=20');
     await expect(page.locator('.tile')).toHaveCount(6);
@@ -54,6 +68,12 @@ for (const [w, h] of SIZES) {
     // Remove down to 1, then add back up to 8, checking each count.
     const counts = async () => page.locator('.tile').count();
     while ((await counts()) < 8) await page.locator('#btn-add').click();
+    // Long names, the case that broke mid-word on Linux fonts.
+    for (const [i, name] of [[0, 'Christopher'], [1, 'Maximiliano Rodriguez'], [2, 'Alexandrina'], [3, 'Jo']] as const) {
+      await page.locator('.tile').nth(i).locator('.tile-edit').click();
+      await page.locator('#form-athlete input[name="name"]').fill(name);
+      await page.locator('#form-athlete button[value="save"]').click();
+    }
     for (let n = 8; n >= 1; n--) {
       await expect(page.locator('.tile')).toHaveCount(n);
       await page.waitForTimeout(150);
