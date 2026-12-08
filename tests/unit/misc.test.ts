@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { isValidKey, makeKey, normalizeKey } from '../../src/license';
+import { exportFileName, sessionCsv, type SessionSummary } from '../../src/app/summary';
+import { classIntensity, DEMO_ROSTER, mulberry32, stepDemo } from '../../src/hr/demo';
+import { parseHeartRateMeasurement } from '../../src/hr/parse';
+
+describe('license keys', () => {
+  it('accepts generated keys and rejects one-character typos', () => {
+    const r = mulberry32(1);
+    for (let i = 0; i < 200; i++) {
+      const k = makeKey(r);
+      expect(isValidKey(k)).toBe(true);
+      const body = normalizeKey(k);
+      const swapped = body.slice(0, 3) + (body[3] === 'A' ? 'B' : 'A') + body.slice(4);
+      expect(isValidKey(swapped)).toBe(false);
+    }
+  });
+
+  it('tolerates lower case, spaces and O/0 or I/1 confusion', () => {
+    const k = makeKey(mulberry32(7));
+    expect(isValidKey(k.toLowerCase())).toBe(true);
+    expect(isValidKey(k.replace(/-/g, ' '))).toBe(true);
+    expect(isValidKey(k.replace(/0/g, 'O').replace(/1/g, 'I'))).toBe(true);
+  });
+
+  it('rejects junk', () => {
+    expect(isValidKey('')).toBe(false);
+    expect(isValidKey('HRW-AAAA-AAAA')).toBe(false);
+    expect(isValidKey('hello world, this is long')).toBe(false);
+  });
+
+  it('accepts keys from the owner keygen script', () => {
+    const out = execFileSync('node', ['scripts/keygen.mjs', '20'], { encoding: 'utf8' }).trim().split('\n');
+    expect(out).toHaveLength(20);
+    for (const k of out) expect(isValidKey(k)).toBe(true);
+  });
+});
+
+const summary = (demo: boolean, name = 'Maya'): SessionSummary => ({
+  id: 's1',
+  startedAt: Date.UTC(2026, 11, 8, 18, 30),
+  durationSec: 1800,
+  demo,
+  gymName: '',
+  athletes: [{
+    name, strap: 'Polar H10 1234', maxHr: 187, avgBpm: 141, peakBpm: 179,
+    zoneMinutes: [1, 2, 3, 10, 9, 5], effortMinutes: 24, kcal: 312.4, kcalRough: false,
+  }],
+});
+
+describe('CSV export', () => {
+  it('has a header and one row per athlete', () => {
+    const lines = sessionCsv(summary(false)).trim().split('\r\n');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('z3_aerobic_min');
+    expect(lines[1]).toContain('Maya');
+    expect(lines[1]).toContain('Bluetooth heart rate strap');
+    expect(lines[1]).toContain(',312,');
+  });
+
+  it('marks demo data on every row', () => {
+    const csv = sessionCsv(summary(true));
+    expect(csv).toContain('DEMO (simulated athletes, not real measurements)');
+  });
+
+  it('quotes commas and quotes, and blocks spreadsheet formulas', () => {
+    expect(sessionCsv(summary(false, 'Lee, "Jr"'))).toContain('"Lee, ""Jr"""');
+    expect(sessionCsv(summary(false, '=HYPERLINK("x")'))).toContain(`"'=HYPERLINK(""x"")"`);
+  });
+
+  it('puts DEMO in demo file names', () => {
+    expect(exportFileName(summary(true), 'csv')).toMatch(/^hr-wall_DEMO_\d{4}-\d{2}-\d{2}_\d{4}\.csv$/);
+    expect(exportFileName(summary(false), 'png')).not.toContain('DEMO');
+  });
+});
+
+describe('demo simulator', () => {
+  it('emits valid 0x2A37 packets in a realistic range for a whole class', () => {
+    const r = mulberry32(42);
+    for (const a of DEMO_ROSTER) {
+      const st = { hr: a.restHr, energyKj: 0 };
+      for (let t = 0; t < 1200; t++) {
+        const m = parseHeartRateMeasurement(stepDemo(a, st, t, 1, r));
+        expect(m.bpm).toBeGreaterThanOrEqual(40);
+        expect(m.bpm).toBeLessThanOrEqual(a.maxHr + 3);
+        expect(m.contactDetected).toBe(true);
+        expect(m.rrIntervalsMs.length).toBe(1);
+      }
+    }
+  });
+
+  it('is deterministic for a seed', () => {
+    const run = () => {
+      const r = mulberry32(5);
+      const st = { hr: 70, energyKj: 0 };
+      return Array.from({ length: 30 }, (_, t) => parseHeartRateMeasurement(stepDemo(DEMO_ROSTER[0], st, t, 1, r)).bpm);
+    };
+    expect(run()).toEqual(run());
+  });
+
+  it('alternates work and rest after the warm up', () => {
+    expect(classIntensity(0)).toBeLessThan(0.5);
+    expect(classIntensity(130)).toBe(1);
+    expect(classIntensity(165)).toBe(0.45);
+  });
+});
