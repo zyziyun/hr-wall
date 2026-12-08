@@ -32,6 +32,7 @@ interface TileEls {
   effort: HTMLElement;
   kcal: HTMLElement;
   alert: HTMLElement;
+  edit: HTMLButtonElement;
   labelKey: string;
 }
 
@@ -63,6 +64,8 @@ let lastPhaseKey = '';
 /** Athletes removed while a session was running. They still appear in the summary. */
 let departed: AthleteSummary[] = [];
 let wakeLock: { release(): Promise<void> } | null = null;
+let wakeLockPending = false;
+let wakeLockWarned = false;
 let audioCtx: AudioContext | null = null;
 
 const STALE_MS = 5000;
@@ -88,22 +91,20 @@ function buildTile(a: Athlete): TileEls {
   const effort = h('span', { class: 'effort' });
   const kcal = h('span', { class: 'kcal' });
   const alert = h('div', { class: 'tile-alert', role: 'note' });
-  const root = h('article', { class: 'tile', tabindex: '0', role: 'button', 'data-id': a.id },
+  const edit = h('button', { type: 'button', class: 'tile-edit' });
+  const root = h('div', { class: 'tile', 'data-id': a.id },
     h('header', {}, name, h('span', { class: 'badges' }, battery, status)),
     h('div', { class: 'bpm' }, bpm, h('span', { class: 'unit' }, 'bpm')),
     h('div', { class: 'pct' }, pct, zone),
     h('div', { class: 'zbar', 'aria-hidden': 'true' }, ...bar),
     h('footer', {}, effort, kcal),
     alert,
+    edit,
   );
-  root.addEventListener('click', () => openAthlete(a));
-  root.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openAthlete(a);
-    }
-  });
-  return { root, name, status, battery, bpm, pct, zone, bar, effort, kcal, alert, labelKey: '' };
+  // A transparent button covers the tile: one click target, and a short accessible name
+  // instead of a label that changes with every beat.
+  edit.addEventListener('click', () => openAthlete(a));
+  return { root, name, status, battery, bpm, pct, zone, bar, effort, kcal, alert, edit, labelKey: '' };
 }
 
 const STATUS_TEXT: Record<LinkStatus, string> = {
@@ -155,11 +156,10 @@ function renderTile(a: Athlete, t: number) {
   el.alert.hidden = !alert;
 
   // Only rewrite the label when something a listener cares about changes, not on every BPM tick.
-  const key = `${a.profile.name}|${z}|${el.status.textContent}|${alert}`;
+  const key = `${a.profile.name}|${z}|${bpm === null ? '' : Math.round(bpm / 5)}|${el.status.textContent}|${alert}`;
   if (key !== el.labelKey) {
     el.labelKey = key;
-    el.root.setAttribute('aria-label',
-      `${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `Zone ${z}, ${el.zone.textContent}` : el.status.textContent}. ${alert ? alert + '. ' : ''}Press Enter to edit.`);
+    el.edit.textContent = `Edit ${a.profile.name}${demo ? ', simulated athlete' : ''}. ${z >= 0 ? `About ${Math.round(bpm! / 5) * 5} bpm, zone ${z}, ${el.zone.textContent}` : el.status.textContent}.${alert ? ' ' + alert + '.' : ''}`;
   }
 }
 
@@ -322,13 +322,10 @@ async function readdStraps() {
     return;
   }
   if (!todo.length) return toast('Every saved strap is already on the wall.');
-  for (const d of todo) {
-    if (athletes.length >= limit()) {
-      openPro(`The free version shows up to ${CONFIG.FREE_ATHLETE_LIMIT} athletes.`);
-      break;
-    }
-    await connectDevice(d, false, true);
-  }
+  const room = Math.max(0, limit() - athletes.length);
+  if (todo.length > room) openPro(`The free version shows up to ${CONFIG.FREE_ATHLETE_LIMIT} athletes.`);
+  // Add every tile first, then connect them together, so one strap out of range does not hold up the rest.
+  await Promise.all(todo.slice(0, room).map((d) => connectDevice(d, false, true)));
 }
 
 /* ---------- demo ---------- */
@@ -447,6 +444,7 @@ function resetSession() {
   session.startedAt = 0;
   athletes.forEach((a) => a.acc.reset());
   updateButtons();
+  void syncWakeLock();
 }
 
 function updateButtons() {
@@ -465,12 +463,25 @@ function updateButtons() {
 async function syncWakeLock() {
   const want = session.state === 'running' && document.visibilityState === 'visible';
   const wl = (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void>; addEventListener(e: string, f: () => void): void }> } }).wakeLock;
-  if (want && !wakeLock && wl) {
+  if (want && !wakeLock && wl && !wakeLockPending) {
+    wakeLockPending = true;
     try {
       const lock = await wl.request('screen');
-      wakeLock = lock;
-      lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
-    } catch { /* battery saver or policy; nothing to do */ }
+      if (session.state !== 'running') {
+        // Paused or ended while the request was pending.
+        lock.release().catch(() => {});
+      } else {
+        wakeLock = lock;
+        lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
+      }
+    } catch {
+      if (!wakeLockWarned) {
+        wakeLockWarned = true;
+        toast('This laptop may dim the screen during class. Turn off sleep in power settings to be safe.', 7000);
+      }
+    } finally {
+      wakeLockPending = false;
+    }
   } else if (!want && wakeLock) {
     const l = wakeLock;
     wakeLock = null;
@@ -577,6 +588,13 @@ function openPro(reason = '') {
   $('pro-reason').textContent = reason || (store.isPro() ? 'Pro is active on this laptop. Thank you.' : 'For coaches who run this every week.');
   document.querySelectorAll('.free-limit').forEach((e) => (e.textContent = String(CONFIG.FREE_ATHLETE_LIMIT)));
   $('pro-price').textContent = CONFIG.pro.priceLabel;
+  const help = $('pro-help');
+  if (CONFIG.pro.supportEmail) {
+    help.replaceChildren('Lost your key or paid and did not get one? Email ', h('a', { href: `mailto:${CONFIG.pro.supportEmail}` }, CONFIG.pro.supportEmail), '.');
+    help.hidden = false;
+  } else {
+    help.hidden = true;
+  }
   const pay = $<HTMLAnchorElement>('pro-pay');
   if (CONFIG.pro.paypalLink) {
     pay.href = CONFIG.pro.paypalLink;
@@ -586,6 +604,7 @@ function openPro(reason = '') {
     pay.removeAttribute('href');
     pay.hidden = true;
     $('pro-pay-missing').hidden = false;
+    console.info('HR Wall: set CONFIG.pro.paypalLink in src/config.ts to turn on payments.');
   }
   $<HTMLInputElement>('pro-key').value = store.getLicense();
   $('pro-msg').textContent = store.isPro() ? 'Active.' : '';
@@ -660,7 +679,7 @@ function showSummary(s: SessionSummary, saved: boolean) {
   const t = $('summary-table');
   const head = h('tr', {}, ...['Athlete', 'Avg', 'Peak', 'Rest', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z3+ min', 'kcal'].map((x) => h('th', { scope: 'col' }, x)));
   const rows = s.athletes.map((a) => h('tr', {},
-    h('th', { scope: 'row' }, a.leftEarly ? `${a.name} (left early)` : a.name),
+    h('th', { scope: 'row' }, a.name, ...(a.leftEarly ? [h('br'), h('small', { class: 'left-early' }, 'left early')] : [])),
     h('td', {}, a.avgBpm ? String(a.avgBpm) : '--'),
     h('td', {}, a.peakBpm ? String(a.peakBpm) : '--'),
     ...a.zoneMinutes.map((m, z) => h('td', { class: `zc z${z}` }, m.toFixed(1))),
@@ -862,7 +881,7 @@ function init() {
   document.addEventListener('keydown', (e) => {
     if ((e.target as HTMLElement).closest('input, select, textarea, dialog')) return;
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-    if (e.key === ' ' && !(e.target as HTMLElement).closest('button, .tile')) {
+    if (e.key === ' ' && !(e.target as HTMLElement).closest('button, a')) {
       e.preventDefault();
       if (athletes.length || session.state !== 'idle') startPause();
     }

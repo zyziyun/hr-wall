@@ -62,7 +62,7 @@ test('free tier stops at 4 athletes, a valid key unlocks more', async ({ page })
   const pro = page.getByRole('dialog', { name: 'HR Wall Pro' });
   await expect(pro).toBeVisible();
   await expect(pro).toContainText('up to 4 athletes');
-  await expect(pro).toContainText('Payment link not set up yet');
+  await expect(pro).toContainText('Online payment opens soon');
 
   await pro.getByLabel('License key').fill('HRW-1234-5678-9ABC');
   await pro.getByRole('button', { name: 'Activate' }).click();
@@ -96,7 +96,9 @@ test('an athlete removed mid-class stays in the summary, marked as left early', 
   await page.getByRole('button', { name: 'End' }).click();
   const dlg = page.getByRole('dialog', { name: 'Session summary' });
   await expect(dlg.locator('tbody tr')).toHaveCount(4);
-  await expect(dlg.locator('tbody')).toContainText('Sam (left early)');
+  await expect(dlg.locator('tbody tr').filter({ hasText: 'Sam' })).toContainText('left early');
+  const [png] = await Promise.all([page.waitForEvent('download'), dlg.getByRole('button', { name: 'Download image' }).click()]);
+  expect(png.suggestedFilename()).toMatch(/DEMO.*png$/);
 });
 
 test('leaving demo clears simulated athletes and the banner', async ({ page }) => {

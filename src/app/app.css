@@ -20,6 +20,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--bg);
@@ -166,6 +167,9 @@ body.branded .btn.primary { background: var(--accent); border-color: var(--accen
 .tile footer { display: flex; justify-content: space-between; font-size: clamp(12px, 7cqh, 48px); font-weight: 700; opacity: 0.95; font-variant-numeric: tabular-nums; }
 .tile-alert { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.72); color: #fff; text-align: center; font-weight: 700; padding: 0.5em; font-size: clamp(11px, 5cqh, 28px); }
 .tile-alert[hidden] { display: none; }
+.tile-edit { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; border-radius: var(--radius); color: transparent; font-size: 1px; cursor: pointer; overflow: hidden; }
+.tile-edit:focus-visible { outline: 4px solid #fff; outline-offset: -4px; }
+.tile-alert { z-index: 1; pointer-events: none; }
 
 /* ---- empty state ---- */
 .empty { max-width: 1000px; margin: auto; padding: 24px; overflow: auto; }
@@ -193,20 +197,23 @@ body.branded .btn.primary { background: var(--accent); border-color: var(--accen
   position: fixed;
   left: 50%;
   top: 84px;
-  transform: translate(-50%, -12px);
+  left: auto;
+  right: 20px;
+  transform: translateY(-12px);
+  max-width: min(460px, 92vw);
   background: #f4f6fa;
   color: #111;
   padding: 12px 18px;
   border-radius: 12px;
   font-weight: 600;
-  max-width: min(640px, 92vw);
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms, transform 200ms;
   z-index: 60;
   line-height: 1.4;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show { opacity: 1; transform: none; }
+.left-early { color: var(--muted); font-weight: 600; }
 
 /* ---- dialogs ---- */
 dialog {
@@ -277,4 +284,8 @@ body.tv.idle .actions { opacity: 0; pointer-events: none; transition: opacity 30
   #summary-table .zc.z0, #summary-table .zc.z1, #summary-table .zc.z2,
   #summary-table thead th:nth-child(4), #summary-table thead th:nth-child(5), #summary-table thead th:nth-child(6) { display: none; }
   th, td { padding: 8px 5px; }
+  .toast { right: 4vw; top: auto; bottom: 16px; }
+}
+@media (max-width: 480px) {
+  #summary-table .zc, #summary-table thead th:nth-child(n+4):nth-child(-n+9) { display: none; }
 }
