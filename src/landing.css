@@ -10,7 +10,7 @@ a { color: var(--link); }
 .logo { font-weight: 850; font-size: clamp(20px, 1.4vw, 26px); color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; min-height: 48px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
 .top .main-nav { display: flex; margin-left: auto; gap: clamp(8px, 1.4vw, 24px); align-items: center; flex-wrap: wrap; }
-.main-nav a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 650; display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; }
+.main-nav a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 4px; }
 .main-nav a:not(.btn):hover { color: var(--text); }
 
 /* Language switcher: in every header, visible at every width. */
@@ -86,7 +86,7 @@ details p { color: var(--muted); margin: 0 0 18px 1.4em; }
 
 .foot { max-width: 1400px; margin: 96px auto 0; padding: 28px clamp(16px, 4vw, 64px) 48px; border-top: 1px solid var(--line); color: var(--muted); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.foot-links a, .foot a { display: inline-flex; align-items: center; min-height: 48px; }
+.foot-links a, .foot a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; }
 
 /* Guides, changelog, privacy */
 .prose { max-width: 860px; padding-top: clamp(28px, 3vw, 48px); }
