@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { makeKey } from '../../src/license';
+import { makeKey } from '../../src/core/license';
 import { installFakeBluetooth, removeBluetooth } from './fake-bluetooth';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(installFakeBluetooth);
 });
 
-const send = (page: import('@playwright/test').Page, i: number, bytes: number[]) =>
+const send = (page: import(t('@playwright/test')).Page, i: number, bytes: number[]) =>
   page.evaluate(([i, b]) => (window as any).__fake.send(i, b), [i, bytes] as const);
 
 test('pairs a strap, parses packets, survives a drop and reconnects', async ({ page }) => {
