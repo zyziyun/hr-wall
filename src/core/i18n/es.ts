@@ -297,7 +297,7 @@ export const es: Messages = {
     ],
     wallTitle: 'Qué muestra el muro',
     features: [
-      ['Se lee desde el otro lado de la sala', 'A 1920 por 1080 con cuatro atletas, la frecuencia cardiaca mide 151 px de alto y los nombres 73 px. Cada carril toma el color de la zona, así que cada cliente puede comprobar su zona en pleno burpee.'],
+      ['Se lee desde el otro lado de la sala', 'A 1920 por 1080 con cuatro atletas, la frecuencia cardiaca usa letra de 151 px y los nombres de 73 px. Cada carril toma el color de la zona, así que cada cliente puede comprobar su zona en pleno burpee.'],
       ['Zonas a la medida de cada persona', 'FC máxima según la edad con la fórmula de Tanaka, o el dato de una prueba real. Cinco zonas, del calentamiento a la máxima.'],
       ['Minutos por zona y calorías', 'Una barra de Z1 a Z5 indica en qué punto de su zona está cada persona. Los minutos se acumulan durante la clase, y una vista ordena los carriles por esfuerzo.'],
       ['Reconexión automática', 'Si una banda se mueve o un cliente va a beber agua, el carril lo indica y se reconecta sin que toques el portátil.'],

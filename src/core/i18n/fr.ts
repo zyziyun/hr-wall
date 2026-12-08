@@ -300,7 +300,7 @@ export const fr: Messages = {
     ],
     wallTitle: "Ce que montre l'écran",
     features: [
-      ['Lisible depuis le fond de la salle', "En 1920 par 1080 avec quatre athlètes, la fréquence cardiaque fait 151 px de haut et les prénoms 73 px. Chaque ligne prend la couleur de sa zone, pour que les clients se repèrent en plein burpee."],
+      ['Lisible depuis le fond de la salle', "En 1920 par 1080 avec quatre athlètes, la fréquence cardiaque s'affiche en corps 151 px et les prénoms en corps 73 px. Chaque ligne prend la couleur de sa zone, pour que les clients se repèrent en plein burpee."],
       ['Des zones adaptées à chacun', "FC max calculée d'après l'âge avec la formule de Tanaka, ou valeur issue d'un vrai test. Cinq zones, de l'échauffement au max."],
       ['Minutes par zone et calories', "Une barre de Z1 à Z5 montre où chacun se situe dans sa zone. Les minutes s'accumulent pendant le cours, et une vue classée trie les lignes par effort."],
       ['Les décrochages gérés pour vous', "Si une ceinture glisse ou qu'un client va boire, la ligne l'indique et se reconnecte sans que vous touchiez au portable."],

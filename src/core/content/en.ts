@@ -206,7 +206,7 @@ const guides: Content['guides'] = [
 
 <h2>Demo mode</h2>
 <p>Demo athletes are simulated. The demo builds real 0x2A37 packets and feeds them through the same parser as a real strap, so it tests the same code path. Everything from demo mode is labeled DEMO, including the CSV and the image.</p>
-<p>The code is open on <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. The math lives in <code>src/hr/zones.ts</code> and <code>src/hr/session.ts</code>, with unit tests for each rule.</p>
+<p>The code is open on <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. The math lives in <code>src/core/hr/zones.ts</code> and <code>src/core/hr/session.ts</code>, with unit tests for each rule.</p>
 `,
   },
 ];
@@ -219,6 +219,7 @@ const changelog: Content['changelog'] = [
       'The site and the wall now come in English, Chinese, French and Spanish. Pick a language at the top of any page and the choice is remembered.',
       'Colors come from the Radix Colors scales, with contrast checked by tests so every text and button meets WCAG.',
       'Heart rate parsing, zone math and all copy now live in a core module with no browser code, ready for a future iPhone and iPad app.',
+      'Lanes size themselves to the screen: long names shrink to fit instead of breaking mid-word, and the heart rate never runs into the zone label.',
     ],
   },
   {

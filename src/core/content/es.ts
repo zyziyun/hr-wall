@@ -204,7 +204,7 @@ const guides: Content['guides'] = [
 
 <h2>Modo demo</h2>
 <p>Los atletas de la demo son simulados. La demo genera paquetes 0x2A37 reales y los pasa por el mismo analizador que una banda real, así que pone a prueba el mismo código. Todo lo que sale del modo demo va marcado como DEMO, también el CSV y la imagen.</p>
-<p>El código está abierto en <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. Los cálculos están en <code>src/hr/zones.ts</code> y <code>src/hr/session.ts</code>, con pruebas unitarias para cada regla.</p>
+<p>El código está abierto en <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. Los cálculos están en <code>src/core/hr/zones.ts</code> y <code>src/core/hr/session.ts</code>, con pruebas unitarias para cada regla.</p>
 `,
   },
 ];
@@ -217,6 +217,7 @@ const changelog: Content['changelog'] = [
       'El sitio y el muro ya están disponibles en inglés, chino, francés y español. Elige un idioma en la parte superior de cualquier página y se recordará tu elección.',
       'Los colores salen de las escalas de Radix Colors, con el contraste verificado con pruebas automáticas para que todo el texto y los botones cumplan WCAG.',
       'La lectura de la frecuencia cardiaca, el cálculo de zonas y todos los textos están ahora en un módulo central sin código de navegador, listo para una futura app de iPhone y iPad.',
+      'Los carriles se adaptan a la pantalla: los nombres largos se reducen en lugar de cortarse a mitad de palabra, y la frecuencia cardiaca ya no se monta sobre el nombre de la zona.',
     ],
   },
   {

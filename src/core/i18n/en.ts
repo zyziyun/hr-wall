@@ -300,7 +300,7 @@ export const en = {
     ],
     wallTitle: 'What the wall shows',
     features: [
-      ['Readable from across the room', 'At 1920 by 1080 with four athletes, heart rate is 151 px tall and names are 73 px. Each lane takes the zone color, so clients can check themselves mid burpee.'],
+      ['Readable from across the room', 'At 1920 by 1080 with four athletes, heart rate is set at a 151 px font size and names at 73 px. Each lane takes the zone color, so clients can check themselves mid burpee.'],
       ['Zones that match the person', 'Max HR from age with the Tanaka formula, or a number from a real test. Five zones, from warm up to max.'],
       ['Zone minutes and calories', 'A Z1 to Z5 track shows where each person sits inside their zone. Minutes build up as the class runs, and a rank view orders lanes by effort.'],
       ['Drops handled for you', 'If a strap slips or a client walks to the water fountain, the lane says so and reconnects without you touching the laptop.'],

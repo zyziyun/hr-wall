@@ -203,7 +203,7 @@ const guides: Content['guides'] = [
 
 <h2>演示模式</h2>
 <p>演示学员是模拟的。演示模式会生成真实格式的 0x2A37 数据包，送进和真实心率带相同的解析器，所以走的是同一条代码路径。演示模式产生的所有内容都标有 DEMO，CSV 和图片也一样。</p>
-<p>代码开源在 <a href="https://github.com/zyziyun/hr-wall">GitHub</a> 上。计算逻辑在 <code>src/hr/zones.ts</code> 和 <code>src/hr/session.ts</code> 里，每条规则都有单元测试。</p>
+<p>代码开源在 <a href="https://github.com/zyziyun/hr-wall">GitHub</a> 上。计算逻辑在 <code>src/core/hr/zones.ts</code> 和 <code>src/core/hr/session.ts</code> 里，每条规则都有单元测试。</p>
 `,
   },
 ];
@@ -216,6 +216,7 @@ const changelog: Content['changelog'] = [
       '网站和心率墙现在支持英文、中文、法文和西班牙文。在任意页面顶部切换语言，下次打开会记住。',
       '配色改用 Radix Colors 色阶，用测试检查对比度，所有文字和按钮都符合 WCAG。',
       '心率解析、区间计算和所有文案都移到了一个不含浏览器代码的核心模块里，为以后的 iPhone 和 iPad app 做准备。',
+      '跑道会按屏幕大小自动排版：名字太长会缩小字号，不会从单词中间断开，心率数字也不会再压到区间标签上。',
     ],
   },
   {

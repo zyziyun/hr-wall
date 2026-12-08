@@ -30,11 +30,11 @@ Static site, no backend. Vite and plain TypeScript, no framework. Everything sta
 
 | File | What it does |
 |---|---|
-| `src/hr/parse.ts` | 0x2A37 parser: 8 and 16 bit HR, contact flags, energy expended, RR intervals. Plus an encoder used by demo mode and tests. |
-| `src/hr/ble.ts` | One `Strap` per device: GATT connect with timeout, notifications, battery read, reconnect with backoff (0.5 s to 15 s, forever, "lost" after 60 s). |
-| `src/hr/zones.ts` | Max HR (Tanaka, or a measured override), 5 zones on % of max, calories (Keytel 2005). |
-| `src/hr/session.ts` | Zone time and calorie accumulation. Gaps over 5 s and paused time are never credited. |
-| `src/hr/demo.ts` | Simulated athletes that emit real 0x2A37 bytes through the same parser. |
+| `src/core/hr/parse.ts` | 0x2A37 parser: 8 and 16 bit HR, contact flags, energy expended, RR intervals. Plus an encoder used by demo mode and tests. |
+| `src/app/ble.ts` | One `Strap` per device: GATT connect with timeout, notifications, battery read, reconnect with backoff (0.5 s to 15 s, forever, "lost" after 60 s). |
+| `src/core/hr/zones.ts` | Max HR (Tanaka, or a measured override), 5 zones on % of max, calories (Keytel 2005). |
+| `src/core/hr/session.ts` | Zone time and calorie accumulation. Gaps over 5 s and paused time are never credited. |
+| `src/core/hr/demo.ts` | Simulated athletes that emit real 0x2A37 bytes through the same parser. |
 | `src/app/` | The wall UI, dialogs, CSV and PNG export, localStorage. |
 | `src/config.ts` | PayPal link, affiliate links, analytics and AdSense ids. All empty by default. |
 
