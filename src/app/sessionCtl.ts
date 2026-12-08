@@ -1,12 +1,12 @@
 import { track } from '../analytics';
-import { now } from '../clock';
-import { intervalPhase } from '../hr/intervals';
-import { formatDuration } from '../hr/session';
-import { maxHrFor } from '../hr/zones';
+import { now } from '../core/clock';
+import { intervalPhase } from '../core/hr/intervals';
+import { formatDuration } from '../core/hr/session';
+import { maxHrFor } from '../core/hr/zones';
 import { $, toast } from './dom';
 import { app, athletes, elapsedMs, session } from './state';
 import * as store from './store';
-import { summarizeAthlete } from './summary';
+import { summarizeAthlete } from '../core/summary';
 import { showSummary } from './summaryView';
 import { applyRanking, renderTile } from './tiles';
 

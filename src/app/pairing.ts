@@ -1,7 +1,7 @@
 import { track } from '../analytics';
-import { CONFIG } from '../config';
-import { bluetoothSupport, chooseStrap, rememberedStraps, Strap } from '../hr/ble';
-import type { Profile } from '../hr/zones';
+import { CONFIG } from '../core/config';
+import { bluetoothSupport, chooseStrap, rememberedStraps, Strap } from './ble';
+import type { Profile } from '../core/hr/zones';
 import { addAthlete, defaultName, ingest, removeAthlete, setStatus } from './athletes';
 import { addDemoAthlete } from './demoRunner';
 import { openAthlete, openCheck } from './dialogs';

@@ -1,8 +1,8 @@
 import { track } from '../analytics';
-import { CONFIG } from '../config';
-import { now, setSpeed } from '../clock';
-import { DEMO_ROSTER, inDropout, mulberry32, stepDemo } from '../hr/demo';
-import { parseHeartRateMeasurement } from '../hr/parse';
+import { CONFIG } from '../core/config';
+import { now, setSpeed } from '../core/clock';
+import { DEMO_ROSTER, inDropout, mulberry32, stepDemo } from '../core/hr/demo';
+import { parseHeartRateMeasurement } from '../core/hr/parse';
 import { addAthlete, ingest, removeAthlete, setStatus } from './athletes';
 import { $, toast } from './dom';
 import { openPro } from './pro';

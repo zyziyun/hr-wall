@@ -1,12 +1,12 @@
-import { ZONE_NAMES } from '../hr/zones';
+import { ZONE_NAMES } from '../core/hr/zones';
 import { dlg } from './dialogs';
-import { $, download, h } from './dom';
+import { $, csvBlob, download, h } from './dom';
 import { openPro } from './pro';
 import { renderShareImage } from './shareImage';
 import { app } from './state';
 import * as store from './store';
-import { byEffort, classLength, csvBlob, exportFileName, type AthleteSummary, type SessionSummary } from './summary';
-import { hueFor, initialsFor } from './tiles';
+import { byEffort, classLength, exportFileName, type AthleteSummary, type SessionSummary } from '../core/summary';
+import { initialsFor } from './tiles';
 
 const when = (ms: number) => new Date(ms).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -19,7 +19,7 @@ function card(a: AthleteSummary) {
       h('dt', { class: `z${i + 1}`, title: ZONE_NAMES[i + 1] }, `Z${i + 1}`),
       h('dd', {}, m.toFixed(1)),
     ]));
-  return h('article', { class: 'sum-card', style: `--hue:${hueFor(a.name)}` },
+  return h('article', { class: 'sum-card' },
     h('header', {},
       h('span', { class: 'avatar', 'aria-hidden': 'true' }, initialsFor(a.name)),
       h('h3', {}, a.name),

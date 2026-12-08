@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { encodeHeartRateMeasurement, HeartRateParseError, parseHeartRateMeasurement } from '../../src/hr/parse';
+import { encodeHeartRateMeasurement, HeartRateParseError, parseHeartRateMeasurement } from '../../src/core/hr/parse';
 
 /**
  * Byte fixtures built field by field from the Heart Rate Measurement layout in the

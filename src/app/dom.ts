@@ -1,3 +1,4 @@
+import { sessionCsv, type SessionSummary } from '../core/summary';
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => {
   const el = document.getElementById(id);
   if (!el) throw new Error(`missing #${id}`);
@@ -34,4 +35,9 @@ export function download(name: string, blob: Blob) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/** CSV as a Blob with a UTF-8 BOM, so Excel shows accented names correctly. */
+export function csvBlob(s: SessionSummary): Blob {
+  return new Blob(['\uFEFF' + sessionCsv(s)], { type: 'text/csv;charset=utf-8' });
 }

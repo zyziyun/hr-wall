@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Accumulator, averageBpm, effortMinutes, formatDuration, MAX_SAMPLE_GAP_MS } from '../../src/hr/session';
-import { kcalPerMinute, type Profile } from '../../src/hr/zones';
-import { intervalPhase } from '../../src/hr/intervals';
+import { Accumulator, averageBpm, effortMinutes, formatDuration, MAX_SAMPLE_GAP_MS } from '../../src/core/hr/session';
+import { kcalPerMinute, type Profile } from '../../src/core/hr/zones';
+import { intervalPhase } from '../../src/core/hr/intervals';
 
 const profile: Profile = { name: 'A', age: null, maxHrOverride: 200, weightKg: 70, sex: 'male' };
 const acc = () => new Accumulator(() => profile);

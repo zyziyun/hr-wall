@@ -1,5 +1,5 @@
-import { averageBpm, effortMinutes, type AthleteStats } from '../hr/session';
-import { calorieInputsComplete, ZONE_NAMES, type Profile } from '../hr/zones';
+import { averageBpm, effortMinutes, type AthleteStats } from './hr/session';
+import { calorieInputsComplete, ZONE_NAMES, type Profile } from './hr/zones';
 
 export interface AthleteSummary {
   name: string;
@@ -80,10 +80,6 @@ export function localIso(ts: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(off / 60)}:${pad(off % 60)}`;
 }
 
-/** CSV as a Blob with a UTF-8 BOM, so Excel shows accented names correctly. */
-export function csvBlob(s: SessionSummary): Blob {
-  return new Blob(['\uFEFF' + sessionCsv(s)], { type: 'text/csv;charset=utf-8' });
-}
 
 export function exportFileName(s: SessionSummary, ext: string): string {
   const d = new Date(s.startedAt);

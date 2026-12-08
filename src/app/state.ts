@@ -1,11 +1,11 @@
-import { CONFIG } from '../config';
-import { now } from '../clock';
-import type { LinkStatus, Strap } from '../hr/ble';
-import type { DemoAthlete, DemoState } from '../hr/demo';
-import type { Accumulator } from '../hr/session';
-import type { Profile } from '../hr/zones';
+import { CONFIG } from '../core/config';
+import { now } from '../core/clock';
+import type { LinkStatus, Strap } from './ble';
+import type { DemoAthlete, DemoState } from '../core/hr/demo';
+import type { Accumulator } from '../core/hr/session';
+import type { Profile } from '../core/hr/zones';
 import * as store from './store';
-import type { AthleteSummary, SessionSummary } from './summary';
+import type { AthleteSummary, SessionSummary } from '../core/summary';
 
 export type Source =
   | { kind: 'ble'; strap: Strap }

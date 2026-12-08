@@ -1,6 +1,7 @@
-import type { Profile } from '../hr/zones';
-import type { SessionSummary } from './summary';
-import { isValidKey } from '../license';
+import { color } from '../core/tokens';
+import type { Profile } from '../core/hr/zones';
+import type { SessionSummary } from '../core/summary';
+import { isValidKey } from '../core/license';
 
 /** All persistence is localStorage on this device. Nothing leaves the browser. */
 const K = {
@@ -63,7 +64,7 @@ export interface Brand {
   logo: string;
 }
 
-export const DEFAULT_BRAND: Brand = { gymName: '', accent: '#ff5a36', logo: '' };
+export const DEFAULT_BRAND: Brand = { gymName: '', accent: color.accent, logo: '' };
 
 export function getBrand(): Brand {
   return { ...DEFAULT_BRAND, ...read<Partial<Brand>>(K.brand, {}) };

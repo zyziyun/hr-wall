@@ -1,6 +1,6 @@
-import type { LinkStatus } from '../hr/ble';
-import { effortMinutes } from '../hr/session';
-import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor, ZONE_NAMES } from '../hr/zones';
+import type { LinkStatus } from './ble';
+import { effortMinutes } from '../core/hr/session';
+import { calorieInputsComplete, maxHrFor, percentOfMax, zoneFor, ZONE_NAMES } from '../core/hr/zones';
 import { $, h } from './dom';
 import { app, athletes, STALE_MS, type Athlete, type TileEls } from './state';
 
@@ -16,13 +16,6 @@ const STATUS_TEXT: Record<LinkStatus, string> = {
   lost: 'Lost, still trying',
   closed: 'Removed',
 };
-
-/** A stable hue per name, so each person keeps their color mark between classes. */
-export function hueFor(name: string): number {
-  let x = 0;
-  for (const ch of name) x = (x * 31 + ch.charCodeAt(0)) % 360;
-  return x;
-}
 
 export function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -80,7 +73,6 @@ export function renderTile(a: Athlete, t: number) {
   el.root.dataset.id = a.id;
   el.root.dataset.zone = String(z);
   el.root.dataset.status = showBpm ? 'live' : a.status === 'live' ? 'stale' : a.status;
-  el.root.style.setProperty('--hue', String(hueFor(a.profile.name)));
   // 0 at 50% of max, 1 at 100%: the marker's position on the Z1 to Z5 track
   el.root.style.setProperty('--fill', pct !== null ? String(Math.max(0, Math.min(1, (pct - 50) / 50))) : '0');
 

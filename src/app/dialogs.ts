@@ -1,5 +1,5 @@
-import { now } from '../clock';
-import type { Sex } from '../hr/zones';
+import { now } from '../core/clock';
+import type { Sex } from '../core/hr/zones';
 import { renderCheck } from './check';
 import { $ } from './dom';
 import { sound } from './sessionCtl';

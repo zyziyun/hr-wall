@@ -1,6 +1,7 @@
+import { color } from '../core/tokens';
 import { track } from '../analytics';
-import { CONFIG } from '../config';
-import { formatKey, isValidKey, normalizeKey } from '../license';
+import { CONFIG } from '../core/config';
+import { formatKey, isValidKey, normalizeKey } from '../core/license';
 import { dlg } from './dialogs';
 import { $, h, toast } from './dom';
 import * as store from './store';
@@ -86,8 +87,8 @@ export function clearLogo() {
 export function applyBrand() {
   const pro = store.isPro();
   const b = store.getBrand();
-  document.documentElement.style.setProperty('--accent', pro ? b.accent : '#ff5a36');
-  document.body.classList.toggle('branded', pro && !!b.accent && b.accent.toLowerCase() !== '#ff5a36');
+  document.documentElement.style.setProperty('--accent', pro ? b.accent : color.accent);
+  document.body.classList.toggle('branded', pro && !!b.accent && b.accent.toLowerCase() !== color.accent.toLowerCase());
   $('brand-name').textContent = pro && b.gymName ? b.gymName : 'HR Wall';
   const logo = $<HTMLImageElement>('brand-logo');
   logo.hidden = !(pro && b.logo);

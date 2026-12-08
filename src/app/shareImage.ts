@@ -1,5 +1,6 @@
-import { ZONE_COLORS } from '../hr/zones';
-import { byEffort, classLength, type SessionSummary } from './summary';
+import { ZONE_COLORS } from '../core/hr/zones';
+import { color } from '../core/tokens';
+import { byEffort, classLength, type SessionSummary } from '../core/summary';
 import type { Brand } from './store';
 
 const W = 1080;
@@ -31,19 +32,19 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
   c.width = W;
   c.height = H;
   const ctx = c.getContext('2d')!;
-  const accent = opts.pro && brand.accent ? brand.accent : '#ff5a36';
+  const accent = opts.pro && brand.accent ? brand.accent : color.accent;
   const font = (w: number, px: number) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
 
-  ctx.fillStyle = '#0d0f14';
+  ctx.fillStyle = color.bg;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = accent;
   ctx.fillRect(0, 0, W, 10);
 
   let y = 40;
   if (s.demo) {
-    ctx.fillStyle = '#ffd23f';
+    ctx.fillStyle = color.warn;
     ctx.fillRect(0, 10, W, 70);
-    ctx.fillStyle = '#111';
+    ctx.fillStyle = color.onBright;
     ctx.font = font(800, 30);
     ctx.textBaseline = 'middle';
     ctx.fillText('DEMO DATA: simulated athletes, not real measurements', 48, 45);
@@ -59,11 +60,11 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.drawImage(logo, x, y, lw, lh);
     x += lw + 24;
   }
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = color.text;
   ctx.font = font(800, 54);
   const title = (opts.pro && brand.gymName) || 'Class summary';
   ctx.fillText(fit(ctx, title, W - x - 48), x, y);
-  ctx.fillStyle = '#9aa3b2';
+  ctx.fillStyle = color.muted;
   ctx.font = font(500, 30);
   const d = new Date(s.startedAt);
   const when = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' +
@@ -72,7 +73,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
 
   y = top - 40;
   ctx.font = font(600, 22);
-  ctx.fillStyle = '#6b7385';
+  ctx.fillStyle = color.muted;
   ctx.fillText('AVG', 520, y);
   ctx.fillText('PEAK', 640, y);
   ctx.fillText('Z3+ MIN', 770, y);
@@ -80,14 +81,14 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
 
   for (const a of byEffort(s.athletes)) {
     y += 40;
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = color.text;
     ctx.font = font(700, 40);
     ctx.fillText(fit(ctx, a.name, 440), 48, y);
     if (a.leftEarly) {
       ctx.font = font(700, 28);
-      ctx.fillStyle = '#c3cad6';
+      ctx.fillStyle = color.muted;
       ctx.fillText('left early', 48, y + 46);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = color.text;
     }
     ctx.font = font(700, 40);
     ctx.fillText(a.avgBpm ? String(a.avgBpm) : '--', 520, y);
@@ -96,7 +97,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.fillText((a.kcalRough ? '~' : '') + String(Math.round(a.kcal)), 930, y);
     const total = a.zoneMinutes.reduce((p, q) => p + q, 0);
     const bx = 48, by = y + 62, bw = W - 96, bh = 22;
-    ctx.fillStyle = '#1c2029';
+    ctx.fillStyle = color.panel2;
     ctx.fillRect(bx, by, bw, bh);
     if (total > 0) {
       let cx = bx;
@@ -112,21 +113,21 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
 
   y = H - 100;
   ctx.font = font(500, 22);
-  ctx.fillStyle = '#6b7385';
+  ctx.fillStyle = color.muted;
   const kx = 48;
   ['Rest', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5'].forEach((label, z) => {
     const lx = kx + z * 110;
     ctx.fillStyle = ZONE_COLORS[z];
     ctx.fillRect(lx, y + 4, 18, 18);
-    ctx.fillStyle = '#9aa3b2';
+    ctx.fillStyle = color.muted;
     ctx.fillText(label, lx + 26, y);
   });
   if (s.athletes.some((a) => a.kcalRough)) {
-    ctx.fillStyle = '#6b7385';
+    ctx.fillStyle = color.muted;
     ctx.fillText('~ rough calories, profile incomplete', 720, y);
   }
   if (!opts.pro) {
-    ctx.fillStyle = '#6b7385';
+    ctx.fillStyle = color.muted;
     ctx.font = font(600, 24);
     ctx.fillText('Made with HR Wall  ·  hrwall.vercel.app', 48, H - 50);
   }
@@ -136,7 +137,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.translate(W / 2, H / 2);
     ctx.rotate(-Math.PI / 7);
     ctx.font = font(900, 150);
-    ctx.fillStyle = 'rgba(255, 210, 63, 0.12)';
+    ctx.fillStyle = `${color.warn}1f`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('DEMO DATA', 0, 0);

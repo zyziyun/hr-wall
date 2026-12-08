@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calorieInputsComplete, DEFAULT_MAX_HR, estimateMaxHr, kcalPerMinute, maxHrFor, percentOfMax, zoneFor, zoneForPercent,
   type Profile,
-} from '../../src/hr/zones';
+} from '../../src/core/hr/zones';
 
 const base: Profile = { name: 'A', age: 30, maxHrOverride: null, weightKg: 70, sex: 'male' };
 

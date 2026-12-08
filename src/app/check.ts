@@ -1,4 +1,4 @@
-import { adapterAvailable, bluetoothSupport } from '../hr/ble';
+import { adapterAvailable, bluetoothSupport } from './ble';
 import { h } from './dom';
 
 const REASONS: Record<string, string> = {

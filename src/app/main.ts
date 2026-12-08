@@ -3,12 +3,12 @@ import { removeAthlete } from './athletes';
 import { renderCheck } from './check';
 import { startDemo, leaveDemo } from './demoRunner';
 import { closeAthlete, dlg, editingAthlete, openCheck, openIntervals, saveIntervals } from './dialogs';
-import { $, download, toast } from './dom';
+import { $, csvBlob, download, toast } from './dom';
 import { pairStrap, readdStraps } from './pairing';
 import { activatePro, applyBrand, clearLogo, openBrand, openPro, saveBrand } from './pro';
 import { endSession, loop, resetSession, startPause, syncWakeLock, updateButtons } from './sessionCtl';
 import { app, athletes, params, session } from './state';
-import { csvBlob, exportFileName } from './summary';
+import { exportFileName } from '../core/summary';
 import { openHistory, shareSummary, summaryImage } from './summaryView';
 import { applyRanking, layoutGrid } from './tiles';
 

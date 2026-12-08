@@ -1,12 +1,12 @@
-import { now } from '../clock';
-import type { LinkStatus } from '../hr/ble';
-import { Accumulator } from '../hr/session';
-import { maxHrFor, type Profile } from '../hr/zones';
+import { now } from '../core/clock';
+import type { LinkStatus } from './ble';
+import { Accumulator } from '../core/hr/session';
+import { maxHrFor, type Profile } from '../core/hr/zones';
 import { openAthlete } from './dialogs';
 import { $ } from './dom';
 import { updateButtons } from './sessionCtl';
 import { app, athletes, session, type Athlete, type Source } from './state';
-import { summarizeAthlete } from './summary';
+import { summarizeAthlete } from '../core/summary';
 import { applyRanking, buildTile, layoutGrid, renderTile } from './tiles';
 
 const BRAND_NAMES = /^(polar|wahoo|tickr|hrm|coospo|garmin|heart)/i;
