@@ -91,3 +91,14 @@ export function exportFileName(s: SessionSummary, ext: string): string {
   const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
   return `hr-wall_${s.demo ? 'DEMO_' : ''}${stamp}.${ext}`;
 }
+
+/** Class length for people, not for a stopwatch: "42 min", or "1 h 05 min". */
+export function classLength(sec: number) {
+  const m = Math.round(sec / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+}
+
+/** Athletes ordered by minutes in Z3 and up, highest first, the order the summary and image use. */
+export function byEffort(list: AthleteSummary[]) {
+  return [...list].sort((x, y) => y.effortMinutes - x.effortMinutes);
+}

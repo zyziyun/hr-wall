@@ -1,6 +1,5 @@
 import { ZONE_COLORS } from '../hr/zones';
-import { formatDuration } from '../hr/session';
-import type { SessionSummary } from './summary';
+import { byEffort, classLength, type SessionSummary } from './summary';
 import type { Brand } from './store';
 
 const W = 1080;
@@ -69,7 +68,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
   const d = new Date(s.startedAt);
   const when = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' +
     d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  ctx.fillText(`${when}  ·  ${formatDuration(s.durationSec)} class  ·  ${s.athletes.length} athlete${s.athletes.length === 1 ? '' : 's'}`, x, y + 70);
+  ctx.fillText(`${when}  ·  ${classLength(s.durationSec)} class  ·  ${s.athletes.length} athlete${s.athletes.length === 1 ? '' : 's'}`, x, y + 70);
 
   y = top - 40;
   ctx.font = font(600, 22);
@@ -79,7 +78,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
   ctx.fillText('Z3+ MIN', 770, y);
   ctx.fillText('KCAL', 930, y);
 
-  for (const a of s.athletes) {
+  for (const a of byEffort(s.athletes)) {
     y += 40;
     ctx.fillStyle = '#fff';
     ctx.font = font(700, 40);
@@ -94,7 +93,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.fillText(a.avgBpm ? String(a.avgBpm) : '--', 520, y);
     ctx.fillText(a.peakBpm ? String(a.peakBpm) : '--', 640, y);
     ctx.fillText(a.effortMinutes.toFixed(1), 770, y);
-    ctx.fillText(String(Math.round(a.kcal)) + (a.kcalRough ? '*' : ''), 930, y);
+    ctx.fillText((a.kcalRough ? '~' : '') + String(Math.round(a.kcal)), 930, y);
     const total = a.zoneMinutes.reduce((p, q) => p + q, 0);
     const bx = 48, by = y + 62, bw = W - 96, bh = 22;
     ctx.fillStyle = '#1c2029';
@@ -124,7 +123,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
   });
   if (s.athletes.some((a) => a.kcalRough)) {
     ctx.fillStyle = '#6b7385';
-    ctx.fillText('* rough calories, profile incomplete', 720, y);
+    ctx.fillText('~ rough calories, profile incomplete', 720, y);
   }
   if (!opts.pro) {
     ctx.fillStyle = '#6b7385';

@@ -5,15 +5,10 @@ import { openPro } from './pro';
 import { renderShareImage } from './shareImage';
 import { app } from './state';
 import * as store from './store';
-import { csvBlob, exportFileName, type AthleteSummary, type SessionSummary } from './summary';
+import { byEffort, classLength, csvBlob, exportFileName, type AthleteSummary, type SessionSummary } from './summary';
 import { hueFor, initialsFor } from './tiles';
 
 const when = (ms: number) => new Date(ms).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-/** Class length for people, not for a stopwatch: "42 min", or "1 h 05 min". */
-export function classLength(sec: number) {
-  const m = Math.round(sec / 60);
-  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
-}
 
 function card(a: AthleteSummary) {
   const total = a.zoneMinutes.slice(1).reduce((p, q) => p + q, 0);
@@ -39,8 +34,7 @@ function card(a: AthleteSummary) {
 
 export function showSummary(s: SessionSummary, saved: boolean) {
   $('summary-meta').textContent = `${when(s.startedAt)} · ${classLength(s.durationSec)} · ${s.athletes.length} athlete${s.athletes.length === 1 ? '' : 's'}${s.demo ? ' · DEMO, simulated data' : ''}`;
-  const ranked = [...s.athletes].sort((x, y) => y.effortMinutes - x.effortMinutes);
-  $('summary-cards').replaceChildren(...ranked.map(card));
+  $('summary-cards').replaceChildren(...byEffort(s.athletes).map(card));
   const notes: string[] = ['Zone numbers are minutes. Cards are sorted by minutes in Z3 and up.'];
   if (s.athletes.some((a) => a.kcalRough)) notes.push('~ means rough calories. Add age, weight and sex on the tile for a better estimate.');
   if (saved) notes.push('Saved to session history on this laptop.');

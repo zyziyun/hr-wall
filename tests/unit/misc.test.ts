@@ -118,3 +118,18 @@ describe('demo simulator', () => {
     expect(classIntensity(165)).toBe(0.45);
   });
 });
+
+describe('summary helpers', () => {
+  it('classLength reads like a person would say it', async () => {
+    const { classLength } = await import('../../src/app/summary');
+    expect(classLength(29)).toBe('0 min');
+    expect(classLength(42 * 60 + 20)).toBe('42 min');
+    expect(classLength(65 * 60)).toBe('1 h 05 min');
+  });
+  it('byEffort sorts by minutes in Z3 and up without touching the input', async () => {
+    const { byEffort } = await import('../../src/app/summary');
+    const list = [{ name: 'a', effortMinutes: 1 }, { name: 'b', effortMinutes: 3 }, { name: 'c', effortMinutes: 2 }] as never[];
+    expect(byEffort(list).map((x: { name: string }) => x.name)).toEqual(['b', 'c', 'a']);
+    expect((list as { name: string }[]).map((x) => x.name)).toEqual(['a', 'b', 'c']);
+  });
+});
