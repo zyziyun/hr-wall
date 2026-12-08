@@ -24,7 +24,6 @@ export interface Profile {
 
 export const DEFAULT_MAX_HR = 190;
 export const ZONE_LOWER_BOUNDS = [0, 50, 60, 70, 80, 90] as const;
-export const ZONE_NAMES = ['Resting', 'Warm up', 'Easy', 'Aerobic', 'Threshold', 'Max'] as const;
 /** Bar and legend colors. */
 export const ZONE_COLORS = zoneColors;
 /** Darker lane and chip backgrounds, each at least 4.5:1 against white text. Both from src/core/tokens.ts. */

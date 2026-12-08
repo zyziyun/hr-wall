@@ -1,8 +1,11 @@
-// Content for the guide pages and the changelog. build-pages.mjs turns these into HTML.
+// English content for the guide pages, the changelog and the privacy page. build-pages.mjs turns these into HTML.
+// zh.ts, fr.ts and es.ts mirror this file with the same slugs, dates and structure.
 // Rules for this copy: no em dashes, plain sentences, every number either measured in this
 // repo or cited to its source.
 
-export const guides = [
+import type { Content } from './types';
+
+const guides: Content['guides'] = [
   {
     slug: 'tv-setup',
     title: 'Put a live heart rate wall on the gym TV',
@@ -208,7 +211,16 @@ export const guides = [
   },
 ];
 
-export const changelog = [
+const changelog: Content['changelog'] = [
+  {
+    date: '2026-12-08',
+    title: 'Four languages and a new color system',
+    items: [
+      'The site and the wall now come in English, Chinese, French and Spanish. Pick a language at the top of any page and the choice is remembered.',
+      'Colors come from the Radix Colors scales, with contrast checked by tests so every text and button meets WCAG.',
+      'Heart rate parsing, zone math and all copy now live in a core module with no browser code, ready for a future iPhone and iPad app.',
+    ],
+  },
   {
     date: '2026-12-08',
     title: 'A wall built for the TV',
@@ -233,3 +245,32 @@ export const changelog = [
     ],
   },
 ];
+
+const privacy = `
+    <h2>The short version</h2>
+    <p>Heart rate data goes from the strap to your browser and stays on that laptop. HR Wall has no accounts and no server that receives heart rate, names or sessions.</p>
+    <h2>What is stored on your laptop</h2>
+    <ul>
+      <li>Names, ages, weights, sex and max HR you type for each strap, stored with the strap's Bluetooth ID and model name, so they come back next class.</li>
+      <li>Your interval timer settings.</li>
+      <li>Your Pro license key and branding, if you use Pro.</li>
+      <li>Session summaries, if you use Pro history.</li>
+    </ul>
+    <p>All of it sits in the browser's local storage for this site. Clearing site data in Chrome or Edge deletes it. CSV and image exports are files you download and control.</p>
+    <h2>Bluetooth</h2>
+    <p>Chrome shows its own picker before the site can talk to any strap. HR Wall only asks for the heart rate service and, where available, battery level. It cannot see other Bluetooth devices.</p>
+    <h2>Analytics</h2>
+    <p>If analytics are turned on, the site uses Plausible, which does not use cookies and does not collect personal data. It counts page views and a few events such as "demo started" or "session ended", with the number of athletes and minutes. Never names or heart rates.</p>
+    <h2>Hosting</h2>
+    <p>The site is hosted on Vercel. Like any web host, Vercel keeps short request logs that include IP addresses and browser type. Those logs never contain heart rate or names, because the page never sends them.</p>
+    <h2>Ads</h2>
+    <p>The landing page has one ad slot that is switched off today. If it is switched on, Google AdSense may set cookies on the landing page to serve and measure ads, as described in Google's own privacy policy. Ads never appear on the wall itself.</p>
+    <h2>Payments</h2>
+    <p>Pro is paid through PayPal. PayPal handles the payment and shares your email with the seller so a license key can be sent. Card details never reach HR Wall.</p>
+    <h2>Health data</h2>
+    <p>HR Wall is not a medical device. If you coach minors, get consent from parents or the school before entering names, and consider using first names or numbers only.</p>
+    <h2>Contact</h2>
+    <p>Questions: open an issue on <a href="https://github.com/zyziyun/hr-wall/issues">GitHub</a>.</p>
+`;
+
+export const content: Content = { guides, changelog, privacy, privacyUpdated: '2026-12-08' };

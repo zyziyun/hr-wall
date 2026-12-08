@@ -10,8 +10,6 @@ export const CONFIG = {
   FREE_ATHLETE_LIMIT: 4,
 
   pro: {
-    /** Suggested price shown on the upgrade dialog. */
-    priceLabel: '$39 a year',
     /**
      * PayPal payment link, for example https://www.paypal.com/ncp/payment/XXXX
      * or https://paypal.me/yourname/39. Placeholder until the owner sets it.
@@ -22,15 +20,15 @@ export const CONFIG = {
   },
 
   /**
-   * Recommended straps. `url` is the owner's affiliate link; empty means the list shows
+   * Recommended straps. The note for each `key` lives in the i18n messages. `url` is the owner's affiliate link; empty means the list shows
    * the product without a buy link. Never put a non-affiliate link here pretending to be one.
    */
   straps: [
-    { name: 'Polar H10', note: 'Very steady signal, accepts two connections at once', url: '' },
-    { name: 'Polar H9', note: 'Cheaper sibling of the H10', url: '' },
-    { name: 'Wahoo TICKR', note: 'Common in spin studios', url: '' },
-    { name: 'Coospo H6 / H808S', note: 'Budget pick, standard Bluetooth', url: '' },
-    { name: 'Garmin HRM-Dual', note: 'Bluetooth side works; ANT+ is not used here', url: '' },
+    { name: 'Polar H10', key: 'h10', url: '' },
+    { name: 'Polar H9', key: 'h9', url: '' },
+    { name: 'Wahoo TICKR', key: 'tickr', url: '' },
+    { name: 'Coospo H6 / H808S', key: 'coospo', url: '' },
+    { name: 'Garmin HRM-Dual', key: 'garmin', url: '' },
   ],
 
   analytics: {

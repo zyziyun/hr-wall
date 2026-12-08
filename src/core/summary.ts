@@ -1,5 +1,13 @@
 import { averageBpm, effortMinutes, type AthleteStats } from './hr/session';
-import { calorieInputsComplete, ZONE_NAMES, type Profile } from './hr/zones';
+import { calorieInputsComplete, type Profile } from './hr/zones';
+import { en } from './i18n/en';
+import { fmt } from './i18n/locales';
+
+/** Stable machine names for CSV columns. They stay English in every locale so spreadsheets keep working. */
+const ZONE_KEYS = ['resting', 'warm_up', 'easy', 'aerobic', 'threshold', 'max'];
+
+export type CsvLabels = typeof en.app.csv;
+export type LengthLabels = { minutes: string; hours: string };
 
 export interface AthleteSummary {
   name: string;
@@ -46,11 +54,11 @@ function cell(v: string | number | null): string {
   return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
-export function sessionCsv(s: SessionSummary): string {
-  const source = s.demo ? 'DEMO (simulated athletes, not real measurements)' : 'Bluetooth heart rate strap';
+export function sessionCsv(s: SessionSummary, L: CsvLabels = en.app.csv): string {
+  const source = s.demo ? L.demoSource : L.bleSource;
   const head = [
     'session_start', 'duration_min', 'data_source', 'athlete', 'strap', 'max_hr_used', 'avg_bpm', 'peak_bpm',
-    ...ZONE_NAMES.map((n, i) => `z${i}_${n.toLowerCase().replace(/ /g, '_')}_min`),
+    ...ZONE_KEYS.map((n, i) => `z${i}_${n}_min`),
     'effort_min_z3_to_z5', 'kcal', 'kcal_note', 'note',
   ];
   const rows = s.athletes.map((a) => [
@@ -65,8 +73,8 @@ export function sessionCsv(s: SessionSummary): string {
     ...a.zoneMinutes.map((m) => m.toFixed(1)),
     a.effortMinutes.toFixed(1),
     Math.round(a.kcal),
-    a.kcalRough ? 'rough: add age, weight and sex for a better estimate' : 'Keytel 2005 estimate',
-    a.leftEarly ? 'left before the end' : '',
+    a.kcalRough ? L.kcalRough : L.kcalKeytel,
+    a.leftEarly ? L.leftEarly : '',
   ]);
   return [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
@@ -89,9 +97,9 @@ export function exportFileName(s: SessionSummary, ext: string): string {
 }
 
 /** Class length for people, not for a stopwatch: "42 min", or "1 h 05 min". */
-export function classLength(sec: number) {
+export function classLength(sec: number, L: LengthLabels = en.app.summary) {
   const m = Math.round(sec / 60);
-  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+  return m < 60 ? fmt(L.minutes, { n: m }) : fmt(L.hours, { h: Math.floor(m / 60), m: String(m % 60).padStart(2, '0') });
 }
 
 /** Athletes ordered by minutes in Z3 and up, highest first, the order the summary and image use. */
