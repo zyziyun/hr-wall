@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Put a live heart rate wall on the gym TV: HR Wall</title>
+  <meta name="description" content="Where to put the laptop, HDMI or casting, TV picture settings, keeping the screen awake, and how big the numbers are from the back of the room." />
+  <link rel="canonical" href="https://hrwall.vercel.app/guides/tv-setup/" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:title" content="Put a live heart rate wall on the gym TV" />
+  <meta property="og:description" content="Where to put the laptop, HDMI or casting, TV picture settings, keeping the screen awake, and how big the numbers are from the back of the room." />
+  <meta property="og:url" content="https://hrwall.vercel.app/guides/tv-setup/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Put a live heart rate wall on the gym TV","description":"Where to put the laptop, HDMI or casting, TV picture settings, keeping the screen awake, and how big the numbers are from the back of the room.","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/guides/tv-setup/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="btn small primary" href="/app/">Open the wall</a>
+    </nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Put a live heart rate wall on the gym TV</h1>
+    <p class="updated">Updated December 8, 2026</p>
+
+<p>HR Wall runs in a Chrome or Edge tab. The laptop talks to the straps over Bluetooth and sends the picture to the TV. Get these five things right once and every class after that is two clicks.</p>
+
+<h2>1. Put the laptop in the room, not behind a wall</h2>
+<p>Bluetooth heart rate straps are low power radios. Bodies and walls block them well. A laptop on a shelf in the back office will drop straps that work fine from the front of the room. Put it near the middle of the space at chest height or higher, with a clear line to where people train. If a lane keeps saying Reconnecting while the athlete is at the far end, move the laptop before you blame the strap.</p>
+
+<h2>2. HDMI if you can, casting if you must</h2>
+<p>An HDMI cable is the most reliable link. Casting the tab works too, and the delay it adds does not matter much because straps send about one reading per second. With casting, check that the laptop does not pause the tab when the lid is closed. The simplest setup is lid open, charger in, HDMI out.</p>
+<p>On a Mac or Windows laptop, choose <strong>mirror</strong> if you also want to see the wall on the laptop, or <strong>extend</strong> and drag the window to the TV. Then press <kbd>F</kbd> in HR Wall for fullscreen. The buttons fade after three seconds without a mouse move.</p>
+
+<h2>3. Fix the TV picture once</h2>
+<ul>
+  <li>Set the TV input to <strong>PC</strong> or <strong>Game</strong> mode. Movie modes often zoom the picture slightly, which crops the clock and the edges of each lane.</li>
+  <li>Turn off motion smoothing. It smears the numbers as they change.</li>
+  <li>Use the TV's native resolution on the laptop side, usually 1920 by 1080 or 3840 by 2160.</li>
+</ul>
+
+<h2>4. Keep the screen awake</h2>
+<p>When a class is running, HR Wall asks the browser to keep the screen on. Some laptops still dim on battery or after a power setting kicks in. Plug in the charger and set the display to never sleep while plugged in. If the wake lock fails, HR Wall tells you once with a toast.</p>
+
+<h2>5. Check it from the back of the room</h2>
+<p>These are the text sizes the wall uses on a 1920 by 1080 screen in fullscreen, measured in Chrome:</p>
+<table>
+  <thead><tr><th scope="col">On screen</th><th scope="col">4 athletes</th><th scope="col">6 athletes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Heart rate</th><td>151 px</td><td>123 px</td></tr>
+    <tr><th scope="row">Name</th><td>73 px</td><td>49 px</td></tr>
+    <tr><th scope="row">Zone and % of max</th><td>57 px</td><td>39 px</td></tr>
+    <tr><th scope="row">Minutes in Z3 and up</th><td>73 px</td><td>53 px</td></tr>
+  </tbody>
+</table>
+<p>A 55 inch 16:9 TV is about 1,218 mm wide, so each pixel of a 1920 wide picture is about 0.63 mm. A 151 px heart rate is roughly 95 mm tall from the top of the tallest glyph to the bottom of the lowest. That is the number people glance at mid set. Names and zone labels are smaller, so stand where your farthest athlete trains and check that you can read them. If you cannot, use a bigger TV or fewer athletes per screen.</p>
+
+<h2>Before the first class</h2>
+<ol>
+  <li>Open <a href="/">the home page</a> on that laptop and run the laptop check.</li>
+  <li>Pair your own strap and walk to every corner of the room.</li>
+  <li>Run <a href="/app/?demo">the demo</a> on the TV for a minute to check the picture.</li>
+</ol>
+
+    <aside class="next" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul><li><a href="/guides/heart-rate-zones-for-hiit/">Heart rate zones for HIIT and group classes</a></li><li><a href="/guides/pair-bluetooth-heart-rate-strap/">Fix Bluetooth heart rate strap pairing in Chrome</a></li><li><a href="/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone and Polar Club compared</a></li><li><a href="/guides/how-the-numbers-work/">How HR Wall calculates zones, minutes and calories</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo">Try the wall with simulated athletes</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall is not a medical device. Zones and calories are training guides only.</p>
+    <p class="foot-links"><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="https://github.com/zyziyun/hr-wall">Source on GitHub</a><a href="/app/">Open the wall</a></p>
+  </footer>
+</body>
+</html>

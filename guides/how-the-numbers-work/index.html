@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How HR Wall calculates zones, minutes and calories: HR Wall</title>
+  <meta name="description" content="The exact formulas behind % of max, zones, minutes in each zone and calories, with sources and the limits of each one." />
+  <link rel="canonical" href="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:title" content="How HR Wall calculates zones, minutes and calories" />
+  <meta property="og:description" content="The exact formulas behind % of max, zones, minutes in each zone and calories, with sources and the limits of each one." />
+  <meta property="og:url" content="https://hrwall.vercel.app/guides/how-the-numbers-work/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How HR Wall calculates zones, minutes and calories","description":"The exact formulas behind % of max, zones, minutes in each zone and calories, with sources and the limits of each one.","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/guides/how-the-numbers-work/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="btn small primary" href="/app/">Open the wall</a>
+    </nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/guides/">Guides</a></p>
+    <h1>How HR Wall calculates zones, minutes and calories</h1>
+    <p class="updated">Updated December 8, 2026</p>
+
+<p>Every number on the wall comes from heart rate, the athlete's profile and the class clock. Nothing is sent to a server. This page lists the exact rules, so a coach can explain the numbers to a client.</p>
+
+<h2>Heart rate</h2>
+<p>The strap sends a Bluetooth Heart Rate Measurement, characteristic 0x2A37, about once a second. HR Wall reads 8 or 16 bit heart rate, the skin contact bits, the energy field and RR intervals from it. Readings under 25 or over 250 bpm are dropped as noise. If no reading arrives for 5 seconds, the lane shows No signal instead of a frozen number.</p>
+
+<h2>Max heart rate</h2>
+<p>A tested max typed on the lane wins. Otherwise HR Wall uses Tanaka et al. 2001: <code>max = 208 - 0.7 x age</code>, rounded. With no age, it assumes 190 bpm and you should set an age.</p>
+
+<h2>% of max and zone</h2>
+<p><code>% of max = floor(heart rate / max x 100)</code>. It rounds down so the percent never disagrees with the zone: 89.6% shows as 89 and stays in zone 4. Zones start at 50, 60, 70, 80 and 90%.</p>
+
+<h2>Minutes in each zone</h2>
+<p>Time counts only while the class clock runs. The time between two readings is credited to the zone of the earlier one. A gap longer than 5 seconds is not counted at all, so a strap that drops out for a minute earns nobody a minute. Pausing the clock or a strap reconnecting starts a fresh chain. <strong>Minutes in Z3 and up</strong> is zones 3, 4 and 5 added together.</p>
+
+<h2>Calories</h2>
+<p>Calories use the heart rate equations from Keytel et al., 2005, in the Journal of Sports Sciences. Per minute:</p>
+<ul>
+  <li>Men: <code>(-55.0969 + 0.6309 x HR + 0.1988 x weight kg + 0.2017 x age) / 4.184</code></li>
+  <li>Women: <code>(-20.4022 + 0.4472 x HR - 0.1263 x weight kg + 0.074 x age) / 4.184</code></li>
+</ul>
+<p>If sex is not set, HR Wall averages the two. If age or weight is missing it assumes 35 years and 70 kg, and the lane puts a ~ in front of the number to show it is rough. Below zone 1 it counts 0, because the equation was fitted on exercise and overestimates at rest.</p>
+<p>Heart rate calorie estimates can be well off for any one person. Use them to compare one class with the next for the same client, not as a measurement.</p>
+
+<h2>Average and peak</h2>
+<p>Average heart rate in the summary is the time weighted average over counted seconds. Peak is the highest accepted reading while the clock ran.</p>
+
+<h2>Demo mode</h2>
+<p>Demo athletes are simulated. The demo builds real 0x2A37 packets and feeds them through the same parser as a real strap, so it tests the same code path. Everything from demo mode is labeled DEMO, including the CSV and the image.</p>
+<p>The code is open on <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. The math lives in <code>src/hr/zones.ts</code> and <code>src/hr/session.ts</code>, with unit tests for each rule.</p>
+
+    <aside class="next" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul><li><a href="/guides/tv-setup/">Put a live heart rate wall on the gym TV</a></li><li><a href="/guides/heart-rate-zones-for-hiit/">Heart rate zones for HIIT and group classes</a></li><li><a href="/guides/pair-bluetooth-heart-rate-strap/">Fix Bluetooth heart rate strap pairing in Chrome</a></li><li><a href="/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone and Polar Club compared</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo">Try the wall with simulated athletes</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall is not a medical device. Zones and calories are training guides only.</p>
+    <p class="foot-links"><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="https://github.com/zyziyun/hr-wall">Source on GitHub</a><a href="/app/">Open the wall</a></p>
+  </footer>
+</body>
+</html>

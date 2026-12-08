@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Changelog: HR Wall</title>
+  <meta name="description" content="What changed in HR Wall and when." />
+  <link rel="canonical" href="https://hrwall.vercel.app/changelog/" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:title" content="Changelog" />
+  <meta property="og:description" content="What changed in HR Wall and when." />
+  <meta property="og:url" content="https://hrwall.vercel.app/changelog/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="btn small primary" href="/app/">Open the wall</a>
+    </nav>
+  </header>
+  <main id="main" class="prose">
+    <h1>Changelog</h1>
+    <p class="lede">Every release, newest first.</p>
+    <section class="release">
+      <h2>A wall built for the TV</h2>
+      <p class="updated"><time datetime="2026-12-08">December 8, 2026</time></p>
+      <ul><li>New lane layout: one row per athlete with an initial, heart rate, zone, a Z1 to Z5 track with a marker, and minutes in each zone.</li><li>Text scales with the screen. At 1920 by 1080 with 4 athletes the heart rate is 151 px and names are 73 px.</li><li>Rank view in the menu orders lanes by minutes in Z3 and up.</li><li>The summary is now a card per athlete with zone minutes, average, peak and calories, sorted by effort.</li><li>Phones get stacked cards with every number visible.</li><li>Five guides: TV setup, zones for HIIT, pairing fixes, an honest comparison, and how the numbers work.</li></ul>
+    </section>
+    <section class="release">
+      <h2>First release</h2>
+      <p class="updated"><time datetime="2026-12-08">December 8, 2026</time></p>
+      <ul><li>Pair standard Bluetooth heart rate straps in Chrome or Edge and show them on the TV.</li><li>Zones from age or a tested max, zone minutes and calorie estimates.</li><li>Straps that drop reconnect on their own.</li><li>CSV and summary image after class. Demo mode, labeled everywhere.</li><li>Free for 4 athletes. Pro adds branding, history and no cap.</li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>HR Wall is not a medical device. Zones and calories are training guides only.</p>
+    <p class="foot-links"><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="https://github.com/zyziyun/hr-wall">Source on GitHub</a><a href="/app/">Open the wall</a></p>
+  </footer>
+</body>
+</html>

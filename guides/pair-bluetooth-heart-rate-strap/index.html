@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fix Bluetooth heart rate strap pairing in Chrome: HR Wall</title>
+  <meta name="description" content="A strap missing from the list, connecting then dropping, or gone after a reload. Fixes by symptom for Polar, Wahoo, Garmin and Coospo straps in Chrome or Edge." />
+  <link rel="canonical" href="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HR Wall" />
+  <meta property="og:title" content="Fix Bluetooth heart rate strap pairing in Chrome" />
+  <meta property="og:description" content="A strap missing from the list, connecting then dropping, or gone after a reload. Fixes by symptom for Polar, Wahoo, Garmin and Coospo straps in Chrome or Edge." />
+  <meta property="og:url" content="https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/" />
+  <meta property="og:image" content="https://hrwall.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hrwall.vercel.app/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fix Bluetooth heart rate strap pairing in Chrome","description":"A strap missing from the list, connecting then dropping, or gone after a reload. Fixes by symptom for Polar, Wahoo, Garmin and Coospo straps in Chrome or Edge.","dateModified":"2026-12-08","datePublished":"2026-12-08","mainEntityOfPage":"https://hrwall.vercel.app/guides/pair-bluetooth-heart-rate-strap/","publisher":{"@type":"Organization","name":"HR Wall","url":"https://hrwall.vercel.app/"}}</script>
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>HR Wall</a>
+    <nav aria-label="Main">
+      <a href="/guides/">Guides</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="btn small primary" href="/app/">Open the wall</a>
+    </nav>
+  </header>
+  <main id="main" class="prose">
+    <p class="crumbs"><a href="/guides/">Guides</a></p>
+    <h1>Fix Bluetooth heart rate strap pairing in Chrome</h1>
+    <p class="updated">Updated December 8, 2026</p>
+
+<p>HR Wall uses Web Bluetooth, which works in Chrome and Edge on Windows, macOS, Linux and ChromeOS. It does not work in Safari or any browser on iPhone or iPad. Most pairing problems are one of the five below.</p>
+
+<h2>The strap is not in Chrome's list</h2>
+<ol>
+  <li><strong>Wake the strap.</strong> Most chest straps only turn on when the pads touch wet skin. Wet the pads, put it on, wait ten seconds.</li>
+  <li><strong>Free it from other apps.</strong> Many straps take only one Bluetooth connection at a time. If the athlete's phone has Strava, Zwift, Peloton or the brand's app open, the strap may be busy. Close the app or turn off Bluetooth on the phone. The Polar H10 can take two connections, so it usually shows up anyway.</li>
+  <li><strong>Check it speaks Bluetooth.</strong> Straps that only use ANT+ never show up in a browser. Garmin HRM-Dual and HRM-Pro speak both; HR Wall uses the Bluetooth side.</li>
+  <li><strong>Check the laptop.</strong> Bluetooth must be on, and Chrome needs permission to use it. On macOS, look in System Settings under Privacy and Security, Bluetooth. Run the laptop check on the home page to see what the browser reports.</li>
+</ol>
+
+<h2>It connects, then keeps dropping</h2>
+<ul>
+  <li><strong>Distance and bodies.</strong> Move the laptop closer to where people train, at chest height. See <a href="/guides/tv-setup/">the TV setup guide</a>.</li>
+  <li><strong>Dry contact.</strong> If the lane says Check strap contact, the strap is on but cannot read a heartbeat. Wet the pads and tighten the band.</li>
+  <li><strong>The laptop is at its limit.</strong> Every Bluetooth chip holds only so many connections. Public reports put it between about 4 and 7, and on Windows the extra straps can stop updating without an error. If the newest strap is the one that fails, you have likely found your laptop's ceiling. HR Wall tells you when a new strap fails to connect with 4 or more already on the wall.</li>
+</ul>
+<p>When a strap drops, HR Wall keeps retrying on its own with growing waits, and never gives up. After about a minute without data the lane says Lost and you can click it to retry at once or remove it.</p>
+
+<h2>Everything is gone after a reload</h2>
+<p>Chrome forgets which straps a page may use when you reload, unless the experimental permission to remember devices is on. Click Add strap and pick each one again. Names, ages, weights and max heart rates come back on their own, because HR Wall saves them on the laptop for each strap.</p>
+
+<h2>The name in the list is not the athlete</h2>
+<p>Chrome shows the strap's own name, like Polar H10 6A7B8C9D. The last digits are printed on the sensor. Write the athlete's name on the strap's pouch, or name the lane once and HR Wall will remember it for that strap.</p>
+
+<h2>Notes by brand</h2>
+<table>
+  <thead><tr><th scope="col">Strap</th><th scope="col">What to know</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Polar H9, H10</th><td>Standard Bluetooth heart rate. The H10 accepts two connections, so a phone app and HR Wall can both read it.</td></tr>
+    <tr><th scope="row">Wahoo TICKR</th><td>Standard Bluetooth heart rate. The lights on the pod show it is awake.</td></tr>
+    <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Pick the Bluetooth entry. ANT+ is not visible to a browser.</td></tr>
+    <tr><th scope="row">Coospo and other budget straps</th><td>Usually standard Bluetooth heart rate. If it works with Zwift over Bluetooth, it will very likely work here.</td></tr>
+  </tbody>
+</table>
+<p>These notes come from each strap using the standard Bluetooth Heart Rate profile. They have not all been tested on HR Wall yet; the home page says which straps have been.</p>
+
+    <aside class="next" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul><li><a href="/guides/tv-setup/">Put a live heart rate wall on the gym TV</a></li><li><a href="/guides/heart-rate-zones-for-hiit/">Heart rate zones for HIIT and group classes</a></li><li><a href="/guides/pulses-myzone-alternative/">HR Wall, Pulses, Myzone and Polar Club compared</a></li><li><a href="/guides/how-the-numbers-work/">How HR Wall calculates zones, minutes and calories</a></li></ul>
+      <p><a class="btn primary" href="/app/?demo">Try the wall with simulated athletes</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>HR Wall is not a medical device. Zones and calories are training guides only.</p>
+    <p class="foot-links"><a href="/guides/">Guides</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a><a href="https://github.com/zyziyun/hr-wall">Source on GitHub</a><a href="/app/">Open the wall</a></p>
+  </footer>
+</body>
+</html>
