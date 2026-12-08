@@ -51,7 +51,10 @@ test('demo class runs end to end and is labeled as demo everywhere', async ({ pa
   expect(png.subarray(1, 4).toString()).toBe('PNG');
   // the image carries the yellow DEMO band at the top, so a demo image can never pass as a real class
   const band = await page.evaluate(async (b64) => {
-    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const el = new Image();
+    el.src = `data:image/png;base64,${b64}`; // decoded as an image, which the CSP allows, not fetched
+    await el.decode();
+    const img = await createImageBitmap(el);
     const c = new OffscreenCanvas(img.width, img.height);
     const ctx = c.getContext('2d')!;
     ctx.drawImage(img, 0, 0);
