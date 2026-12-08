@@ -42,7 +42,7 @@ const guides: Content['guides'] = [
     <tr><th scope="row">Minutes in Z3 and up</th><td>73 px</td><td>53 px</td></tr>
   </tbody>
 </table>
-<p>A 55 inch 16:9 TV is about 1,218 mm wide, so each pixel of a 1920 wide picture is about 0.63 mm. A 151 px heart rate is roughly 95 mm tall from the top of the tallest glyph to the bottom of the lowest. That is the number people glance at mid set. Names and zone labels are smaller, so stand where your farthest athlete trains and check that you can read them. If you cannot, use a bigger TV or fewer athletes per screen.</p>
+<p>A 55 inch 16:9 TV is about 1,218 mm wide, so each pixel of a 1920 wide picture is about 0.63 mm. The heart rate is set at a 151 px font size. Digits in system fonts are about 70% of the font size, so they stand roughly 105 px, or about 67 mm, tall. That is the number people glance at mid set. Names and zone labels are smaller, so stand where your farthest athlete trains and check that you can read them. If you cannot, use a bigger TV or fewer athletes per screen.</p>
 
 <h2>Before the first class</h2>
 <ol>
@@ -110,7 +110,7 @@ const guides: Content['guides'] = [
 <ul>
   <li><strong>Distance and bodies.</strong> Move the laptop closer to where people train, at chest height. See <a href="/guides/tv-setup/">the TV setup guide</a>.</li>
   <li><strong>Dry contact.</strong> If the lane says Check strap contact, the strap is on but cannot read a heartbeat. Wet the pads and tighten the band.</li>
-  <li><strong>The laptop is at its limit.</strong> Every Bluetooth chip holds only so many connections. Public reports put it between about 4 and 7, and on Windows the extra straps can stop updating without an error. If the newest strap is the one that fails, you have likely found your laptop's ceiling. HR Wall tells you when a new strap fails to connect with 4 or more already on the wall.</li>
+  <li><strong>The laptop is at its limit.</strong> Every Bluetooth chip holds only so many connections. Public reports put it between about 4 and 7: <a href="https://learn.microsoft.com/en-us/answers/questions/452987/how-many-ble-bonding-connection-are-supported-by-w">Microsoft Q&amp;A</a> on Windows, an <a href="https://github.com/orgs/espruino/discussions/1966">Espruino thread</a>, and the open <a href="https://github.com/WebBluetoothCG/web-bluetooth/issues/342">Web Bluetooth spec issue</a>. On Windows the extra straps can stop updating without an error. If the newest strap is the one that fails, you have likely found your laptop's ceiling. HR Wall tells you when a new strap fails to connect with 4 or more already on the wall.</li>
 </ul>
 <p>When a strap drops, HR Wall keeps retrying on its own with growing waits, and never gives up. After about a minute without data the lane says Lost and you can click it to retry at once or remove it.</p>
 
@@ -124,13 +124,13 @@ const guides: Content['guides'] = [
 <table>
   <thead><tr><th scope="col">Strap</th><th scope="col">What to know</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Polar H9, H10</th><td>Standard Bluetooth heart rate. The H10 accepts two connections, so a phone app and HR Wall can both read it.</td></tr>
+    <tr><th scope="row">Polar H9, H10</th><td>Standard Bluetooth heart rate. Polar lists two Bluetooth connections at once for the H10, so a phone app and HR Wall should both be able to read it.</td></tr>
     <tr><th scope="row">Wahoo TICKR</th><td>Standard Bluetooth heart rate. The lights on the pod show it is awake.</td></tr>
     <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Pick the Bluetooth entry. ANT+ is not visible to a browser.</td></tr>
     <tr><th scope="row">Coospo and other budget straps</th><td>Usually standard Bluetooth heart rate. If it works with Zwift over Bluetooth, it will very likely work here.</td></tr>
   </tbody>
 </table>
-<p>These notes come from each strap using the standard Bluetooth Heart Rate profile. They have not all been tested on HR Wall yet; the home page says which straps have been.</p>
+<p>These notes come from each strap using the standard Bluetooth Heart Rate profile and from the makers' own specs. None of these straps has been tested on HR Wall yet, so pair one before you plan a class around it.</p>
 `,
   },
   {
@@ -139,15 +139,15 @@ const guides: Content['guides'] = [
     description: 'An honest comparison of group heart rate displays for small gyms and trainers: what each one needs, what it costs, and where HR Wall is the wrong choice.',
     updated: '2026-12-08',
     body: `
-<p>Every tool here puts a group's heart rate on a screen. They differ in the hardware they need, how many people they hold, and who pays. Prices below were read from each vendor's site or store page in December 2026 and can change.</p>
+<p>Every tool here puts a group's heart rate on a screen. They differ in the hardware they need, how many people they hold, and who pays. Prices below were read from each vendor's own page in December 2026 and can change: <a href="https://www.getpulsesapp.com/pricing">Pulses pricing</a>, the <a href="https://apps.apple.com/us/app/pulses-group-heart-rate/id6504866987">Pulses App Store listing</a>, <a href="https://www.polar.com/en/club">Polar Club</a> and <a href="https://www.myzone.org/">Myzone</a>.</p>
 
 <table class="compare">
   <thead><tr><th scope="col"></th><th scope="col">HR Wall</th><th scope="col">Pulses</th><th scope="col">Myzone</th><th scope="col">Polar Club</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Runs on</th><td>Chrome or Edge on a laptop</td><td>iPhone or iPad app</td><td>Myzone app and club console</td><td>Polar app on supported devices</td></tr>
+    <tr><th scope="row">Runs on</th><td>Chrome or Edge on a laptop</td><td>iPhone or iPad app</td><td>Myzone app and club console</td><td>Polar Club iPad app cast to a screen</td></tr>
     <tr><th scope="row">Straps</th><td>Any standard Bluetooth strap</td><td>Bluetooth straps</td><td>Myzone belts</td><td>Polar sensors</td></tr>
-    <tr><th scope="row">Group size</th><td>About 4 to 7 per laptop</td><td>Up to 20</td><td>Club scale</td><td>Class scale</td></tr>
-    <tr><th scope="row">Price to start</th><td>Free for 4, Pro $39 a year</td><td>$129.99 a year</td><td>Belts plus club fees, quoted per club</td><td>Free base app, paid tiers</td></tr>
+    <tr><th scope="row">Group size</th><td>About 4 to 7 per laptop</td><td>Up to 20</td><td>Club scale</td><td>Up to 90</td></tr>
+    <tr><th scope="row">Price to start</th><td>Free for 4, Pro $39 a year</td><td>$149.99 a year in the US</td><td>Belts plus club fees, quoted per club</td><td>Subscription after a 30 day trial, price shown at sign up</td></tr>
     <tr><th scope="row">Member app</th><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
     <tr><th scope="row">Data leaves the room</th><td>No, stays on the laptop</td><td>See vendor</td><td>Yes, cloud accounts</td><td>Yes, cloud accounts</td></tr>
   </tbody>
