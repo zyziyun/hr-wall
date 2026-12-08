@@ -4,7 +4,7 @@
  */
 export const CONFIG = {
   /** Public site URL, used for canonical links and share text. */
-  siteUrl: 'https://hr-wall.vercel.app',
+  siteUrl: 'https://hrwall.vercel.app',
 
   /** Free tier cap on athletes shown on the wall. Pro removes it. */
   FREE_ATHLETE_LIMIT: 4,
@@ -34,7 +34,7 @@ export const CONFIG = {
   ],
 
   analytics: {
-    /** Plausible domain, for example "hr-wall.vercel.app". Empty disables analytics entirely. */
+    /** Plausible domain, for example "hrwall.vercel.app". Empty disables analytics entirely. */
     plausibleDomain: '',
   },
 

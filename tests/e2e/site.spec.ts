@@ -7,7 +7,7 @@ test('landing page has SEO basics and no console errors', async ({ page }) => {
   await expect(page).toHaveTitle(/HR Wall/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /heart rate/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hr-wall.vercel.app/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hrwall.vercel.app/');
   expect(await page.locator('script[type="application/ld+json"]').count()).toBe(2);
   await expect(page.locator('#strap-list li')).toHaveCount(5);
   await expect(page.locator('h1')).toHaveCount(1);

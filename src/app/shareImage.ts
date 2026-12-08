@@ -123,7 +123,7 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
   if (!opts.pro) {
     ctx.fillStyle = '#6b7385';
     ctx.font = font(600, 24);
-    ctx.fillText('Made with HR Wall  ·  hr-wall.vercel.app', 48, H - 50);
+    ctx.fillText('Made with HR Wall  ·  hrwall.vercel.app', 48, H - 50);
   }
 
   if (s.demo) {

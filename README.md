@@ -2,7 +2,7 @@
 
 Live group heart rate on the gym TV, from a Chrome tab. Pair standard Bluetooth chest straps, and each athlete gets a big tile with BPM, % of max HR, zone color, zone minutes and calories. End the class to get a CSV and a summary image.
 
-Live: https://hr-wall.vercel.app · Demo without a strap: https://hr-wall.vercel.app/app/?demo
+Live: https://hrwall.vercel.app · Demo without a strap: https://hrwall.vercel.app/app/?demo
 
 ![HR Wall in demo mode](public/wall-demo.png)
 
@@ -77,7 +77,7 @@ npm run keygen -- 5
 
 ## Privacy
 
-No accounts, no server, no uploads. See [/privacy](https://hr-wall.vercel.app/privacy/).
+No accounts, no server, no uploads. See [/privacy](https://hrwall.vercel.app/privacy/).
 
 Not a medical device. Zones and calories are training guides.
 

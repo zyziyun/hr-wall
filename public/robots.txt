@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /app/
 
-Sitemap: https://hr-wall.vercel.app/sitemap.xml
+Sitemap: https://hrwall.vercel.app/sitemap.xml
