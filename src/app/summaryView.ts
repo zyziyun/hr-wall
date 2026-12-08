@@ -28,7 +28,7 @@ function card(a: AthleteSummary) {
     bar,
     zones,
     h('p', { class: 'sum-meta' },
-      `Avg ${a.avgBpm || '--'} · Peak ${a.peakBpm || '--'} bpm · ${a.kcalRough ? '~' : ''}${Math.round(a.kcal)} kcal`),
+      `Avg ${a.avgBpm || '--'} · Peak ${a.peakBpm || '--'}\u00a0bpm · ${a.kcalRough ? '~' : ''}${Math.round(a.kcal)}\u00a0kcal`),
   );
 }
 
@@ -36,7 +36,7 @@ export function showSummary(s: SessionSummary, saved: boolean) {
   $('summary-meta').textContent = `${when(s.startedAt)} · ${classLength(s.durationSec)} · ${s.athletes.length} athlete${s.athletes.length === 1 ? '' : 's'}${s.demo ? ' · DEMO, simulated data' : ''}`;
   $('summary-cards').replaceChildren(...byEffort(s.athletes).map(card));
   const notes: string[] = ['Zone numbers are minutes. Cards are sorted by minutes in Z3 and up.'];
-  if (s.athletes.some((a) => a.kcalRough)) notes.push('~ means rough calories. Add age, weight and sex on the tile for a better estimate.');
+  if (s.athletes.some((a) => a.kcalRough)) notes.push('~ means rough calories. Add age, weight and sex on the lane for a better estimate.');
   if (saved) notes.push('Saved to session history on this laptop.');
   else if (!store.isPro() && !s.demo) notes.push('Pro keeps a history of every class on this laptop.');
   if (s.demo) notes.push('Demo sessions are never saved to history.');

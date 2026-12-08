@@ -8,6 +8,7 @@ import { mkdirSync } from 'node:fs';
 const args = process.argv.slice(2);
 const pro = args.includes('--pro');
 const [out, prefix = 'after'] = args.filter((a) => !a.startsWith('--'));
+const BASE = process.env.BASE ?? 'http://localhost:4175';
 const sizes = [[375, 812], [768, 1024], [1280, 800], [1440, 900], [1920, 1080]];
 const key = pro ? execFileSync('node', ['scripts/keygen.mjs', '1']).toString().match(/HRW-[A-Z0-9-]+/)[0] : '';
 mkdirSync(out, { recursive: true });
@@ -16,7 +17,7 @@ for (const [w, h] of sizes) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
   if (key) await ctx.addInitScript((k) => localStorage.setItem('hrw.license.v1', JSON.stringify(k)), key);
   const page = await ctx.newPage();
-  await page.goto('http://localhost:4175/app/?demo&speed=40&seed=7');
+  await page.goto(`${BASE}/app/?demo&speed=40&seed=7`);
   await page.getByRole('button', { name: 'Start' }).click();
   await page.waitForTimeout(6500);
   await page.getByRole('button', { name: 'Pause' }).click();

@@ -7,7 +7,7 @@ for (const [w, h, pro] of [[1920,1080,false],[1920,1080,true],[1280,800,false],[
   const ctx = await b.newContext({ viewport: { width: w, height: h } });
   if (pro) await ctx.addInitScript((k) => localStorage.setItem('hrw.license.v1', JSON.stringify(k)), key);
   const p = await ctx.newPage();
-  await p.goto('http://localhost:4175/app/?demo&speed=20');
+  await p.goto((process.env.BASE ?? 'http://localhost:4175') + '/app/?demo&speed=20');
   await p.getByRole('button', { name: 'Start' }).click();
   await p.waitForTimeout(2500);
   const r = await p.evaluate(() => {
