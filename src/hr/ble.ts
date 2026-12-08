@@ -132,6 +132,7 @@ export class Strap {
     try {
       await this.connectOnce();
     } catch (e) {
+      try { this.device.gatt?.disconnect(); } catch { /* ignore */ }
       this.handleDrop(e instanceof Error ? e.message : 'not in range yet');
     }
   }

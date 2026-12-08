@@ -84,6 +84,12 @@ export async function renderShareImage(s: SessionSummary, brand: Brand, opts: { 
     ctx.fillStyle = '#fff';
     ctx.font = font(700, 40);
     ctx.fillText(fit(ctx, a.name, 440), 48, y);
+    if (a.leftEarly) {
+      ctx.font = font(600, 22);
+      ctx.fillStyle = '#9aa3b2';
+      ctx.fillText('left early', 48, y + 46);
+      ctx.fillStyle = '#fff';
+    }
     ctx.font = font(700, 40);
     ctx.fillText(a.avgBpm ? String(a.avgBpm) : '--', 520, y);
     ctx.fillText(a.peakBpm ? String(a.peakBpm) : '--', 640, y);
