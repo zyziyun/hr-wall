@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { makeKey } from '../../src/license';
 import { installFakeBluetooth, removeBluetooth } from './fake-bluetooth';
 
 test.beforeEach(async ({ page }) => {
@@ -86,6 +87,21 @@ test('remembers names per strap and enforces the free cap on real straps', async
   await expect(page.getByRole('dialog', { name: 'HR Wall Pro' })).toBeVisible();
   const roster = await page.evaluate(() => JSON.parse(localStorage.getItem('hrw.roster.v1') || '{}'));
   expect(Object.values(roster).map((r: any) => r.profile.name).sort()).toEqual(['Client 1', 'Client 2', 'Client 3', 'Client 4']);
+});
+
+test('with Pro, a 5th strap that will not connect says the laptop may be at its Bluetooth limit', async ({ page }) => {
+  await page.addInitScript((k) => localStorage.setItem('hrw.license.v1', JSON.stringify(k)), makeKey());
+  await page.goto('/app/');
+  await page.evaluate(() => (window as any).__fake.setRadioLimit(4));
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#btn-add').click();
+    await page.getByRole('dialog', { name: 'Athlete' }).getByRole('button', { name: 'Save' }).click();
+  }
+  await expect(page.locator('.tile')).toHaveCount(4);
+  await page.locator('#btn-add').click();
+  await expect(page.locator('#toast')).toContainText('Bluetooth limit', { timeout: 20000 });
+  await expect(page.locator('.tile')).toHaveCount(4);
+  await expect(page.getByRole('dialog', { name: 'Athlete' })).toBeHidden();
 });
 
 test('a reload clears real straps, so a demo never mixes with them', async ({ page }) => {

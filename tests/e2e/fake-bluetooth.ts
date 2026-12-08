@@ -52,11 +52,14 @@ export function installFakeBluetooth() {
   }
   const devices: FakeDevice[] = [];
   let n = 0;
+  /** Straps paired after this many already work will refuse to connect, like a laptop at its radio limit. */
+  let radioLimit = Infinity;
   const bt = {
     async getAvailability() { return true; },
     async requestDevice() {
       n++;
       const d = new FakeDevice(`fake-${n}`, `Polar H10 ${1000 + n}`);
+      if (devices.length >= radioLimit) d.failConnects = 1000;
       devices.push(d);
       return d;
     },
@@ -66,6 +69,7 @@ export function installFakeBluetooth() {
     devices,
     send(i: number, bytes: number[]) { devices[i].char.emit(bytes); },
     drop(i: number, failNext = 0) { devices[i].drop(failNext); },
+    setRadioLimit(k: number) { radioLimit = k; },
   };
 }
 
