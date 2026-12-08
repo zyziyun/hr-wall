@@ -9,6 +9,12 @@ export const CONFIG = {
   /** Free tier cap on athletes shown on the wall. Pro removes it. */
   FREE_ATHLETE_LIMIT: 4,
 
+  /**
+   * Public reports put the Bluetooth ceiling at about 4 to 7 straps per laptop. From this many live straps
+   * on, a failed connection is blamed on the laptop's limit rather than the strap.
+   */
+  LIMIT_HINT_AT: 4,
+
   pro: {
     /**
      * PayPal payment link, for example https://www.paypal.com/ncp/payment/XXXX

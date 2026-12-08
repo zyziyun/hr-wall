@@ -61,7 +61,7 @@ export async function connectDevice(device: BluetoothDevice, askName: boolean, r
     const tt = m.app.toast;
     toast(/timed out/.test(msg)
       ? t(tt.timeout, { strap: device.name ?? tt.thatStrap })
-      : t(tt.connectFailed, { strap: device.name ?? tt.theStrap, hint: athletes.length >= 4 ? tt.atLimit : tt.tryAgain }), 7000);
+      : t(tt.connectFailed, { strap: device.name ?? tt.theStrap, hint: athletes.length >= CONFIG.LIMIT_HINT_AT ? tt.atLimit : tt.tryAgain }), 7000);
   }
 }
 
