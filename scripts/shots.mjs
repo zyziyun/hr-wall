@@ -20,7 +20,10 @@ function key() {
 
 const browser = await chromium.launch({ channel: 'chrome' });
 
-async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
+const LOCALES = ['en', 'zh', 'fr', 'es'];
+const sfx = (l) => (l === 'en' ? '' : `-${l}`);
+
+async function wall({ w, h, pro, file, seconds = 9, speed = 40, lang = 'en' }) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   if (pro) {
@@ -29,21 +32,22 @@ async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
       localStorage.setItem('hrw.brand.v1', JSON.stringify({ gymName: 'Sample Studio', accent: '#14b8a6', logo }));
     }, [key(), 'data:image/svg+xml;base64,' + readFileSync('scripts/assets/logo-sample.svg').toString('base64')]);
   }
-  await page.goto(`${BASE}/app/?demo&speed=${speed}&seed=7`);
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.goto(`${BASE}/app/?demo&speed=${speed}&seed=7&lang=${lang}`);
+  await page.locator('#btn-start').click();
   await page.waitForTimeout(seconds * 1000);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.locator('#btn-start').click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: file });
   return { ctx, page };
 }
 
-// Hero: free tier, 4 athletes
-{
-  const { ctx } = await wall({ w: 1280, h: 800, pro: false, file: `${OUT}/wall-demo@2x.png` });
+// Hero: free tier, 4 athletes, one per locale so each landing shows the wall in its own language
+for (const l of LOCALES) {
+  const big = `${OUT}/wall-demo${sfx(l)}@2x.png`;
+  const { ctx } = await wall({ w: 1280, h: 800, pro: false, file: big, lang: l });
   await ctx.close();
-  execFileSync('magick', [`${OUT}/wall-demo@2x.png`, '-resize', '1280x800', `${OUT}/wall-demo.png`]);
-  execFileSync('cwebp', ['-q', '80', '-quiet', `${OUT}/wall-demo@2x.png`, '-resize', '1280', '800', '-o', `${OUT}/wall-demo.webp`]);
+  execFileSync('magick', [big, '-resize', '1280x800', `${OUT}/wall-demo${sfx(l)}.png`]);
+  execFileSync('cwebp', ['-q', '80', '-quiet', big, '-resize', '1280', '800', '-o', `${OUT}/wall-demo${sfx(l)}.webp`]);
 }
 
 // Pro wall, 6 athletes, for marketing
@@ -56,27 +60,28 @@ async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
   await ctx.close();
 }
 
-// Pro summary sample for the pricing section: 4 athletes
-{
+// Pro summary sample for the pricing section: 4 athletes, one per locale
+for (const l of LOCALES) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.addInitScript(([k, logo]) => {
     localStorage.setItem('hrw.license.v1', JSON.stringify(k));
     localStorage.setItem('hrw.brand.v1', JSON.stringify({ gymName: 'Sample Studio', accent: '#14b8a6', logo }));
   }, [key(), 'data:image/svg+xml;base64,' + readFileSync('scripts/assets/logo-sample.svg').toString('base64')]);
-  await page.goto(`${BASE}/app/?speed=60&seed=3`);
-  await page.getByRole('button', { name: 'Try the demo' }).click();
+  await page.goto(`${BASE}/app/?demo&speed=60&seed=3&lang=${l}`);
+  await page.locator('.tile').first().waitFor();
   // remove 2 of the 6 Pro demo athletes so the sample stays compact
   for (let i = 0; i < 2; i++) {
-    await page.locator('.tile').last().click();
-    await page.getByRole('button', { name: 'Remove from wall' }).click();
+    await page.locator('.tile').last().locator('.tile-edit').click();
+    await page.locator('#athlete-remove').click();
   }
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('#btn-start').click();
   await page.waitForTimeout(25000);
-  await page.getByRole('button', { name: 'End' }).click();
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download image' }).click()]);
-  await dl.saveAs('marketing-shots/summary-sample-full.png');
-  execFileSync('magick', ['marketing-shots/summary-sample-full.png', '-resize', '540x', `${OUT}/summary-sample.png`]);
+  await page.locator('#btn-end').click();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#sum-png').click()]);
+  const full = `marketing-shots/summary-sample-full${sfx(l)}.png`;
+  await dl.saveAs(full);
+  execFileSync('magick', [full, '-resize', '540x', `${OUT}/summary-sample${sfx(l)}.png`]);
   await ctx.close();
 }
 
@@ -107,5 +112,5 @@ async function wall({ w, h, pro, file, seconds = 9, speed = 40 }) {
 }
 
 await browser.close();
-execFileSync('rm', ['-f', `${OUT}/wall-demo@2x.png`]);
+execFileSync('rm', ['-f', ...LOCALES.map((l) => `${OUT}/wall-demo${sfx(l)}@2x.png`)]);
 console.log('shots done');

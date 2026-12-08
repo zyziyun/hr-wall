@@ -29,6 +29,7 @@ export function landingJsonLd(locale, M) {
 }
 
 export function landingBody(locale, M, guides) {
+  const sfx = locale === 'en' ? '' : `-${locale}`; // screenshots are taken in each language by scripts/shots.mjs
   const L = M.landing;
   const K = links(locale);
   const anyAffiliate = CONFIG.straps.some((s) => s.url);
@@ -50,8 +51,8 @@ export function landingBody(locale, M, guides) {
       </div>
       <figure class="hero-shot">
         <picture>
-          <source srcset="/wall-demo.webp" type="image/webp" />
-          <img src="/wall-demo.png" width="1280" height="800" alt="${esc(L.heroAlt)}" fetchpriority="high" />
+          <source srcset="/wall-demo${sfx}.webp" type="image/webp" />
+          <img src="/wall-demo${sfx}.png" width="1280" height="800" alt="${esc(L.heroAlt)}" fetchpriority="high" />
         </picture>
         <figcaption>${esc(L.heroCaption)}</figcaption>
       </figure>
@@ -113,7 +114,7 @@ ${L.proItems.map((i) => `            <li>${esc(i)}</li>`).join('\n')}
           <a class="btn primary" href="${appHref(locale, '', '#pro')}" id="pro-cta">${esc(L.getPro)}</a>
         </div>
         <figure class="plan-sample">
-          <img src="/summary-sample.png" width="540" height="634" loading="lazy" alt="${esc(L.sampleAlt)}" />
+          <img src="/summary-sample${sfx}.png" width="540" height="634" loading="lazy" alt="${esc(L.sampleAlt)}" />
           <figcaption>${esc(L.sampleCaption)}</figcaption>
         </figure>
       </div>
