@@ -10,13 +10,13 @@ const guides: Content['guides'] = [
     description: 'Dónde poner el portátil, HDMI o envío de pantalla, ajustes de imagen de la TV, cómo evitar que la pantalla se apague y qué tamaño tienen los números desde el fondo de la sala.',
     updated: '2026-12-08',
     body: `
-<p>HR Wall funciona en una pestaña de Chrome o Edge. El portátil se comunica con las bandas por Bluetooth y envía la imagen a la TV. Si dejas bien estas cinco cosas una vez, cada clase posterior son dos clics.</p>
+<p>HR Wall funciona en una pestaña de Chrome o Edge. El portátil se comunica con las bandas por Bluetooth y envía la imagen a la TV. Deja bien configuradas estas cinco cosas una vez y, a partir de ahí, cada clase son dos clics.</p>
 
 <h2>1. Pon el portátil en la sala, no detrás de una pared</h2>
-<p>Las bandas de frecuencia cardiaca Bluetooth son radios de baja potencia. Los cuerpos y las paredes las bloquean con facilidad. Un portátil en una estantería del despacho del fondo perderá bandas que funcionan bien desde la parte delantera de la sala. Colócalo cerca del centro del espacio, a la altura del pecho o más arriba, con línea directa hacia donde se entrena. Si un carril sigue diciendo Reconectando mientras el atleta está en el otro extremo, mueve el portátil antes de culpar a la banda.</p>
+<p>Las bandas Bluetooth emiten con muy poca potencia, y los cuerpos y las paredes bloquean la señal con facilidad. Un portátil en una estantería del despacho del fondo perderá bandas que funcionan bien desde la parte delantera de la sala. Colócalo cerca del centro del espacio, a la altura del pecho o más arriba, con línea directa hacia donde se entrena. Si un carril sigue diciendo Reconectando mientras el atleta está en el otro extremo, mueve el portátil antes de culpar a la banda.</p>
 
 <h2>2. HDMI si puedes, envío de pantalla si no queda otra</h2>
-<p>Un cable HDMI es la conexión más fiable. Enviar la pestaña a la TV también funciona, y el retraso que añade importa poco porque las bandas mandan más o menos una lectura por segundo. Si envías la pantalla, comprueba que el portátil no pause la pestaña al cerrar la tapa. Lo más sencillo es tapa abierta, cargador enchufado y salida HDMI.</p>
+<p>Un cable HDMI es la conexión más fiable. Enviar la pestaña a la TV también funciona, y el retraso que añade importa poco porque las bandas mandan más o menos una lectura por segundo. Si envías la pantalla, comprueba que el portátil no pause la pestaña al cerrar la tapa. Lo más sencillo: tapa abierta, cargador enchufado y salida HDMI.</p>
 <p>En un portátil Mac o Windows, elige <strong>duplicar</strong> si también quieres ver el muro en el portátil, o <strong>extender</strong> y arrastra la ventana a la TV. Luego pulsa <kbd>F</kbd> en HR Wall para la pantalla completa. Los botones desaparecen tras tres segundos sin mover el cursor.</p>
 
 <h2>3. Ajusta la imagen de la TV una vez</h2>
@@ -40,7 +40,7 @@ const guides: Content['guides'] = [
     <tr><th scope="row">Minutos en Z3 o más</th><td>73 px</td><td>53 px</td></tr>
   </tbody>
 </table>
-<p>Una TV de 55 pulgadas en 16:9 mide unos 1218 mm de ancho, así que cada píxel de una imagen de 1920 de ancho mide unos 0.63 mm. Una frecuencia cardiaca de 151 px mide aproximadamente 95 mm de alto, desde la parte superior del carácter más alto hasta la inferior del más bajo. Es el número que la gente mira de reojo en mitad de una serie. Los nombres y las etiquetas de zona son más pequeños, así que ponte donde entrena tu atleta más alejado y comprueba que se leen. Si no, usa una TV más grande o menos atletas por pantalla.</p>
+<p>Una TV de 55 pulgadas en 16:9 mide unos 1218 mm de ancho, así que cada píxel de una imagen de 1920 de ancho mide unos 0.63 mm. La frecuencia cardiaca usa un tamaño de fuente de 151 px. En las fuentes del sistema, las cifras miden alrededor del 70% del tamaño de fuente, así que tienen unos 105 px de alto, es decir, unos 67 mm. Es el número que la gente mira de reojo en mitad de una serie. Los nombres y las etiquetas de zona son más pequeños, así que ponte donde entrena tu atleta más alejado y comprueba que se leen. Si no, usa una TV más grande o menos atletas por pantalla.</p>
 
 <h2>Antes de la primera clase</h2>
 <ol>
@@ -63,9 +63,9 @@ const guides: Content['guides'] = [
   <tbody>
     <tr><th scope="row"><span class="zchip z1">Z1</span> Calentamiento</th><td>50 a 59%</td><td>Movimiento suave, se puede conversar con normalidad</td></tr>
     <tr><th scope="row"><span class="zchip z2">Z2</span> Suave</th><td>60 a 69%</td><td>Ritmo constante, se puede hablar con frases completas</td></tr>
-    <tr><th scope="row"><span class="zchip z3">Z3</span> Aeróbica</th><td>70 a 79%</td><td>Trabajando, frases cortas</td></tr>
+    <tr><th scope="row"><span class="zchip z3">Z3</span> Aeróbica</th><td>70 a 79%</td><td>Esfuerzo notable, frases cortas</td></tr>
     <tr><th scope="row"><span class="zchip z4">Z4</span> Umbral</th><td>80 a 89%</td><td>Duro, unas pocas palabras seguidas</td></tr>
-    <tr><th scope="row"><span class="zchip z5">Z5</span> Máxima</th><td>90% o más</td><td>A tope, de unos segundos a uno o dos minutos</td></tr>
+    <tr><th scope="row"><span class="zchip z5">Z5</span> Máxima</th><td>90% o más</td><td>Al máximo, de unos segundos a uno o dos minutos</td></tr>
   </tbody>
 </table>
 <p>Por debajo del 50% el carril muestra Reposo. La columna de sensaciones es una guía aproximada que varía según la persona y su forma física. No es una prueba.</p>
@@ -77,7 +77,7 @@ const guides: Content['guides'] = [
 
 <h2>Cómo leer el muro durante los intervalos</h2>
 <ul>
-  <li><strong>La frecuencia cardiaca va por detrás del esfuerzo.</strong> Al empezar un intervalo duro, el número tarda en subir. En un intervalo de 20 segundos puede llegar al pico cuando el trabajo ya ha terminado. Valora los intervalos cortos por el pico, no por el número que hay cuando das la salida.</li>
+  <li><strong>La frecuencia cardiaca va por detrás del esfuerzo.</strong> Al empezar un intervalo duro, el número tarda en subir. En un intervalo de 20 segundos puede llegar al pico cuando el trabajo ya ha terminado. Valora los intervalos cortos por el pico, no por el número que ves al dar la salida.</li>
   <li><strong>Los intervalos de trabajo</strong> en la mayoría de formatos HIIT buscan Z4 y Z5. Si todo el mundo se queda en Z3, el trabajo es demasiado corto, el descanso demasiado largo o el esfuerzo demasiado bajo.</li>
   <li><strong>La recuperación dice mucho de la forma física.</strong> Lo rápido que baja un carril de Z5 a Z3 durante el descanso suele mejorar a medida que la persona está más en forma. Observa al mismo cliente durante unas semanas.</li>
   <li><strong>El marcador de la barra</strong> muestra en qué punto exacto de su zona está cada persona. Un marcador en el borde derecho de Z4 está a un empujón de Z5.</li>
@@ -107,8 +107,8 @@ const guides: Content['guides'] = [
 <h2>Conecta y luego se desconecta una y otra vez</h2>
 <ul>
   <li><strong>Distancia y cuerpos.</strong> Acerca el portátil a donde se entrena, a la altura del pecho. Consulta <a href="/es/guides/tv-setup/">la guía de configuración de la TV</a>.</li>
-  <li><strong>Contacto seco.</strong> Si el carril dice Revisa el contacto de la banda, la banda está puesta pero no puede leer el latido. Humedece los electrodos y ajusta la cinta.</li>
-  <li><strong>El portátil está en su límite.</strong> Cada chip Bluetooth admite un número limitado de conexiones. Los casos publicados lo sitúan entre unas 4 y 7, y en Windows las bandas de más pueden dejar de actualizarse sin mostrar ningún error. Si la que falla es la última banda que añadiste, probablemente has encontrado el techo de tu portátil. HR Wall te avisa cuando una banda nueva no consigue conectar y ya hay 4 o más en el muro.</li>
+  <li><strong>Contacto seco.</strong> Si el carril dice Revisa el contacto de la banda, la banda está puesta pero no puede leer el latido. Humedece los electrodos y aprieta un poco la banda.</li>
+  <li><strong>El portátil está en su límite.</strong> Cada chip Bluetooth admite un número limitado de conexiones. Los casos publicados lo sitúan entre unas 4 y 7: <a href="https://learn.microsoft.com/en-us/answers/questions/452987/how-many-ble-bonding-connection-are-supported-by-w">Microsoft Q&amp;A</a> para Windows, un <a href="https://github.com/orgs/espruino/discussions/1966">hilo de Espruino</a> y la <a href="https://github.com/WebBluetoothCG/web-bluetooth/issues/342">incidencia abierta en la especificación de Web Bluetooth</a>. En Windows, las bandas de más pueden dejar de actualizarse sin mostrar ningún error. Si la que falla es la última banda que añadiste, probablemente has encontrado el techo de tu portátil. HR Wall te avisa cuando una banda nueva no consigue conectar y ya hay 4 o más en el muro.</li>
 </ul>
 <p>Cuando una banda se desconecta, HR Wall sigue reintentando solo, con esperas cada vez más largas, y nunca se rinde. Tras un minuto más o menos sin datos, el carril dice Perdida y puedes hacer clic para reintentar al momento o quitarla.</p>
 
@@ -122,13 +122,13 @@ const guides: Content['guides'] = [
 <table>
   <thead><tr><th scope="col">Banda</th><th scope="col">Qué debes saber</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Polar H9, H10</th><td>Frecuencia cardiaca Bluetooth estándar. La H10 admite dos conexiones, así que una app del teléfono y HR Wall pueden leerla a la vez.</td></tr>
+    <tr><th scope="row">Polar H9, H10</th><td>Frecuencia cardiaca Bluetooth estándar. Polar indica que la H10 acepta dos conexiones Bluetooth a la vez, así que una app del teléfono y HR Wall deberían poder leerla al mismo tiempo.</td></tr>
     <tr><th scope="row">Wahoo TICKR</th><td>Frecuencia cardiaca Bluetooth estándar. Las luces del sensor indican que está despierta.</td></tr>
     <tr><th scope="row">Garmin HRM-Dual, HRM-Pro</th><td>Elige la entrada Bluetooth. ANT+ no es visible para un navegador.</td></tr>
     <tr><th scope="row">Coospo y otras bandas económicas</th><td>Normalmente usan frecuencia cardiaca Bluetooth estándar. Si funciona con Zwift por Bluetooth, es muy probable que funcione aquí.</td></tr>
   </tbody>
 </table>
-<p>Estas notas se basan en que cada banda usa el perfil estándar Bluetooth Heart Rate. Todavía no se han probado todas en HR Wall; la página de inicio indica cuáles sí.</p>
+<p>Estas notas se basan en que cada banda usa el perfil estándar Bluetooth Heart Rate y en las especificaciones de cada fabricante. Todavía no se ha probado ninguna de estas bandas en HR Wall, así que empareja una antes de planificar una clase con ella.</p>
 `,
   },
   {
@@ -137,15 +137,15 @@ const guides: Content['guides'] = [
     description: 'Una comparación honesta de pantallas de frecuencia cardiaca en grupo para gimnasios pequeños y entrenadores: qué necesita cada una, cuánto cuesta y cuándo HR Wall no es la opción adecuada.',
     updated: '2026-12-08',
     body: `
-<p>Todas estas herramientas muestran la frecuencia cardiaca de un grupo en una pantalla. Se diferencian en el hardware que necesitan, cuántas personas admiten y quién paga. Los precios se consultaron en la web o la tienda de cada proveedor en diciembre de 2026 y pueden cambiar.</p>
+<p>Todas estas herramientas muestran la frecuencia cardiaca de un grupo en una pantalla. Se diferencian en el hardware que necesitan, cuántas personas admiten y quién paga. Los precios se consultaron en la página de cada proveedor en diciembre de 2026 y pueden cambiar: <a href="https://www.getpulsesapp.com/pricing">precios de Pulses</a>, la <a href="https://apps.apple.com/us/app/pulses-group-heart-rate/id6504866987">ficha de Pulses en el App Store</a>, <a href="https://www.polar.com/en/club">Polar Club</a> y <a href="https://www.myzone.org/">Myzone</a>.</p>
 
 <table class="compare">
   <thead><tr><th scope="col"></th><th scope="col">HR Wall</th><th scope="col">Pulses</th><th scope="col">Myzone</th><th scope="col">Polar Club</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Funciona en</th><td>Chrome o Edge en un portátil</td><td>App de iPhone o iPad</td><td>App de Myzone y consola del club</td><td>App de Polar en dispositivos compatibles</td></tr>
-    <tr><th scope="row">Bandas</th><td>Cualquier banda Bluetooth estándar</td><td>Bandas Bluetooth</td><td>Cinturones Myzone</td><td>Sensores Polar</td></tr>
-    <tr><th scope="row">Tamaño del grupo</th><td>Unas 4 a 7 por portátil</td><td>Hasta 20</td><td>Escala de club</td><td>Escala de clase</td></tr>
-    <tr><th scope="row">Precio para empezar</th><td>Gratis para 4, Pro US$39 al año</td><td>US$129.99 al año</td><td>Cinturones más cuotas del club, presupuesto por club</td><td>App básica gratuita, planes de pago</td></tr>
+    <tr><th scope="row">Funciona en</th><td>Chrome o Edge en un portátil</td><td>App de iPhone o iPad</td><td>App de Myzone y consola del club</td><td>App de Polar Club para iPad, enviada a una pantalla</td></tr>
+    <tr><th scope="row">Bandas</th><td>Cualquier banda Bluetooth estándar</td><td>Bandas Bluetooth</td><td>Bandas Myzone</td><td>Sensores Polar</td></tr>
+    <tr><th scope="row">Tamaño del grupo</th><td>Unas 4 a 7 por portátil</td><td>Hasta 20</td><td>Todo un club</td><td>Hasta 90</td></tr>
+    <tr><th scope="row">Precio para empezar</th><td>Gratis para 4, Pro US$39 al año</td><td>US$149.99 al año en EE. UU.</td><td>Bandas más cuotas del club, presupuesto por club</td><td>Suscripción tras una prueba de 30 días, precio indicado al registrarte</td></tr>
     <tr><th scope="row">App para socios</th><td>No</td><td>No</td><td>Sí</td><td>Sí</td></tr>
     <tr><th scope="row">Los datos salen de la sala</th><td>No, se quedan en el portátil</td><td>Consulta al proveedor</td><td>Sí, cuentas en la nube</td><td>Sí, cuentas en la nube</td></tr>
   </tbody>
@@ -153,7 +153,7 @@ const guides: Content['guides'] = [
 
 <h2>Cuándo encaja HR Wall</h2>
 <ul>
-  <li>Eres entrenador o tienes un estudio pequeño con pocos clientes a la vez y un portátil ya conectado a una TV.</li>
+  <li>Eres entrenador o tienes un estudio pequeño, con pocos clientes a la vez y un portátil ya conectado a una TV.</li>
   <li>Tus clientes tienen bandas de marcas distintas, o tú tienes unas cuantas baratas.</li>
   <li>Quieres probar una pantalla de frecuencia cardiaca esta semana sin contrato ni cuenta.</li>
 </ul>
@@ -182,13 +182,13 @@ const guides: Content['guides'] = [
 <p>La banda envía una medición Bluetooth Heart Rate Measurement, la característica 0x2A37, aproximadamente una vez por segundo. HR Wall lee de ella la frecuencia cardiaca de 8 o 16 bits, los bits de contacto con la piel, el campo de energía y los intervalos RR. Las lecturas por debajo de 25 o por encima de 250 bpm se descartan como ruido. Si no llega ninguna lectura en 5 segundos, el carril muestra Sin señal en lugar de un número congelado.</p>
 
 <h2>FC máxima</h2>
-<p>Manda la máxima de una prueba escrita en el carril. Si no la hay, HR Wall usa Tanaka et al. 2001: <code>max = 208 - 0.7 x age</code>, redondeado. Sin edad, asume 190 bpm, y conviene que indiques la edad.</p>
+<p>Si en el carril hay una máxima de prueba, se usa esa. Si no, HR Wall usa Tanaka et al. 2001: <code>max = 208 - 0.7 x age</code>, redondeado. Sin edad, asume 190 bpm, así que conviene indicarla.</p>
 
 <h2>% de la máxima y zona</h2>
 <p><code>% of max = floor(heart rate / max x 100)</code>. Redondea hacia abajo para que el porcentaje nunca contradiga la zona: 89.6% se muestra como 89 y se queda en la zona 4. Las zonas empiezan en 50, 60, 70, 80 y 90%.</p>
 
 <h2>Minutos en cada zona</h2>
-<p>El tiempo solo cuenta mientras corre el reloj de la clase. El tiempo entre dos lecturas se asigna a la zona de la primera. Un hueco de más de 5 segundos no se cuenta, así que una banda que se desconecta un minuto no le suma un minuto a nadie. Pausar el reloj o que una banda se reconecte empieza una cadena nueva. <strong>Minutos en Z3 o más</strong> es la suma de las zonas 3, 4 y 5.</p>
+<p>El tiempo solo cuenta mientras corre el reloj de la clase. El tiempo entre dos lecturas se asigna a la zona de la primera. Un hueco de más de 5 segundos no se cuenta, así que una banda que se desconecta un minuto no le suma un minuto a nadie. Al pausar el reloj o cuando una banda se reconecta, el conteo empieza un tramo nuevo. <strong>Minutos en Z3 o más</strong> es la suma de las zonas 3, 4 y 5.</p>
 
 <h2>Calorías</h2>
 <p>Las calorías usan las ecuaciones basadas en frecuencia cardiaca de Keytel et al., 2005, publicadas en el Journal of Sports Sciences. Por minuto:</p>
@@ -203,7 +203,7 @@ const guides: Content['guides'] = [
 <p>La frecuencia cardiaca media del resumen es la media ponderada por tiempo sobre los segundos contados. El pico es la lectura aceptada más alta mientras corría el reloj.</p>
 
 <h2>Modo demo</h2>
-<p>Los atletas de la demo son simulados. La demo genera paquetes 0x2A37 reales y los pasa por el mismo analizador que una banda real, así que prueba el mismo código. Todo lo que sale del modo demo va marcado como DEMO, también el CSV y la imagen.</p>
+<p>Los atletas de la demo son simulados. La demo genera paquetes 0x2A37 reales y los pasa por el mismo analizador que una banda real, así que pone a prueba el mismo código. Todo lo que sale del modo demo va marcado como DEMO, también el CSV y la imagen.</p>
 <p>El código está abierto en <a href="https://github.com/zyziyun/hr-wall">GitHub</a>. Los cálculos están en <code>src/hr/zones.ts</code> y <code>src/hr/session.ts</code>, con pruebas unitarias para cada regla.</p>
 `,
   },
