@@ -2,13 +2,17 @@ import { CONFIG } from './core/config';
 import { initAnalytics } from './analytics';
 import { renderCheck } from './app/check';
 import { appHref, href, initPageLocale, m, t } from './app/i18n';
+import { mountOnPage } from './app/xcard';
 
 /* Static pages are rendered per locale at build time. This file only adds the live laptop check and the ad slot. */
 initAnalytics();
 
+const ready = initPageLocale();
+void ready.then(() => mountOnPage());
+
 const check = document.getElementById('landing-check');
 if (check) {
-  void initPageLocale().then(() => renderCheck(check, { liveCount: 0, rememberSupported: false }, true).then(() => {
+  void ready.then(() => renderCheck(check, { liveCount: 0, rememberSupported: false }, true).then(() => {
     const p = document.createElement('p');
     p.className = 'fine';
     p.innerHTML = t(m.check.landingNextHtml, { app: appHref(), demo: appHref('demo'), guides: href('/guides/') });

@@ -3,6 +3,14 @@ import type { Messages } from './en';
 export const zh: Messages = {
   meta: { name: '简体中文', htmlLang: 'zh-Hans', ogLocale: 'zh_CN' },
 
+  xcard: {
+    label: '在 X 上关注作者',
+    headline: '给不想再凑过去看手表的教练做的。',
+    body: '我会继续做 HR Wall 这样免费的小工具，在 X 上关注我，下一个出来就能看到。',
+    follow: '关注 @Wendy_YunZi',
+    close: '关闭',
+  },
+
   common: {
     openWall: '打开心率墙',
     guides: '使用指南',

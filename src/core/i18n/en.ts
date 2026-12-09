@@ -6,6 +6,14 @@
 export const en = {
   meta: { name: 'English', htmlLang: 'en', ogLocale: 'en_US' },
 
+  xcard: {
+    label: 'Follow the maker on X',
+    headline: 'Made for coaches tired of squinting at wrists.',
+    body: 'I build small free tools like HR Wall. Follow on X to catch the next one.',
+    follow: 'Follow @Wendy_YunZi',
+    close: 'Close',
+  },
+
   common: {
     openWall: 'Open the wall',
     guides: 'Guides',

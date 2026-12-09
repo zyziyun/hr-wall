@@ -8,6 +8,7 @@ import { byEffort, classLength, exportFileName, type AthleteSummary, type Sessio
 import { initialsFor } from './tiles';
 import { LANG_TAG } from '../core/i18n';
 import { locale, m, t, tp } from './i18n';
+import { mountInSummary } from './xcard';
 
 const when = (ms: number) => new Date(ms).toLocaleString(LANG_TAG[locale], { dateStyle: 'medium', timeStyle: 'short' });
 const length = (sec: number) => classLength(sec, m.app.summary);
@@ -46,6 +47,7 @@ export function showSummary(s: SessionSummary, saved: boolean) {
   if (s.demo) notes.push(S.noteDemo);
   $('summary-note').textContent = notes.join(' ');
   $('sum-share').hidden = typeof navigator.canShare !== 'function';
+  mountInSummary($('summary-note'));
   dlg('dlg-summary').showModal();
 }
 

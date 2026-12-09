@@ -84,6 +84,13 @@ export function alternates(path) {
   ].join('\n');
 }
 
+/** Landing gets the laptop check and the X card; guide pages get only the X card; everything else stays script-free. */
+function pageScript(path) {
+  if (path === '/') return '  <script type="module" src="/src/landing.ts"></script>\n';
+  if (path.startsWith('/guides')) return '  <script type="module" src="/src/guides.ts"></script>\n';
+  return '';
+}
+
 export function page({ locale, M, path, title, fullTitle, description, body, jsonLd = [], type = 'article', ogTitle, ogDescription, ogAlt, mainClass = 'prose', anchors }) {
   const url = `${SITE}${localePath(locale, path)}`;
   const t = fullTitle ?? `${title}: HR Wall`;
@@ -122,7 +129,7 @@ ${header(locale, path, M, anchors)}
 ${body}
   </main>
 ${footer(locale, M)}
-${path === '/' ? '  <script type="module" src="/src/landing.ts"></script>\n' : ''}</body>
+${pageScript(path)}</body>
 </html>
 `;
 }

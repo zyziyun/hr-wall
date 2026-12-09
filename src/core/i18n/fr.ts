@@ -6,6 +6,14 @@ import type { Messages } from './en';
 export const fr: Messages = {
   meta: { name: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR' },
 
+  xcard: {
+    label: 'Suivre la créatrice sur X',
+    headline: 'Pour les coachs lassés de plisser les yeux sur les montres.',
+    body: 'Je fais de petits outils gratuits comme HR Wall. Suivez-moi sur X pour ne pas rater le prochain.',
+    follow: 'Suivre @Wendy_YunZi',
+    close: 'Fermer',
+  },
+
   common: {
     openWall: "Ouvrir l'écran",
     guides: 'Guides',
